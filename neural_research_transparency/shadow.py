@@ -103,6 +103,10 @@ class Runner:
         torch.manual_seed(0)
         progress(f"Loading {model} on {self.device}")
         self.model = TransformerBridge.boot_transformers(model, device=self.device, dtype=torch.float32)
+        # Gradients are taken with respect to the embedding activations only, never the weights:
+        # weight gradients for a 4B model in float32 would add about 16 GB per backward pass.
+        for prm in self.model.parameters():
+            prm.requires_grad_(False)
         self.tok = self.model.tokenizer
         progress(f"Loading SAE {sae_release}/{sae_id}")
         self.sae = SAE.from_pretrained(sae_release, sae_id, device=self.device)
@@ -179,9 +183,9 @@ class Runner:
         store: dict[str, torch.Tensor] = {}
 
         def keep_embed(act, hook):
-            act.retain_grad()
-            store["embed"] = act
-            return act
+            leaf = act.detach().requires_grad_(True)  # the only tensor the backward pass reaches back to
+            store["embed"] = leaf
+            return leaf
 
         def keep_resid(act, hook):
             store["resid"] = act.detach()
@@ -210,9 +214,10 @@ class Runner:
         xs, xhs = x[1:], xh[1:]  # BOS left out: its norm is far outside the SAE's range
         self._fve_num += float(((xs - xhs) ** 2).sum())
         self._fve_den += float(((xs - xs.mean(0)) ** 2).sum())
-        self.model.zero_grad(set_to_none=True)
         dist = dict(zip(labels, probs.detach().tolist()))
-        return dist, float(s.detach().exp().sum().clamp(max=1.0)), attribution, f
+        mass = float(s.detach().exp().sum().clamp(max=1.0))
+        del logits, s, probs, store, e, contrib
+        return dist, mass, attribution, f
 
     def ablation_hook(self, index: int):
         w = self.sae.W_dec[index]
@@ -271,6 +276,9 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
                 shift = tvd(ad, dist)
             watch.append(WatchFeature(i, w["group"], "", round(act, 4), where, round(shift, 6)))
 
+        del f, enc
+        if run.device == "mps":
+            torch.mps.empty_cache()
         items.append(ItemTrace(id=item.id, label=label, probs={k: round(v, 6) for k, v in dist.items()},
                                margin=round(ordered[0] - ordered[1], 6), label_mass=round(mass, 6),
                                attribution=attribution, features=feats, watch=watch, probes=probes, blank=blank))
