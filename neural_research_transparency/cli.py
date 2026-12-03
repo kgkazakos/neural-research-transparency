@@ -12,13 +12,20 @@ from .engine import analyze
 from .io import load_input, render_text, to_export
 from .models import AI_PARADIGM, AI_PARADIGM_RATIONALE, TOOL_NAME
 
+# Listed here, not imported from llm.py, so --no-llm paths never import the model layer.
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
-def _run(path: str, no_llm: bool, model: str | None):
+
+def _run(path: str, no_llm: bool, model: str | None, effort: str | None = None,
+         timeout: float | None = None):
     report = analyze(load_input(path))
     if not no_llm:
         from .llm import enrich
 
-        report.enrichment = enrich(report, model=model)
+        report = enrich(report, model=model, effort=effort, timeout=timeout)
+        if report.model_note:
+            # Never swallowed: the note is in the text and JSON output and on stderr.
+            click.echo(f"Note: {report.model_note}", err=True)
     return report
 
 
@@ -32,10 +39,15 @@ def main() -> None:
 @click.argument("path", type=click.Path(exists=True, dir_okay=False))
 @click.option("--no-llm", is_flag=True, help="Rule-based core only; never calls a model.")
 @click.option("--model", default=None, help="litellm model id (or set CPR_LLM_MODEL).")
+@click.option("--effort", type=click.Choice(EFFORTS), default=None,
+              help="Reasoning effort (or set CPR_LLM_EFFORT; default medium). Sent only to reasoning models.")
+@click.option("--timeout", type=click.FloatRange(min=0, min_open=True), default=None,
+              help="Seconds of wall-clock time per model call (or set CPR_LLM_TIMEOUT; default 300).")
 @click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
-def run(path: str, no_llm: bool, model: str | None, fmt: str) -> None:
+def run(path: str, no_llm: bool, model: str | None, effort: str | None, timeout: float | None,
+        fmt: str) -> None:
     """Analyse an input file."""
-    report = _run(path, no_llm, model)
+    report = _run(path, no_llm, model, effort, timeout)
     if fmt == "json":
         click.echo(json.dumps(to_export(report), indent=2))
     else:
@@ -46,10 +58,15 @@ def run(path: str, no_llm: bool, model: str | None, fmt: str) -> None:
 @click.argument("path", type=click.Path(exists=True, dir_okay=False))
 @click.option("-o", "--output", type=click.Path(dir_okay=False), default=None)
 @click.option("--no-llm", is_flag=True)
-@click.option("--model", default=None)
-def export(path: str, output: str | None, no_llm: bool, model: str | None) -> None:
+@click.option("--model", default=None, help="litellm model id (or set CPR_LLM_MODEL).")
+@click.option("--effort", type=click.Choice(EFFORTS), default=None,
+              help="Reasoning effort (or set CPR_LLM_EFFORT; default medium). Sent only to reasoning models.")
+@click.option("--timeout", type=click.FloatRange(min=0, min_open=True), default=None,
+              help="Seconds of wall-clock time per model call (or set CPR_LLM_TIMEOUT; default 300).")
+def export(path: str, output: str | None, no_llm: bool, model: str | None, effort: str | None,
+           timeout: float | None) -> None:
     """Write the versioned JSON export."""
-    payload = json.dumps(to_export(_run(path, no_llm, model)), indent=2)
+    payload = json.dumps(to_export(_run(path, no_llm, model, effort, timeout)), indent=2)
     if output:
         with open(output, "w", encoding="utf-8") as fh:
             fh.write(payload + "\n")

@@ -84,7 +84,29 @@ def test_model_note_is_additive(monkeypatch):
         pytest.skip("this tool's model drafts the items; the note is for non-LLM tools")
     from neural_research_transparency import llm
 
-    monkeypatch.setattr(llm, "_call_model", lambda p, m: "A plain-language note.")
+    monkeypatch.setattr(llm, "_call_model", lambda p, m, e, t=None: ("A plain-language note.", {}, e))
     click(at, "enrich")
     assert "Model note · additive, not a computed value" in html_text(at)
     assert at.session_state["store"] == {}
+
+
+def test_effort_picker_defaults_to_medium(monkeypatch):
+    monkeypatch.delenv("CPR_LLM_EFFORT", raising=False)
+    at = start(monkeypatch)
+    picker = at.selectbox(key="effort")
+    assert picker.value == "medium" and list(picker.options) == ["low", "medium", "high", "xhigh", "max"]
+
+
+def test_model_note_names_the_error_when_the_call_fails(monkeypatch):
+    at = start(monkeypatch)
+    at.toggle(key="use_ai").set_value(True).run()
+    if "enrich" not in {b.key for b in at.button}:
+        pytest.skip("this tool's model drafts the items; the note is for non-LLM tools")
+    from neural_research_transparency import llm
+
+    def boom(p, m, e, t=None):
+        raise ConnectionError("provider down")
+
+    monkeypatch.setattr(llm, "_call_model", boom)
+    click(at, "enrich")
+    assert "model call failed (none/none): ConnectionError: provider down" in html_text(at)

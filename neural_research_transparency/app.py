@@ -36,8 +36,8 @@ DEFAULT_EXAMPLE = "sample.json"  # TEMPLATE: the example the app opens on
 MODEL_PRESETS = {
     "Anthropic · Claude Sonnet 5.5": "anthropic/claude-sonnet-5-5",  # TEMPLATE: mark the tool's default
     "Anthropic · Claude Opus 5.5": "anthropic/claude-opus-5-5",
-    "OpenAI · GPT-5.5": "openai/gpt-5.5",
-    "Google · Gemini 3.5 Flash": "gemini/gemini-3.5-flash",
+    "OpenAI · GPT-6.2 Astra": "openai/gpt-6.2-astra",
+    "Google · Gemini 4 Carbon": "gemini/gemini-4-carbon",
     "Local · Ollama llama3.1": "ollama/llama3.1",
     "Other (type a litellm id)": None,
 }
@@ -163,6 +163,10 @@ _first = _wanted if _wanted in EXAMPLES else (DEFAULT_EXAMPLE if DEFAULT_EXAMPLE
 _use_ai_default = qp.get("no_llm", "").lower() not in ("1", "true")  # ?no_llm=1 opens on the rules alone
 _labels = list(MODEL_PRESETS)
 _start = next((i for i, k in enumerate(_labels) if MODEL_PRESETS[k] == llm.resolve_model(None)), len(_labels) - 1)
+try:
+    _effort_start = llm.EFFORTS.index(llm.resolve_effort(None))
+except ValueError:  # a bad CPR_LLM_EFFORT: fall back to the default in the picker
+    _effort_start = llm.EFFORTS.index(llm.DEFAULT_EFFORT)
 
 # Known before the top bar renders, so its controls can be disabled while the model streams.
 streaming = False
@@ -186,7 +190,10 @@ with settings:
                            key="custom_model", placeholder="provider/model",
                            disabled=not use_ai or MODEL_PRESETS[preset] is not None)
     model = MODEL_PRESETS[preset] or custom.strip() or None
-    st.caption(f"Using `{llm.resolve_model(model)}`. Precedence: picker, then CPR_LLM_MODEL, then {llm.DEFAULT_MODEL}.")
+    effort = st.selectbox("Reasoning effort", llm.EFFORTS, index=_effort_start, key="effort", disabled=not use_ai,
+                          help="Sent only to reasoning-capable models. Precedence: picker, then CPR_LLM_EFFORT, then medium.")
+    st.caption(f"Using `{llm.resolve_model(model)}` at effort {effort}. "
+               f"Precedence: picker, then CPR_LLM_MODEL, then {llm.DEFAULT_MODEL}.")
     with st.expander("Why this paradigm"):
         st.caption(AI_PARADIGM)
         st.write(AI_PARADIGM_RATIONALE)
@@ -216,7 +223,7 @@ line = f"{len(report.items)} items, checked by the rules"
 items = report.items
 
 # ----------------------------------------------------------------------------- state
-run_key = hashlib.sha1(f"{raw}|{use_ai}|{model}|{[(i.id, i.text) for i in items]}".encode()).hexdigest()
+run_key = hashlib.sha1(f"{raw}|{use_ai}|{model}|{effort}|{[(i.id, i.text) for i in items]}".encode()).hexdigest()
 if ss.get("run_key") != run_key:
     ss.run_key = run_key
     ss.store = {}
@@ -256,8 +263,9 @@ def on_clear(iid: str) -> None:
 
 
 def on_enrich() -> None:
-    note = llm.enrich(dataclasses.replace(report, items=shown_items, findings=shown_findings), model)
-    ss.enrichment = note or "Model unavailable: no note. The rules' findings stand as they are."
+    out = llm.enrich(dataclasses.replace(report, items=shown_items, findings=shown_findings), model, effort)
+    # Never swallowed: on failure the note says what went wrong.
+    ss.enrichment = out.enrichment or f"No note: {out.model_note}. The rules' findings stand as they are."
 
 
 # ----------------------------------------------------------------------------- review

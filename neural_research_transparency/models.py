@@ -86,6 +86,11 @@ class Report:
     # Enrichment is additive and separate from computed values. None when --no-llm or on failure.
     enrichment: Optional[str] = None
     model: Optional[str] = None  # the model id behind any model output; None for --no-llm
+    effort: Optional[str] = None  # the reasoning effort sent; None when not sent (--no-llm, non-reasoning model)
+    # Token totals for the model calls: calls, input_tokens, output_tokens, reasoning_tokens.
+    usage: Optional[dict[str, int]] = None
+    # What went wrong when a model call failed or its reply was unusable. Never swallowed.
+    model_note: Optional[str] = None
     decisions: list[Decision] = field(default_factory=list)  # in item order
     # Optional ids carried into the export's friction events. TEMPLATE: map from the tool's input.
     study_id: str = ""

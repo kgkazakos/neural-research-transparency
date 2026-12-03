@@ -1,4 +1,4 @@
-"""neural-research-transparency: CPR Phase II, Frame B (Glass-Box Methodology), tool 6.
+"""neural-research-transparency: CPR Phase II, Frame X (Frame Name), tool N.
 
 TEMPLATE: two or three lines on what the tool does, what the deterministic core
 computes (--no-llm), and what the AI layer adds.

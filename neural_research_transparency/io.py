@@ -81,6 +81,12 @@ def render_text(report: Report) -> str:
     for f in report.findings:
         loc = f" @ {f.location}" if f.location else ""
         out.append(f"[{f.severity.upper():6}] {f.rule_id}{loc}: {f.message}")
+    if report.model:
+        u = report.usage or {}
+        out += ["", f"model: {report.model} · effort {report.effort or 'not sent'}"
+                    f" · reasoning tokens {u.get('reasoning_tokens', 0)} · output tokens {u.get('output_tokens', 0)}"]
+    if report.model_note:
+        out += ["", f"Note: {report.model_note}"]
     if report.enrichment:
         out += ["", "AI enrichment (additive, not a computed value):", report.enrichment]
     return "\n".join(out)
