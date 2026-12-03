@@ -1,7 +1,8 @@
-"""neural-research-transparency: CPR Phase II, Frame X (Frame Name), tool N.
+"""neural-research-transparency: CPR Phase II, Frame B (Glass-Box Methodology), tool 6.
 
-Runs a closed-label AI research step (coding, rating, a persona's answer) through an
-open-weights shadow model, probes what moves its label, and turns the measurements into
+Tests whether a closed-label AI research step (coding, rating, a persona's answer) is fragile
+to its prompt design, on an open-weights shadow model whose internals it reads and, through
+--compare-model, on the hosted model the researcher uses; turns the findings into
 methodology guardrails. The rules run on a recorded trace with no model (--no-llm); the
 optional hosted model adds a plain-language note and a probe comparison.
 """

@@ -1,17 +1,17 @@
 # neural-research-transparency
 
-Reads what drives a model's label in an AI research step, on an open-weights shadow model, and turns it into methodology guardrails.
+Tests whether a research prompt is fragile: whether its label moves when the worked examples, the label order, the wording or a name changes. It runs the tests on your own model, and on a small open model whose internals it can read.
 
-CPR Phase II, Frame B (Glass-Box Methodology), tool 6. It takes a closed-label AI step from a research procedure (coding quotes against a codebook, rating sentiment, a persona answering a survey statement) and runs the same prompts through an open-weights shadow model whose internals can be read. It surfaces what moved the shadow model's label: the instruction, the worked examples, the order of the label list and examples, leading wording, a participant's name, or a sparse-autoencoder feature. It never says whether a label is right, and it never claims to measure the model you actually use. The human is the epistemic ground.
+CPR Phase II, Frame B (Glass-Box Methodology), tool 6. It takes a closed-label AI step from a research procedure (coding quotes against a codebook, rating sentiment, a persona answering a survey statement) and applies the same prompt tests twice: on the hosted model you use, through `--compare-model`, and on an open-weights shadow model (Gemma 3 4B), where it also reads the internals behind each label. Each test is a change to your prompt: remove the worked examples, reverse the label list and examples, neutralise leading wording, swap names. On the shadow model it also blanks the data. The shadow model shows how a model can be steered by your prompt design; it does not show how your hosted model works, and its findings are prompts to test your own model, not evidence about it. On the four shipped examples the shadow model changed its label 22 times under these tests and none of three hosted models (Claude Opus 5.5, Gemini 4 Carbon, GPT-6.2 Astra) did; that holds for these 28 items and these three models only. It never says whether a label is right. The human is the epistemic ground.
 
 ## What it does
 
-neural-research-transparency reads a task (an instruction, a label set, optional worked examples, persona, leading phrases and name swaps, and the data items) and a trace recorded from the shadow model. It produces:
+neural-research-transparency reads a task (an instruction, a label set, optional worked examples, persona, leading phrases and name swaps, and the data items) and a trace recorded from the shadow model. It tests the prompt for fragility on the shadow model and, when you name one, on your own model. It produces:
 
 1. A trace per item, recorded with no sampling: the shadow model's label distribution, the result of blanking the data, the four perturbation probes, approximate attribution shares per prompt span, the top sparse-autoencoder features per span, and the watchlist features with the effect of ablating each one.
 2. Deterministic findings from a rule engine over the trace, each with its evidence. These run with no model.
 3. Guardrails: one procedural change per rule that fired (mask names, randomise the order of labels and examples, run blanked items alongside real ones). You accept, revise or reject each one, and the export records your decisions.
-4. Optionally, the four probes run on a hosted model you name, three repeats each, set against the shadow model as counts of agreement.
+4. The four probes run on your own hosted model (`--compare-model`), three repeats each, set against the shadow model as counts of agreement. This is the test that speaks about the model you use.
 5. Optionally, a short plain-language note from a hosted model that walks through the findings.
 
 Look first at the direct tests: data blanked, worked examples removed, label list and examples reversed, wording neutralised, names swapped. They are interventions on the prompt and say the most. Attribution shares are approximate and only support them.

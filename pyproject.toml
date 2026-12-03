@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "neural-research-transparency"
 version = "0.1.0"
-description = "Mechanistic interpretability guardrails for the AI steps in a research procedure. CPR Phase II, Frame B tool 6."
+description = "Tests whether a research prompt is fragile, on your own model and on an open model whose internals it reads. CPR Phase II, Frame B tool 6."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
