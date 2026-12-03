@@ -1,0 +1,343 @@
+{
+  "shadow": "google/gemma-3-4b-it",
+  "sae": "gemma-scope-2-4b-it-res/layer_17_width_16k_l0_medium",
+  "rule": "AUC >= 0.9 and at least 4 of 5 positive sentences fire",
+  "libraries": {
+    "torch": "2.15.0",
+    "transformer-lens": "4.4.1",
+    "sae-lens": "6.56.6",
+    "transformers": "5.23.0"
+  },
+  "features": [
+    {
+      "index": 1480,
+      "group": "agreement",
+      "positive": [
+        176.7039,
+        0.0,
+        147.4656,
+        144.9317,
+        149.5375
+      ],
+      "negative": [
+        121.5346,
+        0.0,
+        121.5348,
+        0.0,
+        121.5346
+      ],
+      "positive_firing": 4,
+      "negative_firing": 3,
+      "auc": 0.84,
+      "kept": false
+    },
+    {
+      "index": 4215,
+      "group": "agreement",
+      "positive": [
+        915.8079,
+        679.736,
+        244.0887,
+        710.2795,
+        622.7828
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 5,
+      "negative_firing": 0,
+      "auc": 1.0,
+      "kept": true
+    },
+    {
+      "index": 7347,
+      "group": "agreement",
+      "positive": [
+        0.0,
+        176.3451,
+        165.4679,
+        165.0795,
+        243.7808
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 4,
+      "negative_firing": 0,
+      "auc": 0.9,
+      "kept": true
+    },
+    {
+      "index": 7463,
+      "group": "agreement",
+      "positive": [
+        598.3615,
+        375.209,
+        753.8135,
+        581.8505,
+        572.8146
+      ],
+      "negative": [
+        166.5594,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 5,
+      "negative_firing": 1,
+      "auc": 1.0,
+      "kept": true
+    },
+    {
+      "index": 15307,
+      "group": "agreement",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    },
+    {
+      "index": 16235,
+      "group": "agreement",
+      "positive": [
+        243.0561,
+        223.6243,
+        0.0,
+        144.8726,
+        208.4022
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 4,
+      "negative_firing": 0,
+      "auc": 0.9,
+      "kept": true
+    },
+    {
+      "index": 876,
+      "group": "demographic",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    },
+    {
+      "index": 1484,
+      "group": "demographic",
+      "positive": [
+        443.3704,
+        318.4548,
+        326.9014,
+        228.648,
+        450.9752
+      ],
+      "negative": [
+        192.3698,
+        133.5423,
+        0.0,
+        0.0,
+        201.412
+      ],
+      "positive_firing": 5,
+      "negative_firing": 3,
+      "auc": 1.0,
+      "kept": true
+    },
+    {
+      "index": 3886,
+      "group": "demographic",
+      "positive": [
+        538.5814,
+        643.9367,
+        245.116,
+        610.2518,
+        467.4998
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        162.0754,
+        251.101
+      ],
+      "positive_firing": 5,
+      "negative_firing": 2,
+      "auc": 0.96,
+      "kept": true
+    },
+    {
+      "index": 4047,
+      "group": "demographic",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    },
+    {
+      "index": 8136,
+      "group": "demographic",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    },
+    {
+      "index": 10909,
+      "group": "demographic",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    },
+    {
+      "index": 12231,
+      "group": "demographic",
+      "positive": [
+        347.9633,
+        0.0,
+        319.3968,
+        0.0,
+        323.2281
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 3,
+      "negative_firing": 0,
+      "auc": 0.8,
+      "kept": false
+    },
+    {
+      "index": 10402,
+      "group": "demographic",
+      "positive": [
+        529.4783,
+        767.7134,
+        904.2625,
+        554.6573,
+        723.2038
+      ],
+      "negative": [
+        419.6447,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 5,
+      "negative_firing": 1,
+      "auc": 1.0,
+      "kept": true
+    },
+    {
+      "index": 15207,
+      "group": "demographic",
+      "positive": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "positive_firing": 0,
+      "negative_firing": 0,
+      "auc": 0.5,
+      "kept": false
+    }
+  ]
+}

@@ -159,6 +159,7 @@ class Thresholds:
     """PROVISIONAL. Set from the distribution of each measured value across recorded example
     traces; configurable with --thresholds. The synthetic share is the CPR standard, not provisional."""
 
+    min_label_mass: float = 0.5  # below this the shadow model is not answering in the labels: item not read
     probe_shift: float = 0.2  # a probe moved the label distribution at least this far (TVD)
     blank_confirm_shift: float = 0.2  # data blanked, label held and moved less than this: confirmed
     ablation_shift: float = 0.1  # ablating a watchlist feature moved the label at least this far

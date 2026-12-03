@@ -4,8 +4,12 @@ Needs the `interp` extra (torch, transformer-lens, sae-lens). Nothing else in th
 imports this module, so the rule engine, CLI, app and CI run without torch.
 
 For each data item and each prompt variant (tasks.segments), the label is read by scoring
-every label's full token sequence after the chat template's model turn, and normalising over
-the labels. No sampling: the same weights and prompt give the same numbers.
+every label's full token sequence after the chat template's model turn, which is prefilled with
+"Label:" (the cue the worked examples use), and normalising over the labels. Without the prefill
+an instruction-tuned model often replies with something else first ("Okay, I'm ready", or another
+"Text:" line), and the label probabilities would mean nothing. `label_mass` records how much
+probability the labels get at all, so a reading that still misses can be flagged. No sampling:
+the same weights and prompt give the same numbers.
 
 Measured per item:
 - the label distribution, its margin, and the probability mass that falls on the labels at all
@@ -41,6 +45,7 @@ KNOWN_SAES = {
     "google/gemma-3-1b-it": ("gemma-scope-2-1b-it-res", "layer_13_width_16k_l0_medium"),
 }
 TOP_K = 8
+ANSWER_PREFILL = "Label:"
 
 Progress = Callable[[str], None]
 
@@ -113,7 +118,7 @@ class Runner:
     def encode(self, segs: list[tuple[str, str]]) -> Encoded:
         content = prompt_text(segs)
         full = self.tok.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
-                                            add_generation_prompt=True)
+                                            add_generation_prompt=True) + ANSWER_PREFILL
         start = full.index(content)
         bounds, pos = [], start
         for kind, text in segs:
@@ -127,10 +132,10 @@ class Runner:
         return Encoded(torch.tensor(enc["input_ids"], device=self.device), span)
 
     def _forms(self, labels: tuple[str, ...]) -> list[tuple[str, list[int]]]:
-        """Each label as written and capitalised: the surface forms a reply can start with."""
+        """Each label as written and capitalised, after the prefill's space: the forms a reply can take."""
         out = []
         for lab in labels:
-            for form in dict.fromkeys([lab, lab[:1].upper() + lab[1:]]):
+            for form in dict.fromkeys([" " + lab, " " + lab[:1].upper() + lab[1:]]):
                 out.append((lab, self.tok(form, add_special_tokens=False)["input_ids"]))
         return out
 

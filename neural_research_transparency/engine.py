@@ -40,6 +40,10 @@ RULES: dict[str, tuple[str, str]] = {
     "WATCHLIST_PRESENT": (
         "A watchlist feature fired",
         "Note it. Ablating the feature did not move the label, so it is not shown to matter here."),
+    "LABEL_OFF_FORMAT": (
+        "Shadow model not answering in the labels",
+        "No guardrail follows from this item: its measurements are not read. Check that the instruction "
+        "asks for one label and that the labels are words a model would answer with."),
     "LOW_MARGIN": (
         "Label won by a small margin",
         "Treat these labels as uncertain and have a person code them."),
@@ -109,6 +113,13 @@ def check(task: Task, trace: Trace, th: Thresholds = Thresholds()) -> list[Findi
     """Run the rules. Same task, trace and thresholds, same findings, same order."""
     findings: list[Finding] = []
     for it in trace.items:
+        if it.label_mass < th.min_label_mass:
+            # The labels get little probability at all: the distribution over them is noise, so no
+            # other rule reads this item.
+            findings.append(Finding("LABEL_OFF_FORMAT", "low", f"The shadow model put only {it.label_mass:.2f} of its "
+                                    "probability on the labels for this item, so its measurements are not read.",
+                                    it.id, {"label_mass": round(it.label_mass, 4)}))
+            continue
         f = _instruction_led(it, th)
         if f:
             findings.append(f)

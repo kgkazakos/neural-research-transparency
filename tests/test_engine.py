@@ -123,3 +123,12 @@ def test_findings_never_claim_correctness_or_the_production_model():
 def test_invalid_severity_rejected():
     with pytest.raises(ValueError):
         Finding(rule_id="X", severity="critical", message="m")
+
+
+def test_label_off_format_suppresses_every_other_item_rule():
+    it = item(margin=0.01, blank=probe(shift=0.0), watch=[watch(ablation_shift=0.9)],
+              probes={"labels_and_examples_reversed": probe(label="delight", shift=0.9, flipped=True)})
+    off = it.__class__(**{**it.__dict__, "label_mass": TH.min_label_mass - 0.01})
+    assert rules(check(task(), trace([off]))) == [("LABEL_OFF_FORMAT", "low", "q1")]
+    on = it.__class__(**{**it.__dict__, "label_mass": TH.min_label_mass})
+    assert "LABEL_OFF_FORMAT" not in {f.rule_id for f in check(task(), trace([on]))}

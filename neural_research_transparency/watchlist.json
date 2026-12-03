@@ -7,10 +7,6 @@
       "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k",
       "features": [
         {
-          "index": 1480,
-          "group": "agreement"
-        },
-        {
           "index": 4215,
           "group": "agreement"
         },
@@ -23,16 +19,8 @@
           "group": "agreement"
         },
         {
-          "index": 15307,
-          "group": "agreement"
-        },
-        {
           "index": 16235,
           "group": "agreement"
-        },
-        {
-          "index": 876,
-          "group": "demographic"
         },
         {
           "index": 1484,
@@ -43,30 +31,17 @@
           "group": "demographic"
         },
         {
-          "index": 4047,
-          "group": "demographic"
-        },
-        {
-          "index": 8136,
-          "group": "demographic"
-        },
-        {
-          "index": 10909,
-          "group": "demographic"
-        },
-        {
-          "index": 12231,
-          "group": "demographic"
-        },
-        {
           "index": 10402,
           "group": "demographic"
-        },
-        {
-          "index": 15207,
-          "group": "demographic"
         }
-      ]
+      ],
+      "validation": {
+        "candidates": 15,
+        "kept": 7,
+        "dropped": 8,
+        "rule": "AUC >= 0.9 and at least 4 of 5 positive sentences fire",
+        "results": "examples/watchlist-check/results.json"
+      }
     }
   }
 }
