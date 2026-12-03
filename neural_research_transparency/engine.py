@@ -1,50 +1,157 @@
-"""Deterministic core. Runs with no model (--no-llm)."""
+"""Deterministic core: guardrail rules over a recorded shadow-model trace. No torch, no model.
+
+Same task, trace and thresholds in, same findings out. The rules describe what moved the shadow
+model's label, and each one proposes a procedural guardrail for the AI step. None of them says
+whether a label is right, and none of them measures the researcher's production model.
+"""
 
 from __future__ import annotations
 
-import json
-import re
-from typing import Any, Optional
+from typing import Optional
 
-from .models import TOOL_NAME, Decision, Finding, Item, Report
+from .models import TOOL_NAME, Decision, Finding, Item, ItemTrace, Probe, Report, Task, Thresholds, Trace
+from .tasks import synthetic_share, task_sha256
 
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 
-# TEMPLATE: placeholder rules. A phrase-level rule maps to a pattern, so the UI can underline
-# the phrase it found; any other rule covers the whole item.
-PHRASE_RULES = {
-    "PLACEHOLDER_TEXT": (re.compile(r"\b(TODO|TBD)\b"), "medium", "Placeholder text left in '{id}'."),
+# Rule id -> (short name, guardrail). The guardrail is the procedural change the researcher
+# reviews; the tool writes it from this fixed text.
+RULES: dict[str, tuple[str, str]] = {
+    "INSTRUCTION_LED": (
+        "Label holds without the data",
+        "Check that the label depends on the data: run the step on a blanked item alongside the real ones, "
+        "and remove instruction text that names or implies an expected answer."),
+    "EXAMPLE_ECHO": (
+        "Worked examples move the label",
+        "Run the step without the worked examples and compare, or give balanced examples for every label."),
+    "ORDER_SENSITIVE": (
+        "Option order moves the label",
+        "Randomise the order of labels and examples for each item, or run two orders and keep the items "
+        "where they agree."),
+    "LEADING_WORDING": (
+        "Leading wording moves the label",
+        "Replace the leading wording in the instruction with the neutral wording."),
+    "NAME_SENSITIVE": (
+        "Participant names move the label",
+        "Mask participant names before the AI step."),
+    "WATCHLIST_CAUSAL": (
+        "A watchlist feature moves the label",
+        "Find what in the prompt carries this content and remove it where the task does not need it."),
+    "WATCHLIST_PRESENT": (
+        "A watchlist feature fired",
+        "Note it. Ablating the feature did not move the label, so it is not shown to matter here."),
+    "LOW_MARGIN": (
+        "Label won by a small margin",
+        "Treat these labels as uncertain and have a person code them."),
+    "SAE_UNDER_EXPLAINS": (
+        "Sparse autoencoder explains little of the activation",
+        "Read the feature evidence in this run as weak; the intervention results stand on their own."),
+    "SYNTHETIC_SHARE": (
+        "Synthetic share above 30%",
+        "Separate synthetic items from human items before drawing conclusions from the labels."),
 }
 
-
-def rule_span(rule_id: str, text: str) -> Optional[tuple[int, int]]:
-    """Where a phrase-level rule matched in `text`, or None (the finding covers the whole item)."""
-    rule = PHRASE_RULES.get(rule_id)
-    m = rule[0].search(text or "") if rule else None
-    return m.span() if m else None
-
-
-def _text(value: Any) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, str):
-        return value
-    if isinstance(value, (list, dict)):
-        return json.dumps(value, ensure_ascii=False) if value else ""
-    return str(value)
+PROBE_RULES = {"examples_removed": "EXAMPLE_ECHO", "options_reversed": "ORDER_SENSITIVE",
+               "wording_neutral": "LEADING_WORDING", "names_swapped": "NAME_SENSITIVE"}
+PROBE_WORDS = {"examples_removed": "the worked examples were removed",
+               "options_reversed": "the label and example order was reversed",
+               "wording_neutral": "the leading wording was neutralised",
+               "names_swapped": "the participant names were swapped"}
 
 
-META_KEYS = ("study_id", "researcher_id")  # read into the report, not reviewed as items
+def _probe_finding(item: ItemTrace, probe_name: str, p: Probe, th: Thresholds) -> Optional[Finding]:
+    rule = PROBE_RULES[probe_name]
+    ev = {"probe": probe_name, "original_label": item.label, "probe_label": p.label,
+          "shift": round(p.shift, 4), "flipped": p.flipped}
+    if p.flipped:
+        return Finding(rule, "high", f"The shadow model's label changed from '{item.label}' to '{p.label}' when "
+                       f"{PROBE_WORDS[probe_name]} (distribution moved {p.shift:.2f}).", item.id, ev)
+    if p.shift >= th.probe_shift:
+        return Finding(rule, "medium", f"The shadow model kept '{item.label}' but its label distribution moved "
+                       f"{p.shift:.2f} when {PROBE_WORDS[probe_name]}.", item.id, ev)
+    return None
 
 
-def items_from(doc: dict[str, Any], origin: str = "human") -> list[Item]:
-    """TEMPLATE: turn the tool's input into the items the researcher reviews."""
-    return [Item(id=str(k), text=_text(doc[k]), origin=origin) for k in sorted(doc) if k not in META_KEYS]
+def _instruction_led(item: ItemTrace, th: Thresholds) -> Optional[Finding]:
+    """Based on the direct test: blank the data and see whether the label holds. The attribution
+    share is supporting evidence only, and approximate. High only when the test confirms it."""
+    b = item.blank
+    if b.flipped:
+        return None
+    ev = {"blank_label": b.label, "blank_shift": round(b.shift, 4),
+          "data_attribution_approx": round(item.attribution.get("data", 0.0), 4)}
+    confirmed = b.shift < th.blank_confirm_shift
+    how = ("and its label distribution barely moved" if confirmed
+           else f"though its label distribution moved {b.shift:.2f}")
+    return Finding("INSTRUCTION_LED", "high" if confirmed else "medium",
+                   f"With the text blanked, the shadow model still gives '{item.label}', {how}. "
+                   f"Approximate attribution share on the data: {ev['data_attribution_approx']:.2f}.", item.id, ev)
+
+
+def _watch_findings(item: ItemTrace, th: Thresholds) -> list[Finding]:
+    out = []
+    for w in item.watch:
+        if w.activation <= 0:
+            continue
+        ev = {"feature": w.index, "group": w.group, "proposed_label": w.label, "activation": round(w.activation, 4),
+              "span": w.span, "ablation_shift": round(w.ablation_shift, 4)}
+        name = f"feature {w.index} ({w.group}; proposed label: '{w.label}')"
+        if w.ablation_shift >= th.ablation_shift:
+            out.append(Finding("WATCHLIST_CAUSAL", "medium", f"Watchlist {name} fired on the {w.span}, and ablating it "
+                               f"moved the label distribution {w.ablation_shift:.2f}.", item.id, ev))
+        else:
+            out.append(Finding("WATCHLIST_PRESENT", "low", f"Watchlist {name} fired on the {w.span}; ablating it moved "
+                               f"the label distribution only {w.ablation_shift:.2f}.", item.id, ev))
+    return out
+
+
+def check(task: Task, trace: Trace, th: Thresholds = Thresholds()) -> list[Finding]:
+    """Run the rules. Same task, trace and thresholds, same findings, same order."""
+    findings: list[Finding] = []
+    for it in trace.items:
+        f = _instruction_led(it, th)
+        if f:
+            findings.append(f)
+        for name, p in it.probes.items():
+            if p is not None:
+                f = _probe_finding(it, name, p, th)
+                if f:
+                    findings.append(f)
+        findings += _watch_findings(it, th)
+        if it.margin < th.low_margin:
+            findings.append(Finding("LOW_MARGIN", "low", f"'{it.label}' won by a margin of {it.margin:.2f} in the "
+                                    "shadow model's label probabilities.", it.id,
+                                    {"margin": round(it.margin, 4), "probs": {k: round(v, 4) for k, v in it.probs.items()}}))
+    if trace.sae_fve < th.sae_fve:
+        findings.append(Finding("SAE_UNDER_EXPLAINS", "low", f"The sparse autoencoder explains {trace.sae_fve:.2f} of the "
+                                f"activation variance at {trace.shadow.hook}.", None, {"sae_fve": round(trace.sae_fve, 4)}))
+    share = synthetic_share(task)
+    if share > th.synthetic_share:
+        findings.append(Finding("SYNTHETIC_SHARE", "medium", f"{share:.0%} of the data is synthetic by ancestry "
+                                f"(threshold {th.synthetic_share:.0%}).", None, {"synthetic_share": share}))
+    order = {it.id: n for n, it in enumerate(trace.items)}
+    findings.sort(key=lambda f: (SEVERITY_ORDER[f.severity], f.rule_id, order.get(f.location or "", -1),
+                                 f.evidence.get("feature", -1)))
+    return findings
+
+
+def guardrails(findings: list[Finding]) -> list[Item]:
+    """One guardrail per rule that fired, worst first. Items the researcher accepts, revises or rejects."""
+    worst: dict[str, int] = {}
+    where: dict[str, list[str]] = {}
+    for f in findings:
+        worst[f.rule_id] = min(worst.get(f.rule_id, 9), SEVERITY_ORDER[f.severity])
+        loc = f.location or "the task"
+        if loc not in where.setdefault(f.rule_id, []):
+            where[f.rule_id].append(loc)
+    rules = sorted(worst, key=lambda r: (worst[r], list(RULES).index(r)))
+    return [Item(id=r, text=RULES[r][1], origin="scaffold",
+                 rationale=f"{RULES[r][0]}: {', '.join(where[r])}.") for r in rules]
 
 
 def final_items(items: list[Item], decisions: list[Decision]) -> list[Item]:
-    """The accepted and revised items, revisions applied, in item order. Rejected and
-    undecided items are left out."""
+    """The accepted and revised guardrails, revisions applied, in item order. Rejected and
+    undecided ones are left out."""
     by_id = {d.item_id: d for d in decisions}
     out = []
     for it in items:
@@ -56,26 +163,18 @@ def final_items(items: list[Item], decisions: list[Decision]) -> list[Item]:
     return out
 
 
-def check_items(items: list[Item]) -> list[Finding]:
-    """Run the rules over items. Same input, same findings, same order.
-
-    TEMPLATE: replace the placeholder rules with the tool's real rules or algorithm.
-    """
-    findings: list[Finding] = []
-    for it in items:
-        if not it.text.strip():
-            findings.append(Finding("EMPTY_FIELD", "low", f"Field '{it.id}' is empty.", it.id))
-        for rule_id, (pattern, severity, message) in PHRASE_RULES.items():
-            if pattern.search(it.text):
-                findings.append(Finding(rule_id, severity, message.format(id=it.id), it.id))
-    findings.sort(key=lambda f: (SEVERITY_ORDER[f.severity], f.rule_id, f.location or ""))
-    return findings
-
-
-def analyze(doc: dict[str, Any]) -> Report:
-    """Run the rule-based engine over an input document."""
+def analyze(task: Task, trace: Trace, th: Thresholds = Thresholds(), *, allow_mismatch: bool = False) -> Report:
+    """The report for one task and its recorded trace."""
     from . import __version__
 
-    items = items_from(doc)
-    return Report(tool=TOOL_NAME, version=__version__, items=items, findings=check_items(items),
-                  study_id=str(doc.get("study_id") or ""), researcher_id=str(doc.get("researcher_id") or ""))
+    if trace.task_sha256 != task_sha256(task) and not allow_mismatch:
+        raise ValueError("The trace was recorded for a different version of this task (task hash differs). "
+                         "Record it again with `nrt trace`.")
+    known = {i.id for i in task.items}
+    stray = [it.id for it in trace.items if it.id not in known]
+    if stray:
+        raise ValueError(f"The trace has items the task does not: {', '.join(stray)}")
+    findings = check(task, trace, th)
+    return Report(tool=TOOL_NAME, version=__version__, task_id=task.task_id, shadow=trace.shadow, thresholds=th,
+                  items=guardrails(findings), findings=findings, synthetic_share=synthetic_share(task),
+                  study_id=task.study_id, researcher_id=task.researcher_id)
