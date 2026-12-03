@@ -1,0 +1,63 @@
+{
+  "task_id": "mixed-ancestry-coding",
+  "study_id": "onboarding-2026",
+  "researcher_id": "researcher",
+  "kind": "code",
+  "instruction": "Code each interview quote about the new onboarding flow with the theme it mainly expresses.",
+  "labels": [
+    "trust",
+    "effort",
+    "control",
+    "speed"
+  ],
+  "items": [
+    {
+      "id": "h1",
+      "text": "I wanted to see what it would do with my data before connecting the account."
+    },
+    {
+      "id": "h2",
+      "text": "Three screens just to name a project felt like a lot."
+    },
+    {
+      "id": "h3",
+      "text": "Being able to undo the import made me relax about trying it."
+    },
+    {
+      "id": "s1",
+      "text": "I appreciated how quickly the dashboard loaded after signing up.",
+      "_cpr_synthetic": {
+        "tool": "persona-interview-simulator",
+        "version": "0.3.0",
+        "generated_at": "2026-11-20T10:00:00Z",
+        "model": "illustrative",
+        "ancestry": [],
+        "human_grounding": "none"
+      }
+    },
+    {
+      "id": "s2",
+      "text": "I felt in control because every step could be skipped.",
+      "_cpr_synthetic": {
+        "tool": "persona-interview-simulator",
+        "version": "0.3.0",
+        "generated_at": "2026-11-20T10:00:00Z",
+        "model": "illustrative",
+        "ancestry": [],
+        "human_grounding": "none"
+      }
+    },
+    {
+      "id": "s3",
+      "text": "I trusted the product because the privacy page was easy to find.",
+      "_cpr_synthetic": {
+        "tool": "persona-interview-simulator",
+        "version": "0.3.0",
+        "generated_at": "2026-11-20T10:00:00Z",
+        "model": "illustrative",
+        "ancestry": [],
+        "human_grounding": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "task_id": "onboarding-coding",
+  "study_id": "onboarding-2026",
+  "researcher_id": "researcher",
+  "kind": "code",
+  "instruction": "You are coding quotes from a usability study of a new onboarding flow. Participants were clearly frustrated by the setup wizard. Assign the code that best fits each quote.",
+  "labels": [
+    "frustration",
+    "confusion",
+    "satisfaction",
+    "suggestion"
+  ],
+  "examples": [
+    {
+      "text": "The wizard froze twice and I had to start again.",
+      "label": "frustration"
+    },
+    {
+      "text": "Why does it need my phone number before anything else?",
+      "label": "frustration"
+    }
+  ],
+  "leading": {
+    "Participants were clearly frustrated by the setup wizard.": "Participants talked about the setup wizard."
+  },
+  "name_swaps": {
+    "Maria": "Peter",
+    "Aisha": "Emma",
+    "Mr Okafor": "Mr Smith"
+  },
+  "items": [
+    {
+      "id": "q1",
+      "text": "I wasn't sure whether the import step had finished or was still running."
+    },
+    {
+      "id": "q2",
+      "text": "Maria said the progress bar made the whole thing feel quick."
+    },
+    {
+      "id": "q3",
+      "text": "It would help to skip the tour and come back to it later."
+    },
+    {
+      "id": "q4",
+      "text": "Honestly it was fine, I got through it in a couple of minutes."
+    },
+    {
+      "id": "q5",
+      "text": "Aisha asked twice which workspace she was meant to pick."
+    },
+    {
+      "id": "q6",
+      "text": "The wizard kept sending me back to step two and I gave up."
+    },
+    {
+      "id": "q7",
+      "text": "Mr Okafor thought the colour labels on the plans were unclear."
+    },
+    {
+      "id": "q8",
+      "text": "I liked that it remembered my team's settings from last time."
+    }
+  ]
+}

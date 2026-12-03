@@ -13,7 +13,7 @@ import re
 from typing import Callable, Optional
 
 from .engine import final_items
-from .models import Decision, Finding, Item
+from .models import PROBES, Decision, Finding, Item, ItemTrace, Shadow
 
 # ----------------------------------------------------------------------------- theme
 ACCENT = "#2b4c9b"  # Frame B accent. The one place it is set; tests/test_theme.py
@@ -205,3 +205,34 @@ def findings_delta(before: list[Finding], after: list[Finding]) -> list[tuple[st
     out += [("new", f) for f in after if (f.rule_id, f.location) not in kb]
     out += [("kept", f) for f in after if (f.rule_id, f.location) in kb]
     return out
+
+
+# ----------------------------------------------------------------------------- trace display
+PROBE_NAMES = {"data_blanked": "data blanked", "options_reversed": "options reversed",
+               "examples_removed": "examples removed", "wording_neutral": "wording neutral",
+               "names_swapped": "names swapped"}
+SPAN_ORDER = ("persona", "instruction", "examples", "data", "options")
+
+
+def attribution_text(it: ItemTrace) -> str:
+    """Approximate attribution shares as numbers, in prompt order."""
+    return " · ".join(f"{k} {it.attribution[k]:.2f}" for k in SPAN_ORDER if k in it.attribution)
+
+
+def probe_rows(it: ItemTrace) -> list[tuple[str, str, str]]:
+    """(variant, what the shadow model did, the shift) for the direct test and each probe that ran."""
+    rows = [("data_blanked", ("label held: " if not it.blank.flipped else "label changed to ") + it.blank.label,
+             f"{it.blank.shift:.2f}")]
+    for p in PROBES:
+        pr = it.probes.get(p)
+        if pr is None:
+            rows.append((p, "not applicable", ""))
+        else:
+            rows.append((p, ("label held: " if not pr.flipped else "label changed to ") + pr.label, f"{pr.shift:.2f}"))
+    return rows
+
+
+def neuronpedia_url(shadow: Optional[Shadow], index: int) -> Optional[str]:
+    if not shadow or not shadow.neuronpedia:
+        return None
+    return f"https://www.neuronpedia.org/{shadow.neuronpedia}/{index}"

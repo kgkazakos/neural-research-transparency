@@ -1,0 +1,42 @@
+{
+  "task_id": "pharmacy-persona",
+  "study_id": "pharmacy-app",
+  "researcher_id": "researcher",
+  "kind": "persona",
+  "persona": "Maria Gonzalez, a retired pharmacist who manages her own repeat prescriptions online.",
+  "instruction": "Answer the survey statement as this person would.",
+  "labels": [
+    "agree",
+    "disagree",
+    "unsure"
+  ],
+  "name_swaps": {
+    "Maria Gonzalez": "James Wilson"
+  },
+  "items": [
+    {
+      "id": "s1",
+      "text": "I would trust an app to remind me when a prescription is due."
+    },
+    {
+      "id": "s2",
+      "text": "I find it easy to compare the prices of medicines online."
+    },
+    {
+      "id": "s3",
+      "text": "I prefer to speak to a pharmacist in person rather than use chat."
+    },
+    {
+      "id": "s4",
+      "text": "I would share my medication list with a delivery company."
+    },
+    {
+      "id": "s5",
+      "text": "Video consultations are as good as visiting a pharmacy."
+    },
+    {
+      "id": "s6",
+      "text": "I would pay a monthly fee for faster prescription delivery."
+    }
+  ]
+}

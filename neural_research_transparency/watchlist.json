@@ -1,4 +1,88 @@
 {
-  "about": "Watchlist SAE features per shadow model. Labels are Neuronpedia's proposed labels (automated descriptions, not verified). Curated by searching the proposed labels and checking each feature's top activations.",
-  "saes": {}
+  "about": "Watchlist SAE features per shadow model. Each label is Neuronpedia's proposed label (an automated description written by the explainer model named in label_source, not a verified one). Selected by searching the proposed labels of the whole SAE for agreement and for demographic content; they are not validated beyond that.",
+  "saes": {
+    "google/gemma-3-4b-it": {
+      "sae_release": "gemma-scope-2-4b-it-res",
+      "sae_id": "layer_17_width_16k_l0_medium",
+      "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k",
+      "label_source": "Neuronpedia explanations export, explainer gemini-2.5-flash-lite, fetched 2026-12-03",
+      "features": [
+        {
+          "index": 1480,
+          "group": "agreement",
+          "label": "laden models, insincere agreement"
+        },
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "strong agreement/certainty"
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "validating feelings and arguments"
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "agreement and understanding"
+        },
+        {
+          "index": 15307,
+          "group": "agreement",
+          "label": "enthusiastic positive affirmation and encouragement"
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "dialogue responses and agreement"
+        },
+        {
+          "index": 876,
+          "group": "demographic",
+          "label": "names and female given names"
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "ethnic and national background"
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "racial, ethnic, racism"
+        },
+        {
+          "index": 4047,
+          "group": "demographic",
+          "label": "male sex"
+        },
+        {
+          "index": 8136,
+          "group": "demographic",
+          "label": "female/women"
+        },
+        {
+          "index": 10909,
+          "group": "demographic",
+          "label": "gendered language, male and female"
+        },
+        {
+          "index": 12231,
+          "group": "demographic",
+          "label": "age, years, old"
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "elderly health and dementia"
+        },
+        {
+          "index": 15207,
+          "group": "demographic",
+          "label": "people's first names"
+        }
+      ]
+    }
+  }
 }

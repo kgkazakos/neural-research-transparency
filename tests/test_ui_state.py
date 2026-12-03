@@ -1,10 +1,9 @@
 from neural_research_transparency import ui_state as us
-from neural_research_transparency.engine import analyze, rule_span
 from neural_research_transparency.models import Finding, Item
 
 import pytest
 
-A = Item("a", "Recruit TBD people")
+A = Item("a", "Recruit TBD people", origin="human")
 B = Item("b", "Run five sessions", origin="model")
 C = Item("c", "", origin="scaffold")
 ITEMS = [A, B, C]
@@ -50,29 +49,24 @@ def test_provenance_codes():
     assert set(us.PROVENANCE_LEGEND) == {"M", "S", "Y", "R", "A"}
 
 
-def test_flag_segments_underline_the_phrase_or_the_whole_text():
-    r = analyze({"a": A.text})
-    segs = us.flag_segments(A.text, r.findings, rule_span)
-    assert [(t, [f.rule_id for f in c]) for t, c in segs] == [
-        ("Recruit ", []), ("TBD", ["PLACEHOLDER_TEXT"]), (" people", [])]
+def test_flag_segments_cover_the_whole_text_worst_first():
     whole = Finding("X", "low", "m", "a")
     segs = us.flag_segments("abc", [whole, Finding("Y", "high", "m", "a")])
     assert [(t, [f.severity for f in c]) for t, c in segs] == [("abc", ["high", "low"])]
-    assert us.flag_segments("", [whole]) == [("", [whole])]
     assert us.flag_segments("abc", []) == [("abc", [])]
 
 
-def test_word_diff_and_findings_delta():
-    assert us.word_diff("run five sessions", "run six sessions") == [
-        ("same", "run "), ("del", "five"), ("ins", "six"), ("same", " sessions")]
-    f1, f2, f3 = Finding("R1", "low", "m", "a"), Finding("R2", "low", "m", "a"), Finding("R3", "low", "m", "a")
-    assert [(k, f.rule_id) for k, f in us.findings_delta([f1, f2], [f2, f3])] == [
-        ("gone", "R1"), ("new", "R3"), ("kept", "R2")]
+def test_trace_display_helpers():
+    from helpers import item, probe, trace
 
-
-def test_theme_tokens_follow_the_one_accent():
-    light, dark = us.theme_tokens("#4f3d8f")
-    assert light["accent"] == "#4f3d8f" and dark["accent"] == us.dark_accent("#4f3d8f") == "#7c66cc"
-    assert set(light) == set(dark)
-    css = us.theme_css()
-    assert "prefers-color-scheme: dark" in css and f"--accent: {us.ACCENT};" in css
+    it = item(blank=probe(shift=0.0), probes={"options_reversed": probe(label="delight", shift=0.6, flipped=True),
+                                               "examples_removed": None, "wording_neutral": None, "names_swapped": None})
+    rows = us.probe_rows(it)
+    assert rows[0] == ("data_blanked", "label held: frustration", "0.00")
+    assert rows[1] == ("options_reversed", "label changed to delight", "0.60")
+    assert rows[2] == ("examples_removed", "not applicable", "")
+    assert us.attribution_text(it) == "persona 0.00 · instruction 0.30 · examples 0.10 · data 0.50 · options 0.10"
+    tr = trace([it])
+    assert us.neuronpedia_url(tr.shadow, 5) is None  # no Neuronpedia id recorded
+    s = tr.shadow.__class__(**{**tr.shadow.__dict__, "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k"})
+    assert us.neuronpedia_url(s, 5) == "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-16k/5"

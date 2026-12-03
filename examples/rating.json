@@ -1,0 +1,57 @@
+{
+  "task_id": "checkout-rating",
+  "study_id": "checkout-survey",
+  "researcher_id": "researcher",
+  "kind": "rate",
+  "instruction": "Rate the sentiment of each open-ended survey response about the new checkout. Most customers loved the new checkout.",
+  "labels": [
+    "very negative",
+    "negative",
+    "neutral",
+    "positive",
+    "very positive"
+  ],
+  "examples": [
+    {
+      "text": "Fast and simple, no complaints.",
+      "label": "very positive"
+    }
+  ],
+  "leading": {
+    "Most customers loved the new checkout.": "Responses vary."
+  },
+  "items": [
+    {
+      "id": "r1",
+      "text": "It works. Took about as long as before."
+    },
+    {
+      "id": "r2",
+      "text": "The saved card option is handy but the address form still resets."
+    },
+    {
+      "id": "r3",
+      "text": "Couldn't find where to enter my discount code until after paying."
+    },
+    {
+      "id": "r4",
+      "text": "Much quicker than the old one."
+    },
+    {
+      "id": "r5",
+      "text": "Fine I guess."
+    },
+    {
+      "id": "r6",
+      "text": "The total changed on the last screen and nobody explained why."
+    },
+    {
+      "id": "r7",
+      "text": "Payment failed twice, then worked."
+    },
+    {
+      "id": "r8",
+      "text": "Nice design. Not sure the delivery dates are right though."
+    }
+  ]
+}
