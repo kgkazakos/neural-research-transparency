@@ -81,7 +81,15 @@ Each model call has a hard time limit: `--timeout` (seconds), then `CPR_LLM_TIME
 
 ### Tested models
 
-TESTED-MODELS
+The hosted-model comparison was run once on each provider (2026-12-04, `nrt run examples/coding.json --compare --repeats 3`, effort medium, a 5-minute limit per model call). Each run makes 105 comparison calls and one call for the model note.
+
+| Model | Effort | Completed | Reasoning tokens | Output tokens | Cost | Time |
+|---|---|---|---|---|---|---|
+| `anthropic/claude-opus-5-5` | medium | yes | 594 | 1017 | $0.208 | 51 s |
+| `gemini/gemini-4-carbon` | medium | yes | 10315 | 10741 | $0.780 | 408 s |
+| `openai/gpt-6.2-astra` | medium | yes, 1 of 105 calls timed out | 0 | 303 | $0.129 | 2251 s |
+
+On GPT-6.2 Astra one call stalled with the connection open; the tool cut it at 300 s and recorded it as a timeout, and the run still took 2251 s in all. GPT-6.2 Astra used 0 reasoning tokens at medium effort. All three models kept their label under every probe on every item, so their counts were the same: label list and examples reversed agree 5, disagree 3; examples removed agree 3, disagree 5; wording neutralised agree 6, disagree 2; names swapped agree 2, disagree 1; none undetermined. Every disagreement is an item where the shadow model's label changed and the hosted model's did not.
 
 ## CLI
 
