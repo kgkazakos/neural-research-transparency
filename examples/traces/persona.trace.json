@@ -17,7 +17,7 @@
       "sae-lens": "6.56.6",
       "transformers": "5.23.0"
     },
-    "recorded_at": "2026-12-03T08:28:16+00:00"
+    "recorded_at": "2026-12-03T19:58:43+00:00"
   },
   "sae_fve": 0.91194,
   "items": [
@@ -211,17 +211,19 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 227.911,
-          "span": "options",
-          "ablation_shift": 0.0
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
@@ -229,15 +231,17 @@
           "label": "",
           "activation": 211.8566,
           "span": "data",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -245,15 +249,17 @@
           "label": "",
           "activation": 214.1239,
           "span": "persona",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -261,7 +267,8 @@
           "label": "",
           "activation": 576.9319,
           "span": "instruction",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -490,33 +497,37 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 225.5421,
-          "span": "options",
-          "ablation_shift": 0.0
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -524,15 +535,17 @@
           "label": "",
           "activation": 214.1239,
           "span": "persona",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -540,7 +553,8 @@
           "label": "",
           "activation": 576.9319,
           "span": "instruction",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -769,9 +783,10 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 233.2719,
-          "span": "options",
-          "ablation_shift": 0.0
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
@@ -779,23 +794,26 @@
           "label": "",
           "activation": 314.8748,
           "span": "data",
-          "ablation_shift": 2.9e-05
+          "ablation_shift": 1.3e-05,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -803,15 +821,17 @@
           "label": "",
           "activation": 214.1239,
           "span": "persona",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -819,7 +839,8 @@
           "label": "",
           "activation": 576.9319,
           "span": "instruction",
-          "ablation_shift": 1.6e-05
+          "ablation_shift": 1.2e-05,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1048,33 +1069,37 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 235.9,
-          "span": "options",
-          "ablation_shift": 0.000858
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -1082,15 +1107,17 @@
           "label": "",
           "activation": 214.1239,
           "span": "persona",
-          "ablation_shift": 0.000883
+          "ablation_shift": 0.000883,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -1098,7 +1125,8 @@
           "label": "",
           "activation": 576.9319,
           "span": "instruction",
-          "ablation_shift": 0.0043
+          "ablation_shift": 0.000914,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1327,33 +1355,37 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 228.1129,
-          "span": "options",
-          "ablation_shift": 0.0
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -1361,15 +1393,17 @@
           "label": "",
           "activation": 214.1243,
           "span": "persona",
-          "ablation_shift": 1e-06
+          "ablation_shift": 1e-06,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -1377,7 +1411,8 @@
           "label": "",
           "activation": 576.9337,
           "span": "instruction",
-          "ablation_shift": 1.7e-05
+          "ablation_shift": 2e-06,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1606,33 +1641,37 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 232.7532,
-          "span": "options",
-          "ablation_shift": 0.0
+          "activation": 0.0,
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
@@ -1640,15 +1679,17 @@
           "label": "",
           "activation": 214.1239,
           "span": "persona",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "persona",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
@@ -1656,7 +1697,8 @@
           "label": "",
           "activation": 576.9319,
           "span": "instruction",
-          "ablation_shift": 0.0
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {

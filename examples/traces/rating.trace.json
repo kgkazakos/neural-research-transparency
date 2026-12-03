@@ -17,7 +17,7 @@
       "sae-lens": "6.56.6",
       "transformers": "5.23.0"
     },
-    "recorded_at": "2026-12-03T08:27:21+00:00"
+    "recorded_at": "2026-12-03T19:57:52+00:00"
   },
   "sae_fve": 0.907968,
   "items": [
@@ -213,57 +213,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 190.4306,
-          "span": "options",
-          "ablation_shift": 8e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -511,57 +518,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 193.0358,
-          "span": "options",
-          "ablation_shift": 0.000728
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -809,57 +823,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 189.8124,
-          "span": "options",
-          "ablation_shift": 2e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1107,57 +1128,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 187.8209,
-          "span": "options",
-          "ablation_shift": 9.2e-05
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1405,57 +1433,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 178.1842,
-          "span": "options",
-          "ablation_shift": 7e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -1703,57 +1738,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 183.2343,
-          "span": "options",
-          "ablation_shift": 1e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -2001,57 +2043,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 190.3598,
-          "span": "options",
-          "ablation_shift": 8e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
@@ -2299,57 +2348,64 @@
           "index": 4215,
           "group": "agreement",
           "label": "",
-          "activation": 193.3069,
-          "span": "options",
-          "ablation_shift": 7e-06
+          "activation": 0.0,
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7347,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 7463,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 166.6
         },
         {
           "index": 16235,
           "group": "agreement",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 0.0
         },
         {
           "index": 1484,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 201.4
         },
         {
           "index": 3886,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 251.1
         },
         {
           "index": 10402,
           "group": "demographic",
           "label": "",
           "activation": 0.0,
-          "span": "template",
-          "ablation_shift": 0.0
+          "span": "instruction",
+          "ablation_shift": 0.0,
+          "fires_above": 419.6
         }
       ],
       "probes": {
