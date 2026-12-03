@@ -13,8 +13,8 @@ Measured per item:
 - the four perturbation probes (tasks.PROBES), where they apply
 - attribution share per span: gradient x input at the embeddings of log p(label), summed
   over each span's tokens. Approximate, and only supporting evidence.
-- top sparse-autoencoder features per span (max activation over the span's tokens), with
-  Neuronpedia's proposed labels
+- top sparse-autoencoder features per span (max activation over the span's tokens), as
+  indices: labels are never stored in a trace (labels.py fetches them for display)
 - watchlist features: activation, and the label shift when the feature is ablated (its decoder
   contribution subtracted at every position, the SAE error term kept)
 and, over the whole run, the fraction of variance the SAE reconstruction explains at the hook.
@@ -24,11 +24,9 @@ from __future__ import annotations
 
 import json
 import math
-import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from importlib import metadata, resources
-from pathlib import Path
 from typing import Any, Callable, Optional
 
 import torch
@@ -43,8 +41,6 @@ KNOWN_SAES = {
     "google/gemma-3-1b-it": ("gemma-scope-2-1b-it-res", "layer_13_width_16k_l0_medium"),
 }
 TOP_K = 8
-NEURONPEDIA = "https://www.neuronpedia.org/api/feature"
-LABEL_CACHE = Path(os.environ.get("NRT_CACHE", Path.home() / ".cache" / "neural-research-transparency"))
 
 Progress = Callable[[str], None]
 
@@ -73,42 +69,9 @@ def tvd(p: dict[str, float], q: dict[str, float]) -> float:
 
 
 def load_watchlist(model: str) -> list[dict[str, Any]]:
-    """The curated watchlist for a shadow model's SAE: [{index, group, label}], empty if none."""
+    """The validated watchlist for a shadow model's SAE: [{index, group}], empty if none."""
     data = json.loads(resources.files("neural_research_transparency").joinpath("watchlist.json").read_text("utf-8"))
     return data.get("saes", {}).get(model, {}).get("features", [])
-
-
-# ----------------------------------------------------------------------------- proposed labels
-class Labels:
-    """Neuronpedia's proposed labels for SAE features, cached on disk. Missing labels stay empty."""
-
-    def __init__(self, neuronpedia_id: str, enabled: bool = True):
-        self.id = neuronpedia_id
-        self.enabled = enabled and bool(neuronpedia_id)
-        self.path = LABEL_CACHE / "neuronpedia" / (neuronpedia_id.replace("/", "__") + ".json")
-        self.cache: dict[str, str] = json.loads(self.path.read_text("utf-8")) if self.path.exists() else {}
-        self.failed = 0
-
-    def get(self, index: int) -> str:
-        key = str(index)
-        if key in self.cache or not self.enabled:
-            return self.cache.get(key, "")
-        import urllib.request
-
-        try:
-            with urllib.request.urlopen(f"{NEURONPEDIA}/{self.id}/{index}", timeout=20) as r:
-                d = json.load(r)
-            ex = d.get("explanations") or []
-            self.cache[key] = (ex[0].get("description") or "").strip() if ex else ""
-        except Exception:
-            self.failed += 1
-            return ""
-        return self.cache[key]
-
-    def save(self) -> None:
-        if self.cache:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(self.cache, indent=0, sort_keys=True), "utf-8")
 
 
 # ----------------------------------------------------------------------------- runner
@@ -263,10 +226,9 @@ def _probe(dist: dict[str, float], base: dict[str, float]) -> Probe:
 
 
 def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] = None, sae_id: Optional[str] = None,
-           device: Optional[str] = None, labels: bool = True, progress: Progress = lambda m: None) -> Trace:
+           device: Optional[str] = None, progress: Progress = lambda m: None) -> Trace:
     """Run the task through the shadow model and return its trace."""
     run = Runner(model, sae_release, sae_id, device, progress)
-    names = Labels(run.shadow.neuronpedia, enabled=labels)
     watchlist = load_watchlist(model) if (sae_release is None or KNOWN_SAES.get(model) == (sae_release, sae_id)) else []
     items = []
     for n, item in enumerate(task.items, 1):
@@ -290,7 +252,7 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
             rows = [i for i, k in enumerate(enc.span) if k == kind]
             mx = f[rows].max(0).values
             vals, idx = mx.topk(TOP_K)
-            feats[kind] = [Feature(int(i), round(float(v), 4), names.get(int(i))) for v, i in zip(vals, idx) if v > 0]
+            feats[kind] = [Feature(int(i), round(float(v), 4)) for v, i in zip(vals, idx) if v > 0]
 
         watch = []
         for w in watchlist:
@@ -302,14 +264,11 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
             if act > 0:
                 ad, _ = run.label_dist(enc, task.labels, hooks=[run.ablation_hook(i)])
                 shift = tvd(ad, dist)
-            watch.append(WatchFeature(i, w["group"], w.get("label", ""), round(act, 4), where, round(shift, 6)))
+            watch.append(WatchFeature(i, w["group"], "", round(act, 4), where, round(shift, 6)))
 
         items.append(ItemTrace(id=item.id, label=label, probs={k: round(v, 6) for k, v in dist.items()},
                                margin=round(ordered[0] - ordered[1], 6), label_mass=round(mass, 6),
                                attribution=attribution, features=feats, watch=watch, probes=probes, blank=blank))
-    names.save()
-    if names.failed:
-        progress(f"Note: {names.failed} proposed labels could not be fetched from Neuronpedia and are left empty.")
     fve = 1.0 - run._fve_num / run._fve_den if run._fve_den else 0.0
     shadow = Shadow(**{**run.shadow.__dict__, "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     return Trace(task_id=task.task_id, task_sha256=task_sha256(task), shadow=shadow, sae_fve=round(fve, 6),

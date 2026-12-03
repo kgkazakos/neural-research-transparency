@@ -42,30 +42,30 @@ def _fake(answers):
 
 
 def _trace():
-    return trace([item("q1", probes={"options_reversed": probe(label="delight", shift=0.5, flipped=True),
+    return trace([item("q1", probes={"labels_and_examples_reversed": probe(label="delight", shift=0.5, flipped=True),
                                      "examples_removed": probe(shift=0.0), "wording_neutral": None,
                                      "names_swapped": probe(shift=0.0)})])
 
 
 def test_agreement_per_probe_as_counts():
     call = _fake({"original": ["frustration"] * 3,
-                  "options_reversed": ["delight", "delight", "frustration"],  # hosted changed; shadow flipped: agree
+                  "labels_and_examples_reversed": ["delight", "delight", "frustration"],  # hosted changed; shadow flipped: agree
                   "examples_removed": ["confusion"] * 3,  # hosted changed; shadow held: disagree
                   "names_swapped": ["frustration", "confusion", "delight"]})  # no majority: undetermined
     cmp = compare(task(), _trace(), "any/model", repeats=3, _call=call, workers=1)
     by = {c.probe: c for c in cmp.cells}
-    assert by["options_reversed"].agreement == "agree" and by["options_reversed"].hosted_changed is True
+    assert by["labels_and_examples_reversed"].agreement == "agree" and by["labels_and_examples_reversed"].hosted_changed is True
     assert by["examples_removed"].agreement == "disagree"
     assert by["names_swapped"].agreement == "undetermined" and by["names_swapped"].hosted_changed is None
     assert "wording_neutral" not in by  # not applicable to the shadow item: not run on the hosted model either
-    assert cmp.counts()["options_reversed"] == {"agree": 1, "disagree": 0, "undetermined": 0}
+    assert cmp.counts()["labels_and_examples_reversed"] == {"agree": 1, "disagree": 0, "undetermined": 0}
     assert cmp.usage == {"calls": 12, "input_tokens": 120, "output_tokens": 24, "reasoning_tokens": 0}
     assert cmp.notes == [] and cmp.model_note is None
 
 
 def test_failed_calls_are_notes_not_silence():
     boom = RuntimeError("bad key sk-abcdefghijklmnop")
-    call = _fake({"original": [boom] * 3, "options_reversed": ["delight"] * 3, "examples_removed": ["x"] * 3,
+    call = _fake({"original": [boom] * 3, "labels_and_examples_reversed": ["delight"] * 3, "examples_removed": ["x"] * 3,
                   "names_swapped": ["frustration"] * 3})
     cmp = compare(task(), _trace(), "any/model", _call=call, workers=1)
     assert cmp.notes[0] == "model call failed (any/model): RuntimeError: bad key [redacted] (3 of 12 calls)"
@@ -87,7 +87,7 @@ def test_compare_uses_the_hard_time_limit_and_no_sampling_params(monkeypatch):
     monkeypatch.setitem(sys.modules, "litellm", types.SimpleNamespace(completion=completion,
                                                                       supports_reasoning=lambda model: True))
     t0 = time.monotonic()
-    cmp = compare(task(), trace([item("q2", probes={"options_reversed": probe(), "examples_removed": None,
+    cmp = compare(task(), trace([item("q2", probes={"labels_and_examples_reversed": probe(), "examples_removed": None,
                                                     "wording_neutral": None, "names_swapped": None})]),
                   "m", repeats=1, timeout=0.3, workers=2)
     assert time.monotonic() - t0 < 3

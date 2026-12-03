@@ -79,20 +79,38 @@ def distributions_text(d: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
-def features_text(t: Trace, item_id: Optional[str] = None) -> str:
-    """Feature labels are Neuronpedia's proposed labels: automated descriptions, not verified ones."""
-    out = [f"{t.shadow.model} · {t.shadow.sae_release}/{t.shadow.sae_id} · labels are proposed labels (Neuronpedia)"]
+def features_text(t: Trace, item_id: Optional[str] = None, names=None) -> str:
+    """Features with their Neuronpedia links. `names` (labels.Labels) adds proposed labels:
+    machine-written descriptions fetched from Neuronpedia, not verified ones."""
+    from .labels import feature_url
+
+    np_id = t.shadow.neuronpedia
+    if item_id is None:
+        idx = [w.index for it in t.items for w in it.watch if w.activation > 0]
+    else:
+        it = next((i for i in t.items if i.id == item_id), None)
+        if it is None:
+            raise KeyError(f"no item {item_id!r} in the trace")
+        idx = [f.index for fs in it.features.values() for f in fs]
+    if names is not None:
+        names.prefetch(idx)
+
+    def label(i: int) -> str:
+        lab = names.get(i) if names is not None else ""
+        return f"proposed label '{lab}'" if lab else "no proposed label fetched"
+
+    out = [f"{t.shadow.model} · {t.shadow.sae_release}/{t.shadow.sae_id}",
+           "Proposed labels are machine-written (Neuronpedia), fetched for display, not verified."]
+    if names is not None and names.failed:
+        out.append(f"Note: {names.failed} proposed labels could not be fetched from Neuronpedia.")
     if item_id is None:
         for it in t.items:
             fired = [w for w in it.watch if w.activation > 0]
-            out.append(f"{it.id}: " + ("; ".join(f"#{w.index} {w.group} '{w.label}' act {w.activation:.2f} on {w.span}, "
-                                                 f"ablation shift {w.ablation_shift:.3f}" for w in fired)
+            out.append(f"{it.id}: " + ("; ".join(f"#{w.index} {w.group}, {label(w.index)}, act {w.activation:.2f} on "
+                                                 f"{w.span}, ablation shift {w.ablation_shift:.3f}" for w in fired)
                                        or "no watchlist feature fired"))
         return "\n".join(out)
-    it = next((i for i in t.items if i.id == item_id), None)
-    if it is None:
-        raise KeyError(f"no item {item_id!r} in the trace")
     for span, feats in it.features.items():
         out.append(f"{span}:")
-        out += [f"  #{f.index:<6} {f.activation:8.2f}  {f.label}" for f in feats]
+        out += [f"  #{f.index:<6} {f.activation:8.2f}  {label(f.index)}  {feature_url(np_id, f.index) or ''}" for f in feats]
     return "\n".join(out)

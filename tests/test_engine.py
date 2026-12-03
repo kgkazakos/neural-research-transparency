@@ -35,7 +35,7 @@ def test_low_attribution_alone_never_fires_instruction_led():
 
 
 # --- the four perturbation probes
-@pytest.mark.parametrize("probe_name,rule", [("examples_removed", "EXAMPLE_ECHO"), ("options_reversed", "ORDER_SENSITIVE"),
+@pytest.mark.parametrize("probe_name,rule", [("examples_removed", "EXAMPLE_ECHO"), ("labels_and_examples_reversed", "ORDER_SENSITIVE"),
                                              ("wording_neutral", "LEADING_WORDING"), ("names_swapped", "NAME_SENSITIVE")])
 def test_probe_rules_at_the_threshold(probe_name, rule):
     def run(p):
@@ -54,7 +54,8 @@ def test_watchlist_causal_and_present():
          watch(activation=0.0, ablation_shift=0.9, index=5)]  # did not fire: no finding whatever the ablation
     fs = check(task(), trace([item(watch=w)]))
     assert rules(fs) == [("WATCHLIST_CAUSAL", "medium", "q1"), ("WATCHLIST_PRESENT", "low", "q1")]
-    assert "proposed label" in fs[0].message and fs[0].evidence["feature"] == 3
+    assert "feature 3 (agreement)" in fs[0].message and fs[0].evidence["feature"] == 3
+    assert "label" not in " ".join(f"{k}" for k in fs[0].evidence)  # no proposed label in a finding
 
 
 # --- margin, instrument quality, synthetic share
@@ -112,7 +113,7 @@ def test_analyze_is_deterministic_and_refuses_a_mismatched_trace():
 def test_findings_never_claim_correctness_or_the_production_model():
     t = trace([item(margin=0.1, blank=probe(shift=0.0), watch=[watch(ablation_shift=0.5)],
                     probes={p: probe(label="delight", shift=0.5, flipped=True) for p in
-                            ("examples_removed", "options_reversed", "wording_neutral", "names_swapped")})],
+                            ("examples_removed", "labels_and_examples_reversed", "wording_neutral", "names_swapped")})],
               sae_fve=0.1)
     text = " ".join(f.message for f in check(task(), t)).lower()
     for word in ("correct", "wrong", "true", "false", "accurate", "your model", "claude", "gpt"):

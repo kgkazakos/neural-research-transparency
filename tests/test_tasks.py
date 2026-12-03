@@ -22,9 +22,9 @@ def test_persona_comes_first_when_given():
     assert [s for s, _ in segments(t, t.items[0])][0] == "persona"
 
 
-def test_options_reversed_reverses_labels_and_examples():
+def test_labels_and_examples_reversed_reverses_labels_and_examples():
     t = task({**TASK_DOC, "examples": [{"text": "a", "label": "frustration"}, {"text": "b", "label": "delight"}]})
-    txt = _text(t, t.items[0], "options_reversed")
+    txt = _text(t, t.items[0], "labels_and_examples_reversed")
     assert "delight, confusion, frustration." in txt
     assert txt.index("Text: b") < txt.index("Text: a")
 
@@ -56,9 +56,9 @@ def test_probe_applicability():
     t = task()
     q1, q2 = t.items
     assert applicable(t, q1, "names_swapped") and not applicable(t, q2, "names_swapped")
-    assert variants_for(t, q2) == ["original", "options_reversed", "examples_removed", "wording_neutral", "data_blanked"]
+    assert variants_for(t, q2) == ["original", "labels_and_examples_reversed", "examples_removed", "wording_neutral", "data_blanked"]
     bare = task({**TASK_DOC, "examples": [], "leading": {}})
-    assert variants_for(bare, bare.items[1]) == ["original", "options_reversed", "data_blanked"]
+    assert variants_for(bare, bare.items[1]) == ["original", "labels_and_examples_reversed", "data_blanked"]
 
 
 def test_bad_inputs_are_refused_with_plain_messages():

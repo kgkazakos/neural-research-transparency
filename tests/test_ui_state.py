@@ -59,11 +59,11 @@ def test_flag_segments_cover_the_whole_text_worst_first():
 def test_trace_display_helpers():
     from helpers import item, probe, trace
 
-    it = item(blank=probe(shift=0.0), probes={"options_reversed": probe(label="delight", shift=0.6, flipped=True),
+    it = item(blank=probe(shift=0.0), probes={"labels_and_examples_reversed": probe(label="delight", shift=0.6, flipped=True),
                                                "examples_removed": None, "wording_neutral": None, "names_swapped": None})
     rows = us.probe_rows(it)
     assert rows[0] == ("data_blanked", "label held: frustration", "0.00")
-    assert rows[1] == ("options_reversed", "label changed to delight", "0.60")
+    assert rows[1] == ("labels_and_examples_reversed", "label changed to delight", "0.60")
     assert rows[2] == ("examples_removed", "not applicable", "")
     assert us.attribution_text(it) == "persona 0.00 · instruction 0.30 · examples 0.10 · data 0.50 · options 0.10"
     tr = trace([it])

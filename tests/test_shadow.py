@@ -22,27 +22,18 @@ def test_probe_flags_a_changed_top_label():
     assert not shadow._probe({"a": 0.8, "b": 0.2}, {"a": 0.9, "b": 0.1}).flipped
 
 
-def test_labels_read_from_cache_without_network(tmp_path, monkeypatch):
-    monkeypatch.setattr(shadow, "LABEL_CACHE", tmp_path)
-    lab = shadow.Labels("m/src", enabled=True)
-    lab.cache = {"5": "lists"}
-    lab.save()
-    again = shadow.Labels("m/src", enabled=False)
-    assert again.get(5) == "lists" and again.get(6) == ""
-
-
 def test_watchlist_entries_name_index_group_and_label():
     for model in shadow.KNOWN_SAES:
         for w in shadow.load_watchlist(model):
-            assert isinstance(w["index"], int) and w["group"] and "label" in w
+            assert isinstance(w["index"], int) and w["group"] and "label" not in w  # indices only, never labels
 
 
 @pytest.mark.skipif(os.environ.get("NRT_SHADOW_TEST") != "1", reason="runs Gemma; set NRT_SHADOW_TEST=1")
 def test_real_trace_is_reproducible():
     from helpers import task
 
-    a = shadow.record(task(), model="google/gemma-3-1b-it", labels=False)
-    b = shadow.record(task(), model="google/gemma-3-1b-it", labels=False)
+    a = shadow.record(task(), model="google/gemma-3-1b-it", progress=lambda m: None)
+    b = shadow.record(task(), model="google/gemma-3-1b-it", progress=lambda m: None)
     assert [i.label for i in a.items] == [i.label for i in b.items]
     for x, y in zip(a.items, b.items):
         assert abs(x.blank.shift - y.blank.shift) < 1e-3 and abs(x.margin - y.margin) < 1e-3

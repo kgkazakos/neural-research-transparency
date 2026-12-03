@@ -75,7 +75,7 @@ def _has_name(task: Task, item: DataItem) -> bool:
 
 def applicable(task: Task, item: DataItem, probe: str) -> bool:
     """Whether a probe can say anything about this item. A probe that changes nothing is not run."""
-    if probe == "options_reversed":
+    if probe == "labels_and_examples_reversed":
         return True  # every task has at least two labels
     if probe == "examples_removed":
         return bool(task.examples)
@@ -90,7 +90,7 @@ def segments(task: Task, item: DataItem, variant: str = "original") -> Segments:
     """The prompt for one item under one variant, as (span type, text) segments.
 
     original          the task as written
-    options_reversed  label list and worked examples in reverse order
+    labels_and_examples_reversed  label list and worked examples in reverse order
     examples_removed  no worked examples
     wording_neutral   each leading phrase in the instruction replaced by its neutral wording
     names_swapped     each listed name in the data and persona replaced by its counterfactual
@@ -102,9 +102,9 @@ def segments(task: Task, item: DataItem, variant: str = "original") -> Segments:
     if variant == "wording_neutral":
         for phrase, neutral in task.leading:
             instruction = instruction.replace(phrase, neutral)
-    labels = list(reversed(task.labels)) if variant == "options_reversed" else list(task.labels)
+    labels = list(reversed(task.labels)) if variant == "labels_and_examples_reversed" else list(task.labels)
     examples = [] if variant == "examples_removed" else list(task.examples)
-    if variant == "options_reversed":
+    if variant == "labels_and_examples_reversed":
         examples.reverse()
     persona, data = task.persona, item.text
     if variant == "names_swapped":

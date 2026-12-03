@@ -85,6 +85,6 @@ def test_measures_and_features(task_path, tmp_path):
     tp = str(tmp_path / "traces" / "coding.trace.json")
     r = invoke("measures", tp)
     assert r.exit_code == 0 and "blank_shift" in r.output and "Label changes" in r.output
-    r = invoke("features", tp)
-    assert "proposed labels" in r.output and "#7 agreement" in r.output
+    r = invoke("features", tp, "--no-labels")
+    assert "machine-written" in r.output and "#7 agreement, no proposed label fetched" in r.output
     assert invoke("features", tp, "--item", "nope").exit_code != 0

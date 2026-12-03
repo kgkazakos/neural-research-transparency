@@ -117,11 +117,11 @@ def main() -> None:
 @click.option("--sae-release", default=None, help="SAE Lens release matching the shadow model.")
 @click.option("--sae-id", default=None, help="SAE id within the release.")
 @click.option("--device", default=None, help="torch device (default: mps, then cuda, then cpu).")
-@click.option("--no-labels", is_flag=True, help="Do not fetch Neuronpedia's proposed feature labels.")
-def trace(path: str, output: Optional[str], model, sae_release, sae_id, device, no_labels) -> None:
-    """Run a task through the shadow model and record its trace (needs the interp extra)."""
+def trace(path: str, output: Optional[str], model, sae_release, sae_id, device) -> None:
+    """Run a task through the shadow model and record its trace (needs the interp extra).
+    The trace stores feature indices only, never proposed labels."""
     _record(path, output or str(default_trace_path(path)), model=model, sae_release=sae_release, sae_id=sae_id,
-            device=device, labels=False if no_labels else None)
+            device=device)
 
 
 @main.command()
@@ -155,13 +155,17 @@ def export(path: str, output: Optional[str], **kw) -> None:
 @main.command()
 @click.argument("trace_path", type=click.Path(exists=True, dir_okay=False))
 @click.option("--item", "item_id", default=None, help="Show one item's top features per span.")
-def features(trace_path: str, item_id: Optional[str]) -> None:
-    """Watchlist features per item, or one item's top SAE features. Labels are Neuronpedia's proposed labels."""
+@click.option("--no-labels", is_flag=True, help="Do not fetch proposed labels from Neuronpedia (or set NRT_NO_LABELS=1).")
+def features(trace_path: str, item_id: Optional[str], no_labels: bool) -> None:
+    """Watchlist features per item, or one item's top SAE features, with Neuronpedia links and
+    proposed labels (machine-written, fetched from Neuronpedia and cached locally)."""
+    from .labels import Labels, fetching_default
     from .measures import features_text
 
     tr = load_trace(trace_path)
+    names = Labels(tr.shadow.neuronpedia, fetch=fetching_default() and not no_labels)
     try:
-        click.echo(features_text(tr, item_id))
+        click.echo(features_text(tr, item_id, names))
     except KeyError as exc:
         raise click.ClickException(str(exc))
 

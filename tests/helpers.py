@@ -37,13 +37,13 @@ def item(id="q1", label="frustration", margin=0.5, data_share=0.5, blank=None, p
         id=id, label=label, probs={"frustration": 0.7, "confusion": 0.2, "delight": 0.1}, margin=margin,
         attribution={"instruction": 0.3, "options": 0.1, "examples": 0.1, "persona": 0.0, "data": data_share},
         features={}, watch=list(watch),
-        probes=probes if probes is not None else {"options_reversed": probe(), "examples_removed": probe(),
+        probes=probes if probes is not None else {"labels_and_examples_reversed": probe(), "examples_removed": probe(),
                                                   "wording_neutral": probe(), "names_swapped": None},
         blank=blank or probe(label="delight", shift=0.6, flipped=True))
 
 
 def watch(activation=1.0, ablation_shift=0.0, index=7, group="agreement") -> WatchFeature:
-    return WatchFeature(index=index, group=group, label="agreeing with the speaker", activation=activation,
+    return WatchFeature(index=index, group=group, label="", activation=activation,
                         span="instruction", ablation_shift=ablation_shift)
 
 

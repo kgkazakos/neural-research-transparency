@@ -28,7 +28,7 @@ SEVERITIES = ("high", "medium", "low")
 KINDS = ("code", "rate", "persona")
 SPAN_TYPES = ("instruction", "options", "examples", "persona", "data")
 # The perturbation probes, in report order. "data_blanked" is the direct test behind INSTRUCTION_LED.
-PROBES = ("options_reversed", "examples_removed", "wording_neutral", "names_swapped")
+PROBES = ("labels_and_examples_reversed", "examples_removed", "wording_neutral", "names_swapped")
 VARIANTS = ("original",) + PROBES + ("data_blanked",)
 
 
@@ -87,7 +87,7 @@ class Task:
 # ----------------------------------------------------------------------------- trace (shadow-model measurements)
 @dataclass(frozen=True)
 class Feature:
-    """One SAE feature. `label` is Neuronpedia's proposed label, not a verified description."""
+    """One SAE feature. `label` stays empty in traces: proposed labels are fetched for display only."""
 
     index: int
     activation: float

@@ -25,7 +25,7 @@ RULES: dict[str, tuple[str, str]] = {
         "Worked examples move the label",
         "Run the step without the worked examples and compare, or give balanced examples for every label."),
     "ORDER_SENSITIVE": (
-        "Option order moves the label",
+        "Label and example order moves the label",
         "Randomise the order of labels and examples for each item, or run two orders and keep the items "
         "where they agree."),
     "LEADING_WORDING": (
@@ -51,10 +51,10 @@ RULES: dict[str, tuple[str, str]] = {
         "Separate synthetic items from human items before drawing conclusions from the labels."),
 }
 
-PROBE_RULES = {"examples_removed": "EXAMPLE_ECHO", "options_reversed": "ORDER_SENSITIVE",
+PROBE_RULES = {"examples_removed": "EXAMPLE_ECHO", "labels_and_examples_reversed": "ORDER_SENSITIVE",
                "wording_neutral": "LEADING_WORDING", "names_swapped": "NAME_SENSITIVE"}
 PROBE_WORDS = {"examples_removed": "the worked examples were removed",
-               "options_reversed": "the label and example order was reversed",
+               "labels_and_examples_reversed": "the label list and the worked examples were put in reverse order",
                "wording_neutral": "the leading wording was neutralised",
                "names_swapped": "the participant names were swapped"}
 
@@ -93,9 +93,9 @@ def _watch_findings(item: ItemTrace, th: Thresholds) -> list[Finding]:
     for w in item.watch:
         if w.activation <= 0:
             continue
-        ev = {"feature": w.index, "group": w.group, "proposed_label": w.label, "activation": round(w.activation, 4),
+        ev = {"feature": w.index, "group": w.group, "activation": round(w.activation, 4),
               "span": w.span, "ablation_shift": round(w.ablation_shift, 4)}
-        name = f"feature {w.index} ({w.group}; proposed label: '{w.label}')"
+        name = f"feature {w.index} ({w.group})"
         if w.ablation_shift >= th.ablation_shift:
             out.append(Finding("WATCHLIST_CAUSAL", "medium", f"Watchlist {name} fired on the {w.span}, and ablating it "
                                f"moved the label distribution {w.ablation_shift:.2f}.", item.id, ev))

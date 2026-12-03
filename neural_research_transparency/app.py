@@ -189,6 +189,11 @@ with settings:
     pasted_task = st.text_area("Or paste a task (JSON)", key="paste", height=100, placeholder='{"instruction": "..."}')
     pasted_trace = st.text_area("and its trace (JSON, from nrt trace)", key="paste_trace", height=80,
                                 placeholder='{"schema": "cpr.nrt.trace/1", ...}')
+    from neural_research_transparency.labels import Labels, fetching_default
+
+    fetch_labels = st.toggle("Fetch proposed labels from Neuronpedia", value=fetching_default(), key="fetch_labels",
+                             help="Machine-written feature descriptions, fetched when shown and cached locally. "
+                                  "Off: indices and links only.")
     with st.expander("Thresholds (provisional)"):
         st.caption(PROVISIONAL)
         _d = Thresholds()
@@ -235,6 +240,7 @@ except (json.JSONDecodeError, ValueError, KeyError) as exc:
     st.stop()
 
 items = report.items  # guardrails
+names = Labels(trace.shadow.neuronpedia, fetch=fetch_labels)
 by_id = {i.id: i for i in items}
 data_by_id = {d.id: d for d in task.items}
 
@@ -322,20 +328,26 @@ def render_data_item(it) -> None:
     rows.append(("attribution (approx.)", esc(us.attribution_text(it))))
     st.markdown("<div class='measure'>" + "<br/>".join(f"<span class='k'>{k}</span>{v}" for k, v in rows) + "</div>",
                 unsafe_allow_html=True)
-    with st.expander("Features (proposed labels)"):
+    with st.expander("Features"):
         fired = [w for w in it.watch if w.activation > 0]
-        lines = []
+        names.prefetch([w.index for w in fired] + [f.index for fs in it.features.values() for f in fs])
+
+        def proposed(i: int) -> str:
+            lab = names.get(i)
+            return f"proposed label '{esc(lab)}'" if lab else "no proposed label fetched"
+
+        lines = ["Proposed labels are machine-written descriptions from Neuronpedia, not verified ones."]
         for w in fired:
             url = us.neuronpedia_url(trace.shadow, w.index)
             idx = f"<a href='{esc(url)}'>#{w.index}</a>" if url else f"#{w.index}"
-            lines.append(f"watchlist · {esc(w.group)} · {idx} proposed label '{esc(w.label)}' · on the {esc(w.span)} · "
+            lines.append(f"watchlist · {esc(w.group)} · {idx} {proposed(w.index)} · on the {esc(w.span)} · "
                          f"ablation moved the label {w.ablation_shift:.2f}")
         for span in us.SPAN_ORDER:
             for f in it.features.get(span, []):
                 url = us.neuronpedia_url(trace.shadow, f.index)
                 idx = f"<a href='{esc(url)}'>#{f.index}</a>" if url else f"#{f.index}"
-                lines.append(f"{esc(span)} · {idx} {esc(f.label) or '(no proposed label)'} · activation {f.activation:.1f}")
-        st.markdown("<div class='muted'>" + ("<br/>".join(lines) or "No features recorded.") + "</div>",
+                lines.append(f"{esc(span)} · {idx} {proposed(f.index)} · activation {f.activation:.1f}")
+        st.markdown("<div class='muted'>" + "<br/>".join(lines) + "</div>",
                     unsafe_allow_html=True)
 
 

@@ -12,6 +12,7 @@ APP = str(Path(__file__).resolve().parent.parent / "neural_research_transparency
 
 def start(monkeypatch, **params):
     monkeypatch.setenv("CPR_LLM_MODEL", "none/none")  # any model call fails fast
+    monkeypatch.setenv("NRT_NO_LABELS", "1")  # no network: indices and links only
     at = AppTest.from_file(APP, default_timeout=60)
     at.query_params["no_llm"] = "1"
     for k, v in params.items():

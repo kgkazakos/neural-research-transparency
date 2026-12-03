@@ -208,7 +208,7 @@ def findings_delta(before: list[Finding], after: list[Finding]) -> list[tuple[st
 
 
 # ----------------------------------------------------------------------------- trace display
-PROBE_NAMES = {"data_blanked": "data blanked", "options_reversed": "options reversed",
+PROBE_NAMES = {"data_blanked": "data blanked", "labels_and_examples_reversed": "labels and examples reversed",
                "examples_removed": "examples removed", "wording_neutral": "wording neutral",
                "names_swapped": "names swapped"}
 SPAN_ORDER = ("persona", "instruction", "examples", "data", "options")
@@ -233,6 +233,6 @@ def probe_rows(it: ItemTrace) -> list[tuple[str, str, str]]:
 
 
 def neuronpedia_url(shadow: Optional[Shadow], index: int) -> Optional[str]:
-    if not shadow or not shadow.neuronpedia:
-        return None
-    return f"https://www.neuronpedia.org/{shadow.neuronpedia}/{index}"
+    from .labels import feature_url
+
+    return feature_url(shadow.neuronpedia, index) if shadow else None
