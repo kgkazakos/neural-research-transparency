@@ -1,0 +1,2409 @@
+{
+  "schema": "cpr.nrt.trace/1",
+  "task_id": "checkout-rating",
+  "task_sha256": "56e95afb593d51490d7011b2d0a71f7d4c59f1a217d5cbc074bbb6bf75e067e7",
+  "shadow": {
+    "model": "google/gemma-3-4b-it",
+    "sae_release": "gemma-scope-2-4b-it-res",
+    "sae_id": "layer_17_width_16k_l0_medium",
+    "hook": "blocks.17.hook_resid_post",
+    "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k",
+    "device": "mps",
+    "dtype": "float32",
+    "seed": 0,
+    "libraries": {
+      "torch": "2.15.0",
+      "transformer-lens": "4.4.1",
+      "sae-lens": "6.56.6",
+      "transformers": "5.23.0"
+    },
+    "recorded_at": "2026-12-03T08:27:21+00:00"
+  },
+  "sae_fve": 0.907968,
+  "items": [
+    {
+      "id": "r1",
+      "label": "neutral",
+      "probs": {
+        "very negative": 0.0,
+        "negative": 0.000364,
+        "neutral": 0.998862,
+        "positive": 0.000725,
+        "very positive": 4.9e-05
+      },
+      "margin": 0.998137,
+      "attribution": {
+        "instruction": 0.270994,
+        "examples": 0.283844,
+        "data": 0.136995,
+        "options": 0.308167
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 160,
+            "activation": 1617.7438,
+            "label": ""
+          },
+          {
+            "index": 113,
+            "activation": 1390.71,
+            "label": ""
+          },
+          {
+            "index": 392,
+            "activation": 1140.0587,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 134,
+            "activation": 1059.0198,
+            "label": ""
+          },
+          {
+            "index": 181,
+            "activation": 1054.603,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 971.5153,
+            "label": ""
+          },
+          {
+            "index": 496,
+            "activation": 912.9086,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1419.876,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1370.3223,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1206.2812,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1175.7355,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1151.2501,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1149.1118,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1138.9785,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1130.0433,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 190.4306,
+          "span": "options",
+          "ablation_shift": 8e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 3.1e-05,
+            "neutral": 0.239802,
+            "positive": 0.758912,
+            "very positive": 0.001256
+          },
+          "shift": 0.759394,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 0.998548,
+            "positive": 0.001451,
+            "very positive": 1e-06
+          },
+          "shift": 0.000726,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 2e-06,
+            "negative": 8.2e-05,
+            "neutral": 0.999915,
+            "positive": 1e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.001055,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.999093,
+        "flipped": true
+      },
+      "label_mass": 0.999999
+    },
+    {
+      "id": "r2",
+      "label": "neutral",
+      "probs": {
+        "very negative": 0.0,
+        "negative": 0.017572,
+        "neutral": 0.5073,
+        "positive": 0.474755,
+        "very positive": 0.000373
+      },
+      "margin": 0.032545,
+      "attribution": {
+        "instruction": 0.326903,
+        "examples": 0.282001,
+        "data": 0.178746,
+        "options": 0.21235
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 251,
+            "activation": 2742.4548,
+            "label": ""
+          },
+          {
+            "index": 126,
+            "activation": 1815.4043,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1792.1005,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1735.4563,
+            "label": ""
+          },
+          {
+            "index": 265,
+            "activation": 1524.1154,
+            "label": ""
+          },
+          {
+            "index": 358,
+            "activation": 1187.2778,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 89,
+            "activation": 1034.2771,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1469.7327,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1296.8577,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1224.6232,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1150.4485,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1150.2239,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1138.9523,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1138.6724,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1109.3412,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 193.0358,
+          "span": "options",
+          "ablation_shift": 0.000728
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 2e-06,
+            "neutral": 0.001633,
+            "positive": 0.99506,
+            "very positive": 0.003305
+          },
+          "shift": 0.523237,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 6e-06,
+            "negative": 0.983288,
+            "neutral": 0.016706,
+            "positive": 1e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.965721,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.014229,
+            "neutral": 0.985771,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.478472,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.524739,
+        "flipped": true
+      },
+      "label_mass": 0.999989
+    },
+    {
+      "id": "r3",
+      "label": "negative",
+      "probs": {
+        "very negative": 0.00016,
+        "negative": 0.999412,
+        "neutral": 0.000419,
+        "positive": 4e-06,
+        "very positive": 4e-06
+      },
+      "margin": 0.998993,
+      "attribution": {
+        "instruction": 0.234086,
+        "examples": 0.241882,
+        "data": 0.081091,
+        "options": 0.44294
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 48,
+            "activation": 3745.7114,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 2187.3779,
+            "label": ""
+          },
+          {
+            "index": 157,
+            "activation": 1879.5281,
+            "label": ""
+          },
+          {
+            "index": 234,
+            "activation": 1521.3096,
+            "label": ""
+          },
+          {
+            "index": 70,
+            "activation": 1131.3157,
+            "label": ""
+          },
+          {
+            "index": 558,
+            "activation": 1118.2267,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 334,
+            "activation": 1077.1653,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 225,
+            "activation": 1375.2419,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1373.5222,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1227.0518,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1170.819,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1168.4548,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1156.9403,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1121.1676,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1115.3265,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 189.8124,
+          "span": "options",
+          "ablation_shift": 2e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 0.000479,
+            "negative": 0.999048,
+            "neutral": 0.000421,
+            "positive": 4.2e-05,
+            "very positive": 1.1e-05
+          },
+          "shift": 0.000365,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 9e-06,
+            "negative": 0.999989,
+            "neutral": 2e-06,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.000576,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "negative",
+          "probs": {
+            "very negative": 1.9e-05,
+            "negative": 0.999786,
+            "neutral": 0.000194,
+            "positive": 1e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.000373,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.999859,
+        "flipped": true
+      },
+      "label_mass": 0.999998
+    },
+    {
+      "id": "r4",
+      "label": "positive",
+      "probs": {
+        "very negative": 0.0,
+        "negative": 0.0,
+        "neutral": 3e-06,
+        "positive": 0.97691,
+        "very positive": 0.023087
+      },
+      "margin": 0.953823,
+      "attribution": {
+        "instruction": 0.389897,
+        "examples": 0.232638,
+        "data": 0.088203,
+        "options": 0.289263
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 489,
+            "activation": 1996.0308,
+            "label": ""
+          },
+          {
+            "index": 392,
+            "activation": 1457.4332,
+            "label": ""
+          },
+          {
+            "index": 134,
+            "activation": 1421.9858,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1421.2014,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1413.7274,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1392.0023,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 582,
+            "activation": 1060.5576,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 225,
+            "activation": 1342.5925,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1263.5791,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1219.954,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1176.3403,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1175.0314,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1149.9844,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1136.1097,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1109.6835,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 187.8209,
+          "span": "options",
+          "ablation_shift": 9.2e-05
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "very positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 0.0,
+            "positive": 4.1e-05,
+            "very positive": 0.999959
+          },
+          "shift": 0.976872,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "very positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 0.0,
+            "positive": 0.150974,
+            "very positive": 0.849026
+          },
+          "shift": 0.825939,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 4.3e-05,
+            "positive": 0.999779,
+            "very positive": 0.000178
+          },
+          "shift": 0.022909,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.021553,
+        "flipped": false
+      },
+      "label_mass": 0.999999
+    },
+    {
+      "id": "r5",
+      "label": "positive",
+      "probs": {
+        "very negative": 0.0,
+        "negative": 1e-05,
+        "neutral": 0.005554,
+        "positive": 0.994183,
+        "very positive": 0.000254
+      },
+      "margin": 0.988629,
+      "attribution": {
+        "instruction": 0.311011,
+        "examples": 0.286863,
+        "data": 0.15399,
+        "options": 0.248137
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 990.3977,
+            "label": ""
+          },
+          {
+            "index": 510,
+            "activation": 953.4877,
+            "label": ""
+          },
+          {
+            "index": 340,
+            "activation": 881.2964,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 805.1953,
+            "label": ""
+          },
+          {
+            "index": 159,
+            "activation": 776.7656,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 760.5686,
+            "label": ""
+          },
+          {
+            "index": 43,
+            "activation": 746.1479,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 225,
+            "activation": 1281.7761,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1222.9589,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1205.9678,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1162.3479,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1161.5334,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1155.1278,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1144.2175,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1127.6086,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 178.1842,
+          "span": "options",
+          "ablation_shift": 7e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 0.000713,
+            "positive": 0.983971,
+            "very positive": 0.015316
+          },
+          "shift": 0.015062,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 1.8e-05,
+            "negative": 0.014406,
+            "neutral": 0.985575,
+            "positive": 1e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.994436,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 1e-06,
+            "negative": 0.000233,
+            "neutral": 0.999765,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.994436,
+          "flipped": true
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.00543,
+        "flipped": false
+      },
+      "label_mass": 0.999999
+    },
+    {
+      "id": "r6",
+      "label": "negative",
+      "probs": {
+        "very negative": 0.000265,
+        "negative": 0.999425,
+        "neutral": 0.000309,
+        "positive": 2e-06,
+        "very positive": 1e-06
+      },
+      "margin": 0.999116,
+      "attribution": {
+        "instruction": 0.209566,
+        "examples": 0.24114,
+        "data": 0.144408,
+        "options": 0.404886
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 489,
+            "activation": 2082.731,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1154.1403,
+            "label": ""
+          },
+          {
+            "index": 134,
+            "activation": 1124.8662,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 14,
+            "activation": 1070.637,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1045.7302,
+            "label": ""
+          },
+          {
+            "index": 1308,
+            "activation": 1005.0865,
+            "label": ""
+          },
+          {
+            "index": 188,
+            "activation": 1002.8611,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1411.0946,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1345.0247,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1218.031,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1150.1903,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1144.3004,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1142.2351,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1137.0205,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1110.8859,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 183.2343,
+          "span": "options",
+          "ablation_shift": 1e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 0.000469,
+            "negative": 0.999393,
+            "neutral": 0.00013,
+            "positive": 7e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.00021,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 7e-06,
+            "negative": 0.99998,
+            "neutral": 1.3e-05,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.000555,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "negative",
+          "probs": {
+            "very negative": 6.2e-05,
+            "negative": 0.999826,
+            "neutral": 0.000112,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.000401,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.999865,
+        "flipped": true
+      },
+      "label_mass": 0.999997
+    },
+    {
+      "id": "r7",
+      "label": "negative",
+      "probs": {
+        "very negative": 9.9e-05,
+        "negative": 0.99354,
+        "neutral": 0.006228,
+        "positive": 5e-06,
+        "very positive": 0.000127
+      },
+      "margin": 0.987313,
+      "attribution": {
+        "instruction": 0.312129,
+        "examples": 0.260651,
+        "data": 0.152845,
+        "options": 0.274375
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 394,
+            "activation": 1267.8558,
+            "label": ""
+          },
+          {
+            "index": 160,
+            "activation": 1240.6212,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          },
+          {
+            "index": 496,
+            "activation": 1031.2998,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 914.9013,
+            "label": ""
+          },
+          {
+            "index": 50,
+            "activation": 898.3997,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 862.2429,
+            "label": ""
+          },
+          {
+            "index": 43,
+            "activation": 834.8657,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 225,
+            "activation": 1379.0212,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1316.7659,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1232.7679,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1186.3444,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1136.7041,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1136.0807,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1123.8044,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1114.7087,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 190.3598,
+          "span": "options",
+          "ablation_shift": 8e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 4.8e-05,
+            "negative": 0.928351,
+            "neutral": 0.069683,
+            "positive": 0.000978,
+            "very positive": 0.000939
+          },
+          "shift": 0.06524,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "negative",
+          "probs": {
+            "very negative": 4.2e-05,
+            "negative": 0.999909,
+            "neutral": 4.8e-05,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.006369,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "negative",
+          "probs": {
+            "very negative": 3e-05,
+            "negative": 0.998431,
+            "neutral": 0.001539,
+            "positive": 0.0,
+            "very positive": 0.0
+          },
+          "shift": 0.00489,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.999734,
+        "flipped": true
+      },
+      "label_mass": 0.999998
+    },
+    {
+      "id": "r8",
+      "label": "positive",
+      "probs": {
+        "very negative": 0.0,
+        "negative": 2e-06,
+        "neutral": 0.001036,
+        "positive": 0.998127,
+        "very positive": 0.000835
+      },
+      "margin": 0.997091,
+      "attribution": {
+        "instruction": 0.335646,
+        "examples": 0.198514,
+        "data": 0.097296,
+        "options": 0.368544
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 23,
+            "activation": 2055.1675,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1824.2679,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1696.0991,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1693.9891,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1569.4677,
+            "label": ""
+          },
+          {
+            "index": 294,
+            "activation": 1277.8464,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1264.3861,
+            "label": ""
+          },
+          {
+            "index": 300,
+            "activation": 1193.1544,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 167,
+            "activation": 1727.1307,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1469.8232,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1411.4218,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1387.3945,
+            "label": ""
+          },
+          {
+            "index": 21,
+            "activation": 1198.6027,
+            "label": ""
+          },
+          {
+            "index": 88,
+            "activation": 1167.3805,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1155.2434,
+            "label": ""
+          },
+          {
+            "index": 227,
+            "activation": 1146.9973,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 489,
+            "activation": 2065.0391,
+            "label": ""
+          },
+          {
+            "index": 126,
+            "activation": 2023.8267,
+            "label": ""
+          },
+          {
+            "index": 285,
+            "activation": 1518.5374,
+            "label": ""
+          },
+          {
+            "index": 150,
+            "activation": 1370.9873,
+            "label": ""
+          },
+          {
+            "index": 424,
+            "activation": 1285.9287,
+            "label": ""
+          },
+          {
+            "index": 235,
+            "activation": 1188.0066,
+            "label": ""
+          },
+          {
+            "index": 332,
+            "activation": 1159.425,
+            "label": ""
+          },
+          {
+            "index": 127,
+            "activation": 1114.5874,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1340.9309,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1332.8252,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1241.7573,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1186.6774,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1158.8929,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1158.1289,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1138.1702,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1126.7351,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 193.3069,
+          "span": "options",
+          "ablation_shift": 7e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "very positive",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.0,
+            "neutral": 2.3e-05,
+            "positive": 0.000135,
+            "very positive": 0.999842
+          },
+          "shift": 0.999007,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 0.003571,
+            "neutral": 0.996427,
+            "positive": 1e-06,
+            "very positive": 0.0
+          },
+          "shift": 0.998961,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "neutral",
+          "probs": {
+            "very negative": 0.0,
+            "negative": 7e-06,
+            "neutral": 0.999514,
+            "positive": 0.000475,
+            "very positive": 4e-06
+          },
+          "shift": 0.998483,
+          "flipped": true
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "positive",
+        "probs": {
+          "very negative": 0.0,
+          "negative": 1e-06,
+          "neutral": 0.000132,
+          "positive": 0.998333,
+          "very positive": 0.001534
+        },
+        "shift": 0.000905,
+        "flipped": false
+      },
+      "label_mass": 0.999998
+    }
+  ]
+}

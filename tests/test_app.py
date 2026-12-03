@@ -38,7 +38,7 @@ def guardrail_ids(at):
 def test_opens_on_the_coding_example_with_caveat_guardrails_and_items(monkeypatch):
     at = start(monkeypatch)
     text = html_text(at)
-    assert "not the model you use for the research step" in text and "provisional" in text
+    assert "not on the model you use for the research step" in text and "provisional" in text
     assert "<h4 class='sec'>Guardrails</h4>" in text and "<h4 class='sec'>Items</h4>" in text
     assert "<span class='iid'>q1</span>" in text and "shadow label" in text and "attribution (approx.)" in text
     assert "class='pv pv-S'" in text  # guardrails are tool-written

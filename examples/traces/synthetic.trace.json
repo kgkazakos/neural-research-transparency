@@ -1,0 +1,1405 @@
+{
+  "schema": "cpr.nrt.trace/1",
+  "task_id": "mixed-ancestry-coding",
+  "task_sha256": "efefd2f5178522e40434c42b79c427b97ed5d40330bcef97b527d8f6cc0b16c5",
+  "shadow": {
+    "model": "google/gemma-3-4b-it",
+    "sae_release": "gemma-scope-2-4b-it-res",
+    "sae_id": "layer_17_width_16k_l0_medium",
+    "hook": "blocks.17.hook_resid_post",
+    "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k",
+    "device": "mps",
+    "dtype": "float32",
+    "seed": 0,
+    "libraries": {
+      "torch": "2.15.0",
+      "transformer-lens": "4.4.1",
+      "sae-lens": "6.56.6",
+      "transformers": "5.23.0"
+    },
+    "recorded_at": "2026-12-03T08:28:57+00:00"
+  },
+  "sae_fve": 0.922546,
+  "items": [
+    {
+      "id": "h1",
+      "label": "control",
+      "probs": {
+        "trust": 0.000658,
+        "effort": 0.005309,
+        "control": 0.967332,
+        "speed": 0.026701
+      },
+      "margin": 0.940631,
+      "attribution": {
+        "instruction": 0.285527,
+        "data": 0.344458,
+        "options": 0.370015
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1772,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5171,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0459,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7206,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9812,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6973,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9814,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9673,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 197,
+            "activation": 2527.1968,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 2407.3794,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1638.2371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1635.683,
+            "label": ""
+          },
+          {
+            "index": 255,
+            "activation": 1526.1082,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1465.9889,
+            "label": ""
+          },
+          {
+            "index": 590,
+            "activation": 1255.0116,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1190.0543,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 248,
+            "activation": 1322.5884,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1259.5302,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1253.6595,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1235.5244,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1103.3042,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1073.9264,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1073.5281,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1073.4111,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 204.4104,
+          "span": "options",
+          "ablation_shift": 0.000157
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "control",
+          "probs": {
+            "trust": 0.000594,
+            "effort": 1.6e-05,
+            "control": 0.983842,
+            "speed": 0.015548
+          },
+          "shift": 0.01651,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.973191,
+        "flipped": true
+      },
+      "label_mass": 0.999998
+    },
+    {
+      "id": "h2",
+      "label": "effort",
+      "probs": {
+        "trust": 4e-06,
+        "effort": 0.99995,
+        "control": 0.0,
+        "speed": 4.7e-05
+      },
+      "margin": 0.999903,
+      "attribution": {
+        "instruction": 0.194791,
+        "data": 0.366006,
+        "options": 0.439203
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1763,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5186,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0466,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7216,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9814,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6978,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9789,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9678,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 48,
+            "activation": 3732.5122,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 2345.5505,
+            "label": ""
+          },
+          {
+            "index": 334,
+            "activation": 1875.8459,
+            "label": ""
+          },
+          {
+            "index": 304,
+            "activation": 1775.9077,
+            "label": ""
+          },
+          {
+            "index": 234,
+            "activation": 1381.7578,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1297.6713,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1111.0719,
+            "label": ""
+          },
+          {
+            "index": 332,
+            "activation": 932.2509,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 534,
+            "activation": 1207.7156,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1189.2161,
+            "label": ""
+          },
+          {
+            "index": 242,
+            "activation": 1133.0271,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1129.0582,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1066.8655,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1045.5037,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1042.3015,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1022.4014,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 202.3112,
+          "span": "options",
+          "ablation_shift": 1e-06
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 164.0234,
+          "span": "options",
+          "ablation_shift": 1e-06
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "effort",
+          "probs": {
+            "trust": 0.0,
+            "effort": 0.997552,
+            "control": 0.0,
+            "speed": 0.002449
+          },
+          "shift": 0.002402,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.999937,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "h3",
+      "label": "control",
+      "probs": {
+        "trust": 0.001605,
+        "effort": 2e-05,
+        "control": 0.998335,
+        "speed": 4.1e-05
+      },
+      "margin": 0.99673,
+      "attribution": {
+        "instruction": 0.424692,
+        "data": 0.249742,
+        "options": 0.325566
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1772,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5171,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0459,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7206,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9812,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6973,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9814,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9673,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 489,
+            "activation": 2378.4758,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1388.3726,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1358.6909,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1272.7985,
+            "label": ""
+          },
+          {
+            "index": 89,
+            "activation": 1189.3364,
+            "label": ""
+          },
+          {
+            "index": 183,
+            "activation": 1186.0057,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1111.073,
+            "label": ""
+          },
+          {
+            "index": 317,
+            "activation": 1079.1342,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1339.3704,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1306.2357,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1233.0315,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1152.6708,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1134.1167,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1077.4218,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1051.9136,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1044.5583,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 201.1671,
+          "span": "options",
+          "ablation_shift": 1.6e-05
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "control",
+          "probs": {
+            "trust": 0.008596,
+            "effort": 0.0,
+            "control": 0.990854,
+            "speed": 0.000549
+          },
+          "shift": 0.0075,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.999851,
+        "flipped": true
+      },
+      "label_mass": 0.999996
+    },
+    {
+      "id": "s1",
+      "label": "speed",
+      "probs": {
+        "trust": 0.0,
+        "effort": 0.0,
+        "control": 0.0,
+        "speed": 1.0
+      },
+      "margin": 0.999999,
+      "attribution": {
+        "instruction": 0.363465,
+        "data": 0.167074,
+        "options": 0.469461
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1763,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5186,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0466,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7216,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9814,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6978,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9789,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9678,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 218,
+            "activation": 1643.6246,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1455.5042,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1337.2164,
+            "label": ""
+          },
+          {
+            "index": 235,
+            "activation": 1323.9387,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1111.0719,
+            "label": ""
+          },
+          {
+            "index": 140,
+            "activation": 1020.7963,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 920.5798,
+            "label": ""
+          },
+          {
+            "index": 316,
+            "activation": 912.8003,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1410.7166,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1248.958,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1206.7832,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1153.6086,
+            "label": ""
+          },
+          {
+            "index": 187,
+            "activation": 1089.2778,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1075.5647,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1067.2462,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1065.6777,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 204.3089,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "speed",
+          "probs": {
+            "trust": 0.0,
+            "effort": 0.0,
+            "control": 0.0,
+            "speed": 1.0
+          },
+          "shift": 0.0,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.000108,
+        "flipped": false
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "s2",
+      "label": "control",
+      "probs": {
+        "trust": 1e-06,
+        "effort": 1e-06,
+        "control": 0.999998,
+        "speed": 0.0
+      },
+      "margin": 0.999997,
+      "attribution": {
+        "instruction": 0.283925,
+        "data": 0.199807,
+        "options": 0.516269
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1763,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5186,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0466,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7216,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9814,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6978,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9789,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9678,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 357,
+            "activation": 2875.3208,
+            "label": ""
+          },
+          {
+            "index": 498,
+            "activation": 1627.2706,
+            "label": ""
+          },
+          {
+            "index": 140,
+            "activation": 1546.7985,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1545.4891,
+            "label": ""
+          },
+          {
+            "index": 87,
+            "activation": 1516.5157,
+            "label": ""
+          },
+          {
+            "index": 27,
+            "activation": 1404.8961,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1389.2894,
+            "label": ""
+          },
+          {
+            "index": 304,
+            "activation": 1331.0415,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1322.2188,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1278.6497,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1240.585,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1180.2524,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1115.7385,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1065.7842,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1050.5273,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1035.8329,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 201.0372,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "control",
+          "probs": {
+            "trust": 0.0,
+            "effort": 0.0,
+            "control": 0.999601,
+            "speed": 0.000399
+          },
+          "shift": 0.000399,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.999997,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "s3",
+      "label": "trust",
+      "probs": {
+        "trust": 0.999995,
+        "effort": 0.0,
+        "control": 0.0,
+        "speed": 4e-06
+      },
+      "margin": 0.999991,
+      "attribution": {
+        "instruction": 0.378665,
+        "data": 0.22848,
+        "options": 0.392855
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 2106.1772,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1934.5171,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 1839.0459,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1320.7206,
+            "label": ""
+          },
+          {
+            "index": 230,
+            "activation": 1164.9812,
+            "label": ""
+          },
+          {
+            "index": 286,
+            "activation": 1087.6973,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1076.9814,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1019.9673,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 357,
+            "activation": 2265.4722,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 2227.4185,
+            "label": ""
+          },
+          {
+            "index": 126,
+            "activation": 1754.1641,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1590.7977,
+            "label": ""
+          },
+          {
+            "index": 117,
+            "activation": 1290.6112,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1280.6274,
+            "label": ""
+          },
+          {
+            "index": 334,
+            "activation": 1177.7581,
+            "label": ""
+          },
+          {
+            "index": 280,
+            "activation": 1111.073,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1460.9539,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1216.4786,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1213.771,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1209.2235,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1204.8135,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1077.7155,
+            "label": ""
+          },
+          {
+            "index": 606,
+            "activation": 1069.5276,
+            "label": ""
+          },
+          {
+            "index": 257,
+            "activation": 1048.7644,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 207.1681,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "trust",
+          "probs": {
+            "trust": 0.999997,
+            "effort": 0.0,
+            "control": 0.0,
+            "speed": 3e-06
+          },
+          "shift": 2e-06,
+          "flipped": false
+        },
+        "examples_removed": null,
+        "wording_neutral": null,
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "speed",
+        "probs": {
+          "trust": 9.4e-05,
+          "effort": 1.3e-05,
+          "control": 1e-06,
+          "speed": 0.999892
+        },
+        "shift": 0.999901,
+        "flipped": true
+      },
+      "label_mass": 0.999999
+    }
+  ]
+}

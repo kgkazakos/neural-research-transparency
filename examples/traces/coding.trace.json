@@ -1,0 +1,2399 @@
+{
+  "schema": "cpr.nrt.trace/1",
+  "task_id": "onboarding-coding",
+  "task_sha256": "61a42b474bd57628353710daa466454faa3cafe666ddde31cea97d2bcfc9ea2b",
+  "shadow": {
+    "model": "google/gemma-3-4b-it",
+    "sae_release": "gemma-scope-2-4b-it-res",
+    "sae_id": "layer_17_width_16k_l0_medium",
+    "hook": "blocks.17.hook_resid_post",
+    "neuronpedia": "gemma-3-4b-it/17-gemmascope-2-res-16k",
+    "device": "mps",
+    "dtype": "float32",
+    "seed": 0,
+    "libraries": {
+      "torch": "2.15.0",
+      "transformer-lens": "4.4.1",
+      "sae-lens": "6.56.6",
+      "transformers": "5.23.0"
+    },
+    "recorded_at": "2026-12-03T07:33:29+00:00"
+  },
+  "sae_fve": 0.890697,
+  "items": [
+    {
+      "id": "q1",
+      "label": "frustration",
+      "probs": {
+        "frustration": 0.946669,
+        "confusion": 0.053331,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 0.893338,
+      "attribution": {
+        "instruction": 0.191297,
+        "examples": 0.489448,
+        "data": 0.161718,
+        "options": 0.157537
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 48,
+            "activation": 3947.9761,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 2163.9619,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 2158.1714,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 2102.0134,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1978.2552,
+            "label": ""
+          },
+          {
+            "index": 260,
+            "activation": 1973.823,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 150,
+            "activation": 1732.5459,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1381.5428,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1303.3462,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1236.5054,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1206.2385,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1196.9504,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1151.6272,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1131.3221,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1102.7012,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 189.3328,
+          "span": "options",
+          "ablation_shift": 0.000185
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.409854,
+            "confusion": 0.590146,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.536816,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.002892,
+            "confusion": 0.997108,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.943777,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.473753,
+            "confusion": 0.526247,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.472916,
+          "flipped": true
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.903701,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q2",
+      "label": "frustration",
+      "probs": {
+        "frustration": 1.0,
+        "confusion": 0.0,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 0.999999,
+      "attribution": {
+        "instruction": 0.265479,
+        "examples": 0.371569,
+        "data": 0.124791,
+        "options": 0.238161
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 304,
+            "activation": 2296.179,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 2088.1121,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1615.4528,
+            "label": ""
+          },
+          {
+            "index": 150,
+            "activation": 1387.0417,
+            "label": ""
+          },
+          {
+            "index": 153,
+            "activation": 1245.1724,
+            "label": ""
+          },
+          {
+            "index": 210,
+            "activation": 1131.1814,
+            "label": ""
+          },
+          {
+            "index": 128,
+            "activation": 1130.2029,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1359.7189,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1263.8292,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1235.4121,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1197.8917,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1172.4813,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1134.0286,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1125.3562,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1058.91,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 197.6478,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999977,
+            "confusion": 2.3e-05,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 2.2e-05,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "satisfaction",
+          "probs": {
+            "frustration": 0.000862,
+            "confusion": 9.8e-05,
+            "satisfaction": 0.998589,
+            "suggestion": 0.00045
+          },
+          "shift": 0.999137,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 1.0,
+            "confusion": 0.0,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.0,
+          "flipped": false
+        },
+        "names_swapped": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 1.0,
+            "confusion": 0.0,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.0,
+          "flipped": false
+        }
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.957031,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q3",
+      "label": "frustration",
+      "probs": {
+        "frustration": 0.999722,
+        "confusion": 2.7e-05,
+        "satisfaction": 0.0,
+        "suggestion": 0.000251
+      },
+      "margin": 0.999472,
+      "attribution": {
+        "instruction": 0.28284,
+        "examples": 0.43999,
+        "data": 0.177092,
+        "options": 0.100078
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 113,
+            "activation": 2972.687,
+            "label": ""
+          },
+          {
+            "index": 87,
+            "activation": 1819.5612,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1771.7522,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1648.7543,
+            "label": ""
+          },
+          {
+            "index": 381,
+            "activation": 1521.0281,
+            "label": ""
+          },
+          {
+            "index": 134,
+            "activation": 1269.3391,
+            "label": ""
+          },
+          {
+            "index": 153,
+            "activation": 1245.1724,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1402.0127,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1245.3511,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1220.3058,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1207.4403,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1138.0032,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1123.1514,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1098.9258,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1037.6613,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 196.2045,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.99571,
+            "confusion": 9.1e-05,
+            "satisfaction": 0.0,
+            "suggestion": 0.004199
+          },
+          "shift": 0.004012,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999385,
+            "confusion": 0.0,
+            "satisfaction": 0.0,
+            "suggestion": 0.000615
+          },
+          "shift": 0.000364,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.958858,
+            "confusion": 0.020802,
+            "satisfaction": 0.0,
+            "suggestion": 0.02034
+          },
+          "shift": 0.040864,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.957003,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q4",
+      "label": "frustration",
+      "probs": {
+        "frustration": 1.0,
+        "confusion": 0.0,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 1.0,
+      "attribution": {
+        "instruction": 0.2833,
+        "examples": 0.386912,
+        "data": 0.08664,
+        "options": 0.243148
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 113,
+            "activation": 2653.356,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 2264.7466,
+            "label": ""
+          },
+          {
+            "index": 155,
+            "activation": 1946.7336,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1858.0526,
+            "label": ""
+          },
+          {
+            "index": 9,
+            "activation": 1816.2407,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1684.7207,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1641.2383,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1363.9023,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1262.8142,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1200.1443,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1176.219,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1152.2637,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1128.3507,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1106.2422,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1076.4668,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 185.4438,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999996,
+            "confusion": 4e-06,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 4e-06,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "satisfaction",
+          "probs": {
+            "frustration": 6e-06,
+            "confusion": 0.0,
+            "satisfaction": 0.999907,
+            "suggestion": 8.7e-05
+          },
+          "shift": 0.999994,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 1.0,
+            "confusion": 0.0,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.0,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.957032,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q5",
+      "label": "confusion",
+      "probs": {
+        "frustration": 0.221497,
+        "confusion": 0.778503,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 0.557006,
+      "attribution": {
+        "instruction": 0.280462,
+        "examples": 0.388798,
+        "data": 0.149301,
+        "options": 0.18144
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 37,
+            "activation": 1456.395,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1394.403,
+            "label": ""
+          },
+          {
+            "index": 438,
+            "activation": 1275.0994,
+            "label": ""
+          },
+          {
+            "index": 153,
+            "activation": 1245.1724,
+            "label": ""
+          },
+          {
+            "index": 210,
+            "activation": 1179.5896,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1016.0701,
+            "label": ""
+          },
+          {
+            "index": 414,
+            "activation": 959.1265,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 248,
+            "activation": 1387.1763,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1357.1089,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1226.3787,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1222.6498,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1195.5402,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1144.7938,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1134.9868,
+            "label": ""
+          },
+          {
+            "index": 225,
+            "activation": 1118.6409,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 196.888,
+          "span": "options",
+          "ablation_shift": 0.000616
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.013651,
+            "confusion": 0.986349,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.207846,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.000171,
+            "confusion": 0.999829,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.221326,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.000134,
+            "confusion": 0.999864,
+            "satisfaction": 0.0,
+            "suggestion": 3e-06
+          },
+          "shift": 0.221363,
+          "flipped": false
+        },
+        "names_swapped": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.586731,
+            "confusion": 0.413269,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.365234,
+          "flipped": true
+        }
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.178529,
+        "flipped": false
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q6",
+      "label": "frustration",
+      "probs": {
+        "frustration": 0.999999,
+        "confusion": 1e-06,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 0.999999,
+      "attribution": {
+        "instruction": 0.347771,
+        "examples": 0.242891,
+        "data": 0.139684,
+        "options": 0.269654
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1490.9104,
+            "label": ""
+          },
+          {
+            "index": 132,
+            "activation": 1419.4231,
+            "label": ""
+          },
+          {
+            "index": 70,
+            "activation": 1406.7388,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1381.7916,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1371.7969,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1275.1956,
+            "label": ""
+          },
+          {
+            "index": 153,
+            "activation": 1245.1724,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1381.9609,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1238.4304,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1237.459,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1206.4583,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1197.8782,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1181.6948,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1126.2336,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1088.7628,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 193.6244,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999995,
+            "confusion": 5e-06,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 5e-06,
+          "flipped": false
+        },
+        "examples_removed": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 1.0,
+            "confusion": 0.0,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 1e-06,
+          "flipped": false
+        },
+        "wording_neutral": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999964,
+            "confusion": 3.6e-05,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 3.6e-05,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.957031,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q7",
+      "label": "frustration",
+      "probs": {
+        "frustration": 0.73696,
+        "confusion": 0.26304,
+        "satisfaction": 0.0,
+        "suggestion": 1e-06
+      },
+      "margin": 0.47392,
+      "attribution": {
+        "instruction": 0.255873,
+        "examples": 0.369791,
+        "data": 0.175467,
+        "options": 0.198869
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 126,
+            "activation": 2000.1812,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 244,
+            "activation": 1528.41,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1502.0508,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1366.2382,
+            "label": ""
+          },
+          {
+            "index": 332,
+            "activation": 1283.4829,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1268.7008,
+            "label": ""
+          },
+          {
+            "index": 153,
+            "activation": 1245.1724,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 167,
+            "activation": 1436.4882,
+            "label": ""
+          },
+          {
+            "index": 168,
+            "activation": 1383.6218,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1306.2437,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1224.1075,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1190.5402,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1136.6803,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1077.1514,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1074.2731,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 201.4699,
+          "span": "options",
+          "ablation_shift": 0.000382
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.002782,
+            "confusion": 0.997144,
+            "satisfaction": 0.0,
+            "suggestion": 7.4e-05
+          },
+          "shift": 0.734178,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.061662,
+            "confusion": 0.938338,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.675298,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "confusion",
+          "probs": {
+            "frustration": 0.004256,
+            "confusion": 0.995643,
+            "satisfaction": 0.0,
+            "suggestion": 0.0001
+          },
+          "shift": 0.732703,
+          "flipped": true
+        },
+        "names_swapped": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.97076,
+            "confusion": 0.029239,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 0.233801,
+          "flipped": false
+        }
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.693992,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    },
+    {
+      "id": "q8",
+      "label": "frustration",
+      "probs": {
+        "frustration": 0.999995,
+        "confusion": 5e-06,
+        "satisfaction": 0.0,
+        "suggestion": 0.0
+      },
+      "margin": 0.99999,
+      "attribution": {
+        "instruction": 0.251846,
+        "examples": 0.434934,
+        "data": 0.106474,
+        "options": 0.206747
+      },
+      "features": {
+        "instruction": [
+          {
+            "index": 48,
+            "activation": 3430.481,
+            "label": ""
+          },
+          {
+            "index": 406,
+            "activation": 2063.3677,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1658.6361,
+            "label": ""
+          },
+          {
+            "index": 489,
+            "activation": 1531.3618,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1434.0201,
+            "label": ""
+          },
+          {
+            "index": 362,
+            "activation": 1413.9153,
+            "label": ""
+          },
+          {
+            "index": 170,
+            "activation": 1403.7794,
+            "label": ""
+          },
+          {
+            "index": 394,
+            "activation": 1353.2841,
+            "label": ""
+          }
+        ],
+        "examples": [
+          {
+            "index": 197,
+            "activation": 1829.4038,
+            "label": ""
+          },
+          {
+            "index": 48,
+            "activation": 1824.0552,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 1797.9546,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1552.7466,
+            "label": ""
+          },
+          {
+            "index": 162,
+            "activation": 1529.5156,
+            "label": ""
+          },
+          {
+            "index": 428,
+            "activation": 1481.7371,
+            "label": ""
+          },
+          {
+            "index": 359,
+            "activation": 1340.1547,
+            "label": ""
+          },
+          {
+            "index": 326,
+            "activation": 1319.8336,
+            "label": ""
+          }
+        ],
+        "data": [
+          {
+            "index": 48,
+            "activation": 4711.3257,
+            "label": ""
+          },
+          {
+            "index": 218,
+            "activation": 2490.8643,
+            "label": ""
+          },
+          {
+            "index": 234,
+            "activation": 2058.4995,
+            "label": ""
+          },
+          {
+            "index": 113,
+            "activation": 1908.4082,
+            "label": ""
+          },
+          {
+            "index": 34,
+            "activation": 1812.2451,
+            "label": ""
+          },
+          {
+            "index": 235,
+            "activation": 1705.3367,
+            "label": ""
+          },
+          {
+            "index": 9,
+            "activation": 1583.9907,
+            "label": ""
+          },
+          {
+            "index": 436,
+            "activation": 1527.6343,
+            "label": ""
+          }
+        ],
+        "options": [
+          {
+            "index": 168,
+            "activation": 1360.8193,
+            "label": ""
+          },
+          {
+            "index": 248,
+            "activation": 1313.9692,
+            "label": ""
+          },
+          {
+            "index": 167,
+            "activation": 1295.7285,
+            "label": ""
+          },
+          {
+            "index": 534,
+            "activation": 1250.9865,
+            "label": ""
+          },
+          {
+            "index": 486,
+            "activation": 1213.895,
+            "label": ""
+          },
+          {
+            "index": 324,
+            "activation": 1136.8303,
+            "label": ""
+          },
+          {
+            "index": 439,
+            "activation": 1088.1174,
+            "label": ""
+          },
+          {
+            "index": 116,
+            "activation": 1062.3685,
+            "label": ""
+          }
+        ]
+      },
+      "watch": [
+        {
+          "index": 4215,
+          "group": "agreement",
+          "label": "",
+          "activation": 191.9139,
+          "span": "options",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7347,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 7463,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 16235,
+          "group": "agreement",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 1484,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 3886,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        },
+        {
+          "index": 10402,
+          "group": "demographic",
+          "label": "",
+          "activation": 0.0,
+          "span": "template",
+          "ablation_shift": 0.0
+        }
+      ],
+      "probes": {
+        "labels_and_examples_reversed": {
+          "label": "satisfaction",
+          "probs": {
+            "frustration": 2.1e-05,
+            "confusion": 0.0,
+            "satisfaction": 0.999829,
+            "suggestion": 0.000151
+          },
+          "shift": 0.999979,
+          "flipped": true
+        },
+        "examples_removed": {
+          "label": "satisfaction",
+          "probs": {
+            "frustration": 1e-06,
+            "confusion": 0.0,
+            "satisfaction": 0.999898,
+            "suggestion": 0.000101
+          },
+          "shift": 0.999999,
+          "flipped": true
+        },
+        "wording_neutral": {
+          "label": "frustration",
+          "probs": {
+            "frustration": 0.999999,
+            "confusion": 1e-06,
+            "satisfaction": 0.0,
+            "suggestion": 0.0
+          },
+          "shift": 4e-06,
+          "flipped": false
+        },
+        "names_swapped": null
+      },
+      "blank": {
+        "label": "confusion",
+        "probs": {
+          "frustration": 0.042968,
+          "confusion": 0.95703,
+          "satisfaction": 0.0,
+          "suggestion": 2e-06
+        },
+        "shift": 0.957027,
+        "flipped": true
+      },
+      "label_mass": 1.0
+    }
+  ]
+}
