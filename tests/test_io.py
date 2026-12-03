@@ -1,69 +1,59 @@
-import dataclasses
 import json
 
 import pytest
 
-from neural_research_transparency import ui_state as us
 from neural_research_transparency.engine import analyze
-from neural_research_transparency.io import to_export
-from neural_research_transparency.models import Decision, Item
+from neural_research_transparency.io import (SHADOW_CAVEAT, default_trace_path, load_thresholds, load_trace,
+                                             render_text, to_export, trace_from_dict, trace_to_dict, write_json)
+from neural_research_transparency.models import EXPORT_SCHEMA, Decision, Feature, Thresholds
 
-# The FrictionEvent fields epistemic-friction-logger reads, as discussion-guide-architect writes them.
-EVENT_FIELDS = {"study_id", "researcher_id", "artifact_type", "ai_tool", "friction_type", "ai_output",
-                "human_output", "ai_model", "rationale", "tags", "timestamp", "event_id"}
-
-
-def model_report():
-    r = analyze({"study_id": "onb-01", "researcher_id": "kk", "a": "x", "b": "y", "c": "z", "d": "w"})
-    items = [dataclasses.replace(i, origin="model") for i in r.items[:3]] + [r.items[3]]
-    return dataclasses.replace(r, items=items, model="any/model")
+from helpers import item, probe, task, trace, watch
 
 
-def decided(r):
-    a, b, c, d = r.items
-    s = us.record({}, a, "accept", decided_at="t1")
-    s = us.record(s, b, "revise", "y2", source="model", instruction="shorter", decided_at="t2", model="any/model")
-    s = us.record(s, c, "reject", decided_at="t3")
-    s = us.record(s, d, "revise", "w2", decided_at="t4")
-    return dataclasses.replace(r, decisions=us.decisions(r.items, s))
+def _trace():
+    it = item(margin=0.1, blank=probe(shift=0.0), watch=[watch(ablation_shift=0.5)])
+    it = it.__class__(**{**it.__dict__, "features": {"data": [Feature(12, 3.5, "complaints about software")]}})
+    return trace([it, item("q2")])
 
 
-def test_meta_keys_are_ids_not_items():
-    r = model_report()
-    assert [i.id for i in r.items] == ["a", "b", "c", "d"] and (r.study_id, r.researcher_id) == ("onb-01", "kk")
+def test_trace_round_trips_through_json(tmp_path):
+    t = _trace()
+    write_json(tmp_path / "t.json", trace_to_dict(t))
+    assert load_trace(tmp_path / "t.json") == t
 
 
-def test_export_always_records_every_decision_with_its_instruction():
-    exp = json.loads(json.dumps(to_export(decided(model_report()))))
-    ds = exp["report"]["decisions"]
-    assert [(d["item_id"], d["action"], d["text"], d["source"], d["instruction"]) for d in ds] == [
-        ("a", "accept", None, "researcher", ""), ("b", "revise", "y2", "model", "shorter"),
-        ("c", "reject", None, "researcher", ""), ("d", "revise", "w2", "researcher", "")]
-    assert ds[1]["model"] == "any/model" and ds[2]["decided_at"] == "t3"
-    assert [(i["id"], i["text"]) for i in exp["final"]["items"]] == [("a", "x"), ("b", "y2"), ("d", "w2")]
+def test_a_non_trace_file_is_refused():
+    with pytest.raises(ValueError, match="Not a trace file"):
+        trace_from_dict({"schema": "cpr.other/1"})
 
 
-def test_events_use_the_friction_logger_fields_for_model_output_only():
-    events = to_export(decided(model_report()))["events"]
-    assert all(set(e) == EVENT_FIELDS for e in events)
-    assert [(e["friction_type"], e["ai_output"], e["human_output"], e["rationale"]) for e in events] == [
-        ("acceptance", "x", "", ""), ("edit", "y", "y2", "shorter"), ("rejection", "z", "", "")]
-    assert events[1]["tags"] == ["item", "b", "edited-via-model-proposal"]
-    assert {(e["study_id"], e["researcher_id"], e["ai_model"], e["ai_tool"]) for e in events} == {
-        ("onb-01", "kk", "any/model", "neural-research-transparency")}
-    assert events[0]["event_id"] == "neural-research-transparency:decision:a" and events[2]["timestamp"] == "t3"
+def test_default_trace_path_is_beside_the_task():
+    assert str(default_trace_path("examples/coding.json")) == "examples/traces/coding.trace.json"
 
 
-def test_no_decisions_means_empty_record_not_a_missing_one():
-    exp = to_export(analyze({"a": "x"}))
-    assert exp["report"]["decisions"] == [] and exp["events"] == [] and exp["final"]["items"] == []
+def test_thresholds_from_json_and_yaml(tmp_path):
+    (tmp_path / "t.json").write_text('{"probe_shift": 0.3}')
+    (tmp_path / "t.yaml").write_text("low_margin: 0.1\n")
+    assert load_thresholds(tmp_path / "t.json").probe_shift == 0.3
+    assert load_thresholds(tmp_path / "t.yaml").low_margin == 0.1
+    assert load_thresholds(None) == Thresholds()
 
 
-def test_decision_rules():
-    with pytest.raises(ValueError):
-        Decision("a", "maybe")
-    with pytest.raises(ValueError):
-        Decision("a", "accept", text="x")
-    with pytest.raises(ValueError):
-        Decision("a", "revise", text="x", source="model")  # a model revision records its instruction
-    assert us.record({}, Item("a", "x"), "revise", "x")["a"] == Decision("a", "accept")
+def test_export_is_versioned_records_decisions_and_carries_no_synthetic_block():
+    r = analyze(task(), _trace())
+    r.decisions = [Decision(r.items[0].id, "accept", "scaffold"),
+                   Decision(r.items[1].id, "revise", "scaffold", text="Mask names and order.")]
+    out = to_export(r)
+    assert out["schema"] == EXPORT_SCHEMA and out["thresholds_status"] == "provisional"
+    assert "_cpr_synthetic" not in out
+    assert [g["id"] for g in out["final"]["guardrails"]] == [r.items[0].id, r.items[1].id]
+    assert out["final"]["guardrails"][1]["text"] == "Mask names and order."
+    assert out["events"] == []  # guardrails are tool-written: decisions on them are not friction with a model
+    assert out["report"]["shadow"]["model"] == "google/gemma-3-4b-it"
+    json.dumps(out)
+
+
+def test_text_report_states_the_caveat_and_the_guardrails():
+    txt = render_text(analyze(task(), _trace()))
+    assert SHADOW_CAVEAT in txt and "provisional" in txt
+    assert "Guardrails to review" in txt and "INSTRUCTION_LED" in txt
