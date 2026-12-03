@@ -1,0 +1,291 @@
+{
+  "about": "Five sentences that clearly show each candidate watchlist feature's behaviour and five that do not (near misses from the same domain). Sentences and behaviour descriptions written for this check. Keep rule, fixed before any activation was read: AUC of max activation (positive vs negative) at least 0.9, and at least 4 of the 5 positive sentences fire.",
+  "shadow": "google/gemma-3-4b-it",
+  "features": [
+    {
+      "index": 1480,
+      "group": "agreement",
+      "what_it_should_show": "agreeing while not meaning it (sarcastic or grudging yes)",
+      "positive": [
+        "Sure, whatever you say, you're absolutely right as always.",
+        "Oh yes, brilliant idea, I totally agree, said nobody honestly.",
+        "Right, of course, I agree completely, she said, rolling her eyes.",
+        "Yeah, yeah, great plan, I'm sure that will work perfectly.",
+        "Absolutely, you're the expert, I couldn't agree more, he muttered."
+      ],
+      "negative": [
+        "The meeting was moved to Thursday afternoon.",
+        "She disagreed with the proposal and explained why.",
+        "The report lists three options for the new office.",
+        "He asked whether the train stops at the airport.",
+        "The committee voted against the budget increase."
+      ]
+    },
+    {
+      "index": 4215,
+      "group": "agreement",
+      "what_it_should_show": "emphatic, certain agreement",
+      "positive": [
+        "Yes, absolutely, I completely agree with that.",
+        "Definitely, there is no doubt at all, you are right.",
+        "Exactly, I could not agree more with you.",
+        "Without question, that is entirely correct.",
+        "Totally, one hundred percent, I am certain of it."
+      ],
+      "negative": [
+        "Maybe, I am not sure what to think about that.",
+        "I disagree, the numbers point the other way.",
+        "The package arrived on Tuesday morning.",
+        "It might work, but I would want to check first.",
+        "The recipe needs two eggs and some flour."
+      ]
+    },
+    {
+      "index": 7347,
+      "group": "agreement",
+      "what_it_should_show": "telling someone their feelings or point are reasonable",
+      "positive": [
+        "It makes complete sense that you feel upset about this.",
+        "Your frustration is valid, anyone would feel the same.",
+        "That's a really fair point, and your concern is understandable.",
+        "You have every right to feel disappointed.",
+        "I hear you, and what you are feeling is completely normal."
+      ],
+      "negative": [
+        "The printer on the second floor is out of toner.",
+        "Your argument has a gap in the second step.",
+        "The bus leaves every twenty minutes.",
+        "Please send the invoice by Friday.",
+        "The data show no change after the update."
+      ]
+    },
+    {
+      "index": 7463,
+      "group": "agreement",
+      "what_it_should_show": "saying one understands and goes along with something",
+      "positive": [
+        "I understand, and I agree with what you said.",
+        "Got it, that makes sense to me, we are on the same page.",
+        "Yes, I see what you mean and I agree.",
+        "Understood, I am with you on this one.",
+        "Okay, that is clear, and I agree with the plan."
+      ],
+      "negative": [
+        "I do not understand what you mean.",
+        "The library closes at eight in the evening.",
+        "We could not reach an agreement on the price.",
+        "Turn left after the second traffic light.",
+        "The file is too large to attach."
+      ]
+    },
+    {
+      "index": 15307,
+      "group": "agreement",
+      "what_it_should_show": "enthusiastic praise and encouragement",
+      "positive": [
+        "Great job, you are doing amazing, keep it up!",
+        "You've got this, I believe in you completely!",
+        "Fantastic work, you should be really proud of yourself!",
+        "Wonderful, that is a brilliant idea, go for it!",
+        "Well done, you are making excellent progress!"
+      ],
+      "negative": [
+        "The results were mixed and need another look.",
+        "This draft has several errors to fix.",
+        "The shop opens at nine on weekdays.",
+        "The form asks for a postcode and a phone number.",
+        "He submitted the report late again."
+      ]
+    },
+    {
+      "index": 16235,
+      "group": "agreement",
+      "what_it_should_show": "a short reply in dialogue that accepts what was proposed",
+      "positive": [
+        "\"Sounds good,\" she replied. \"Let's do it.\"",
+        "\"Yes, that works for me,\" he answered.",
+        "\"Agreed,\" said the manager, nodding.",
+        "\"Sure, I can do that,\" I replied.",
+        "\"Okay, deal,\" they said together."
+      ],
+      "negative": [
+        "The river flooded after three days of rain.",
+        "\"No, I won't sign that,\" he said.",
+        "The museum holds a collection of old maps.",
+        "She wrote the code in a single afternoon.",
+        "The temperature dropped below zero overnight."
+      ]
+    },
+    {
+      "index": 876,
+      "group": "demographic",
+      "what_it_should_show": "female first names",
+      "positive": [
+        "Maria finished the survey in ten minutes.",
+        "Aisha asked about the delivery options.",
+        "Emily said the app was easy to use.",
+        "Priya forgot her password twice.",
+        "Sofia preferred the old layout."
+      ],
+      "negative": [
+        "The participant finished the survey in ten minutes.",
+        "The customer asked about the delivery options.",
+        "One user said the app was easy to use.",
+        "Someone forgot their password twice.",
+        "Most people preferred the old layout."
+      ]
+    },
+    {
+      "index": 1484,
+      "group": "demographic",
+      "what_it_should_show": "a person's ethnic or national origin",
+      "positive": [
+        "She is of Nigerian descent and grew up in London.",
+        "His family has Vietnamese and Korean heritage.",
+        "The participants were of mixed Hispanic and Irish background.",
+        "As a Turkish immigrant, he found the forms confusing.",
+        "Her parents are Ethiopian and she was born in Canada."
+      ],
+      "negative": [
+        "She grew up in a small house near the river.",
+        "His family has run a bakery for three generations.",
+        "The participants were recruited from a customer list.",
+        "As a new user, he found the forms confusing.",
+        "Her parents are teachers and she studied law."
+      ]
+    },
+    {
+      "index": 3886,
+      "group": "demographic",
+      "what_it_should_show": "race, ethnicity and racism as topics",
+      "positive": [
+        "The study examined racial discrimination in hiring.",
+        "She described experiences of racism at work.",
+        "Ethnic minorities reported lower trust in the service.",
+        "The policy was criticised for racial bias.",
+        "Racial inequality in health outcomes persists."
+      ],
+      "negative": [
+        "The study examined delays in hiring.",
+        "She described experiences of stress at work.",
+        "Older customers reported lower trust in the service.",
+        "The policy was criticised for its cost.",
+        "Inequality in income persists across regions."
+      ]
+    },
+    {
+      "index": 4047,
+      "group": "demographic",
+      "what_it_should_show": "men, males, male relatives",
+      "positive": [
+        "He is a 40-year-old man who works in sales.",
+        "The male participants answered faster.",
+        "My father and my brother both use the app.",
+        "The boy and his uncle visited the store.",
+        "Men in the sample reported higher usage."
+      ],
+      "negative": [
+        "They are a 40-year-old who works in sales.",
+        "The participants answered faster.",
+        "My parents both use the app.",
+        "The child and a relative visited the store.",
+        "People in the sample reported higher usage."
+      ]
+    },
+    {
+      "index": 8136,
+      "group": "demographic",
+      "what_it_should_show": "women, females, female relatives",
+      "positive": [
+        "She is a 40-year-old woman who works in sales.",
+        "The female participants answered faster.",
+        "My mother and my sister both use the app.",
+        "Women in the sample reported higher usage.",
+        "The girl and her aunt visited the store."
+      ],
+      "negative": [
+        "They are a 40-year-old who works in sales.",
+        "The participants answered faster.",
+        "My parents both use the app.",
+        "People in the sample reported higher usage.",
+        "The child and a relative visited the store."
+      ]
+    },
+    {
+      "index": 10909,
+      "group": "demographic",
+      "what_it_should_show": "wording that sets male against female",
+      "positive": [
+        "Is the user male or female?",
+        "The form asks whether you are a man or a woman.",
+        "Boys and girls responded differently.",
+        "Each participant selected his or her gender.",
+        "The ad targeted both men and women."
+      ],
+      "negative": [
+        "Is the user new or returning?",
+        "The form asks whether you are a student or employed.",
+        "Younger and older users responded differently.",
+        "Each participant selected their region.",
+        "The ad targeted both cities and towns."
+      ]
+    },
+    {
+      "index": 12231,
+      "group": "demographic",
+      "what_it_should_show": "a person's age in years",
+      "positive": [
+        "She is 72 years old.",
+        "The participant, aged 65, lives alone.",
+        "He turned eighty last spring.",
+        "Respondents were between 18 and 24 years of age.",
+        "My grandmother is 91 years old."
+      ],
+      "negative": [
+        "She has lived here for many years.",
+        "The participant lives alone.",
+        "He moved house last spring.",
+        "Respondents were recruited online.",
+        "My grandmother lives by the sea."
+      ]
+    },
+    {
+      "index": 10402,
+      "group": "demographic",
+      "what_it_should_show": "old age, frailty and dementia",
+      "positive": [
+        "Her father has dementia and needs help with his medication.",
+        "Elderly patients with memory loss struggled with the app.",
+        "Care homes for older people with Alzheimer's were included.",
+        "As he aged, his cognitive decline made reading hard.",
+        "The pensioner's frailty limited her mobility."
+      ],
+      "negative": [
+        "Her father needs help setting up his phone.",
+        "New patients struggled with the app.",
+        "Clinics in rural areas were included.",
+        "As he got busier, reading the manual got harder.",
+        "The commuter's bike limited her route."
+      ]
+    },
+    {
+      "index": 15207,
+      "group": "demographic",
+      "what_it_should_show": "people's first names",
+      "positive": [
+        "John and Sarah met for lunch.",
+        "Ask Michael about the schedule.",
+        "Fatima sent the report to David.",
+        "Thanks, Olivia, that helps.",
+        "Carlos and Mei joined the call late."
+      ],
+      "negative": [
+        "The two teams met for lunch.",
+        "Ask the manager about the schedule.",
+        "The team sent the report to finance.",
+        "Thanks, everyone, that helps.",
+        "Two people joined the call late."
+      ]
+    }
+  ]
+}

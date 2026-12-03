@@ -38,3 +38,21 @@ def test_real_trace_is_reproducible():
     for x, y in zip(a.items, b.items):
         assert abs(x.blank.shift - y.blank.shift) < 1e-3 and abs(x.margin - y.margin) < 1e-3
     assert 0 < a.sae_fve <= 1
+
+
+def test_watchlist_keep_rule():
+    assert shadow.auc([3, 2, 1], [0, 0, 0]) == 1.0
+    assert shadow.auc([1, 1], [1, 1]) == 0.5
+    assert shadow.keep([5, 4, 3, 2, 0], [0, 0, 0, 0, 0])  # AUC 0.9, 4 of 5 fire
+    assert not shadow.keep([5, 4, 3, 0, 0], [0, 0, 0, 0, 0])  # only 3 fire
+    assert not shadow.keep([5, 4, 3, 2, 1], [6, 0, 0, 0, 0])  # AUC 0.8
+
+
+def test_watchlist_check_sentences_are_five_and_five_and_carry_no_labels():
+    import json
+    from pathlib import Path
+
+    spec = json.loads((Path(__file__).resolve().parent.parent / "examples" / "watchlist-check" / "sentences.json").read_text())
+    for f in spec["features"]:
+        assert len(f["positive"]) == len(f["negative"]) == 5
+        assert "label" not in f

@@ -273,3 +273,47 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
     shadow = Shadow(**{**run.shadow.__dict__, "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     return Trace(task_id=task.task_id, task_sha256=task_sha256(task), shadow=shadow, sae_fve=round(fve, 6),
                  items=tuple(items))
+
+
+# ----------------------------------------------------------------------------- watchlist check
+KEEP_AUC = 0.9
+KEEP_MIN_POSITIVE_FIRING = 4
+
+
+def auc(pos: list[float], neg: list[float]) -> float:
+    """Probability that a positive sentence's activation exceeds a negative's (ties count half)."""
+    pairs = [(p > n) + 0.5 * (p == n) for p in pos for n in neg]
+    return sum(pairs) / len(pairs)
+
+
+def keep(pos: list[float], neg: list[float]) -> bool:
+    """The keep rule, fixed before any activation was read."""
+    return auc(pos, neg) >= KEEP_AUC and sum(1 for p in pos if p > 0) >= KEEP_MIN_POSITIVE_FIRING
+
+
+def check_watchlist(spec: dict[str, Any], device: Optional[str] = None, progress: Progress = lambda m: None) -> dict:
+    """Each candidate feature's max activation on its positive and negative sentences (plain text
+    with BOS, as the SAE was trained; BOS itself left out), its AUC, and whether it is kept."""
+    run = Runner(spec["shadow"], device=device, progress=progress)
+    out = []
+    for f in spec["features"]:
+        i = int(f["index"])
+        acts = {}
+        for side in ("positive", "negative"):
+            vals = []
+            for sentence in f[side]:
+                ids = run.tok(sentence, return_tensors="pt").input_ids.to(run.device)  # adds BOS
+                with torch.no_grad():
+                    _, cache = run.model.run_with_cache(ids, prepend_bos=False, names_filter=lambda n: n == run.hook)
+                    acts_i = run.sae.encode(cache[run.hook][0, 1:])[:, i]
+                vals.append(round(float(acts_i.max()), 4))
+            acts[side] = vals
+        a = auc(acts["positive"], acts["negative"])
+        out.append({"index": i, "group": f["group"], "positive": acts["positive"], "negative": acts["negative"],
+                    "positive_firing": sum(1 for v in acts["positive"] if v > 0),
+                    "negative_firing": sum(1 for v in acts["negative"] if v > 0),
+                    "auc": round(a, 4), "kept": keep(acts["positive"], acts["negative"])})
+        progress(f"feature {i}: AUC {a:.2f}, {'kept' if out[-1]['kept'] else 'dropped'}")
+    return {"shadow": run.shadow.model, "sae": f"{run.shadow.sae_release}/{run.shadow.sae_id}",
+            "rule": f"AUC >= {KEEP_AUC} and at least {KEEP_MIN_POSITIVE_FIRING} of 5 positive sentences fire",
+            "libraries": run.shadow.libraries, "features": out}

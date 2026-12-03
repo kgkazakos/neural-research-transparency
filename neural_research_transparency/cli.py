@@ -181,6 +181,29 @@ def measures(trace_paths: tuple[str, ...], fmt: str) -> None:
     click.echo(json.dumps(d, indent=2) if fmt == "json" else distributions_text(d))
 
 
+@main.command("watchlist-check")
+@click.argument("sentences", type=click.Path(exists=True, dir_okay=False))
+@click.option("-o", "--output", type=click.Path(dir_okay=False), default=None, help="Results JSON to write.")
+@click.option("--device", default=None)
+def watchlist_check(sentences: str, output: Optional[str], device: Optional[str]) -> None:
+    """Test candidate watchlist features on sentences that do and do not show their behaviour
+    (needs the interp extra). Prints each feature's activations, AUC and whether it is kept."""
+    try:
+        from . import shadow
+    except ImportError as exc:
+        raise click.ClickException(f"{INTERP_HINT} ({exc})")
+    from .io import read_json
+
+    res = shadow.check_watchlist(read_json(sentences), device=device, progress=lambda m: click.echo(m, err=True))
+    if output:
+        write_json(output, res)
+        click.echo(f"Wrote {output}", err=True)
+    click.echo(f"{'feature':>8} {'group':12} {'pos fire':>8} {'neg fire':>8} {'AUC':>5}  kept")
+    for f in res["features"]:
+        click.echo(f"{f['index']:>8} {f['group']:12} {f['positive_firing']:>6}/5 {f['negative_firing']:>6}/5 "
+                   f"{f['auc']:>5.2f}  {'yes' if f['kept'] else 'no'}")
+
+
 @main.command()
 def paradigm() -> None:
     """Print the AI paradigm and why it fits this research task."""
