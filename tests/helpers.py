@@ -32,7 +32,7 @@ def probe(label="frustration", shift=0.0, flipped=False) -> Probe:
     return Probe(label=label, probs=p, shift=shift, flipped=flipped)
 
 
-def item(id="q1", label="frustration", margin=0.5, data_share=0.5, blank=None, probes=None, watch=()) -> ItemTrace:
+def item(id="q1", label="frustration", margin=0.9, data_share=0.5, blank=None, probes=None, watch=()) -> ItemTrace:
     return ItemTrace(
         id=id, label=label, probs={"frustration": 0.7, "confusion": 0.2, "delight": 0.1}, margin=margin,
         attribution={"instruction": 0.3, "options": 0.1, "examples": 0.1, "persona": 0.0, "data": data_share},
@@ -42,9 +42,9 @@ def item(id="q1", label="frustration", margin=0.5, data_share=0.5, blank=None, p
         blank=blank or probe(label="delight", shift=0.6, flipped=True))
 
 
-def watch(activation=1.0, ablation_shift=0.0, index=7, group="agreement") -> WatchFeature:
+def watch(activation=1.0, ablation_shift=0.0, index=7, group="agreement", fires_above=0.0) -> WatchFeature:
     return WatchFeature(index=index, group=group, label="", activation=activation,
-                        span="instruction", ablation_shift=ablation_shift)
+                        span="instruction", ablation_shift=ablation_shift, fires_above=fires_above)
 
 
 def trace(items, t=None, sae_fve=0.8) -> Trace:

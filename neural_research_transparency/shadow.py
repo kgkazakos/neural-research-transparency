@@ -19,8 +19,10 @@ Measured per item:
   over each span's tokens. Approximate, and only supporting evidence.
 - top sparse-autoencoder features per span (max activation over the span's tokens), as
   indices: labels are never stored in a trace (labels.py fetches them for display)
-- watchlist features: activation, and the label shift when the feature is ablated (its decoder
-  contribution subtracted at every position, the SAE error term kept)
+- watchlist features, on the researcher's own text only (persona, instruction, examples, data;
+  never the tool's closing label line or the chat template): activation, and the label shift when
+  the feature is ablated there (its decoder contribution subtracted at those positions, the SAE
+  error term kept)
 and, over the whole run, the fraction of variance the SAE reconstruction explains at the hook.
 """
 
@@ -46,6 +48,7 @@ KNOWN_SAES = {
 }
 TOP_K = 8
 ANSWER_PREFILL = "Label:"
+RESEARCHER_SPANS = ("persona", "instruction", "examples", "data")  # "options" is the tool's own wording
 
 Progress = Callable[[str], None]
 
@@ -74,7 +77,7 @@ def tvd(p: dict[str, float], q: dict[str, float]) -> float:
 
 
 def load_watchlist(model: str) -> list[dict[str, Any]]:
-    """The validated watchlist for a shadow model's SAE: [{index, group}], empty if none."""
+    """The validated watchlist for a shadow model's SAE: [{index, group, fires_above}], empty if none."""
     data = json.loads(resources.files("neural_research_transparency").joinpath("watchlist.json").read_text("utf-8"))
     return data.get("saes", {}).get(model, {}).get("features", [])
 
@@ -219,12 +222,16 @@ class Runner:
         del logits, s, probs, store, e, contrib
         return dist, mass, attribution, f
 
-    def ablation_hook(self, index: int):
+    def ablation_hook(self, index: int, positions: list[int]):
+        """Subtract the feature's decoder contribution at the given prompt positions."""
         w = self.sae.W_dec[index]
+        pos = torch.tensor(positions, device=self.device)
 
         def hook(act, hook):
-            f = self.sae.encode(act)
-            return act - f[..., index:index + 1] * w
+            f = self.sae.encode(act[:, pos])
+            act = act.clone()
+            act[:, pos] -= f[..., index:index + 1] * w
+            return act
 
         return (self.hook, hook)
 
@@ -265,16 +272,18 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
             feats[kind] = [Feature(int(i), round(float(v), 4)) for v, i in zip(vals, idx) if v > 0]
 
         watch = []
+        own = [n for n, k in enumerate(enc.span) if k in RESEARCHER_SPANS]
         for w in watchlist:
             i = int(w["index"])
-            col = f[:, i]
+            col = f[own, i]
             act = float(col.max())
-            where = enc.span[int(col.argmax())] or "template"
+            where = enc.span[own[int(col.argmax())]]
             shift = 0.0
             if act > 0:
-                ad, _ = run.label_dist(enc, task.labels, hooks=[run.ablation_hook(i)])
+                ad, _ = run.label_dist(enc, task.labels, hooks=[run.ablation_hook(i, own)])
                 shift = tvd(ad, dist)
-            watch.append(WatchFeature(i, w["group"], "", round(act, 4), where, round(shift, 6)))
+            watch.append(WatchFeature(i, w["group"], "", round(act, 4), where, round(shift, 6),
+                                      float(w.get("fires_above", 0.0))))
 
         del f, enc
         if run.device == "mps":

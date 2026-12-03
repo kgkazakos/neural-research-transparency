@@ -57,3 +57,15 @@ def test_text_report_states_the_caveat_and_the_guardrails():
     txt = render_text(analyze(task(), _trace()))
     assert SHADOW_CAVEAT in txt and "provisional" in txt
     assert "Guardrails to review" in txt and "INSTRUCTION_LED" in txt
+
+
+def test_watch_reference_table_is_rendered_and_exported_apart_from_findings():
+    from neural_research_transparency.engine import analyze
+    from neural_research_transparency.io import render_text, to_export
+
+    r = analyze(task(), trace([item(watch=[watch(activation=300.0, fires_above=200.0, index=42)])]))
+    text = render_text(r)
+    assert "fired without moving the label" in text and "42" in text
+    assert not r.findings_of("WATCHLIST_CAUSAL")
+    assert to_export(r)["report"]["watch_reference"][0]["feature"] == 42
+    assert trace_from_dict(trace_to_dict(trace([item(watch=[watch(fires_above=12.5)])]))).items[0].watch[0].fires_above == 12.5

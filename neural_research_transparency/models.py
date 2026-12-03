@@ -101,9 +101,16 @@ class WatchFeature:
     index: int
     group: str  # for example "agreement", "demographic"
     label: str
-    activation: float  # max over the prompt; above 0 means it fired (JumpReLU threshold passed)
+    activation: float  # max over the researcher's own text (persona, instruction, examples, data)
     span: str  # the span type where it fired most
-    ablation_shift: float  # total variation distance in the label distribution when it is ablated
+    ablation_shift: float  # total variation distance in the label distribution when it is ablated there
+    fires_above: float = 0.0  # the feature's cutoff from the watchlist check: its top activation on negatives
+
+    @property
+    def fired(self) -> bool:
+        """Above the cutoff the watchlist check set for this feature, not merely above zero: some
+        kept features also fire weakly on sentences that do not show the behaviour."""
+        return self.activation > self.fires_above
 
 
 @dataclass(frozen=True)
@@ -156,15 +163,16 @@ class Trace:
 # ----------------------------------------------------------------------------- thresholds
 @dataclass(frozen=True)
 class Thresholds:
-    """PROVISIONAL. Set from the distribution of each measured value across recorded example
-    traces; configurable with --thresholds. The synthetic share is the CPR standard, not provisional."""
+    """PROVISIONAL. Set from the distribution of each measured value across the 28 items of the
+    four example traces, and not checked on other data; configurable with --thresholds. The
+    synthetic share is the CPR standard, not provisional."""
 
     min_label_mass: float = 0.5  # below this the shadow model is not answering in the labels: item not read
     probe_shift: float = 0.2  # a probe moved the label distribution at least this far (TVD)
-    blank_confirm_shift: float = 0.2  # data blanked, label held and moved less than this: confirmed
+    blank_confirm_shift: float = 0.05  # data blanked, label held and moved less than this: confirmed
     ablation_shift: float = 0.1  # ablating a watchlist feature moved the label at least this far
-    low_margin: float = 0.2  # top label won by less than this
-    sae_fve: float = 0.6  # SAE explains less than this share of variance: feature evidence is weak
+    low_margin: float = 0.6  # top label won by less than this
+    sae_fve: float = 0.8  # SAE explains less than this share of variance: feature evidence is weak
     synthetic_share: float = 0.30
 
     @classmethod
@@ -288,6 +296,9 @@ class Report:
     thresholds: Thresholds = field(default_factory=Thresholds)
     items: list[Item] = field(default_factory=list)  # guardrails, one per rule that fired
     findings: list[Finding] = field(default_factory=list)
+    # Watchlist features that fired above their cutoff but whose ablation did not move the label:
+    # a reference table, not findings.
+    watch_reference: list[dict[str, Any]] = field(default_factory=list)
     synthetic_share: Optional[float] = None
     comparison: Optional[Comparison] = None
     # Enrichment is additive and separate from computed values. None when --no-llm or on failure.

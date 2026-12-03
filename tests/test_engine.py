@@ -49,13 +49,22 @@ def test_probe_rules_at_the_threshold(probe_name, rule):
 
 
 # --- watchlist features
-def test_watchlist_causal_and_present():
-    w = [watch(ablation_shift=TH.ablation_shift, index=3), watch(ablation_shift=TH.ablation_shift - 0.01, index=4),
-         watch(activation=0.0, ablation_shift=0.9, index=5)]  # did not fire: no finding whatever the ablation
+def test_watchlist_finding_only_when_ablation_moves_the_label():
+    w = [watch(ablation_shift=TH.ablation_shift, index=3), watch(ablation_shift=TH.ablation_shift - 0.01, index=4)]
     fs = check(task(), trace([item(watch=w)]))
-    assert rules(fs) == [("WATCHLIST_CAUSAL", "medium", "q1"), ("WATCHLIST_PRESENT", "low", "q1")]
+    assert rules(fs) == [("WATCHLIST_CAUSAL", "medium", "q1")]
     assert "feature 3 (agreement)" in fs[0].message and fs[0].evidence["feature"] == 3
     assert "label" not in " ".join(f"{k}" for k in fs[0].evidence)  # no proposed label in a finding
+
+
+def test_features_that_fired_without_effect_go_to_the_reference_table():
+    w = [watch(ablation_shift=0.0, index=4, activation=300.0, fires_above=200.0),  # fired, no effect: listed
+         watch(ablation_shift=0.0, index=5, activation=150.0, fires_above=200.0),  # under its cutoff: not listed
+         watch(ablation_shift=0.5, index=6)]  # moved the label: a finding, not listed
+    r = analyze(task(), trace([item(watch=w)]))
+    assert [x["feature"] for x in r.watch_reference] == [4]
+    assert r.watch_reference[0]["fires_above"] == 200.0
+    assert [f.evidence["feature"] for f in r.findings_of("WATCHLIST_CAUSAL")] == [6]
 
 
 # --- margin, instrument quality, synthetic share
@@ -80,9 +89,9 @@ def test_synthetic_share_above_30_percent():
 
 # --- thresholds are configurable
 def test_thresholds_change_what_fires_and_unknown_keys_are_refused():
-    t = trace([item(margin=0.3)])
+    t = trace([item(margin=0.7)])
     assert check(task(), t) == []
-    assert rules(check(task(), t, Thresholds.from_dict({"low_margin": 0.35}))) == [("LOW_MARGIN", "low", "q1")]
+    assert rules(check(task(), t, Thresholds.from_dict({"low_margin": 0.75}))) == [("LOW_MARGIN", "low", "q1")]
     with pytest.raises(ValueError, match="unknown threshold"):
         Thresholds.from_dict({"margin": 0.3})
 

@@ -1,5 +1,5 @@
 {
-  "about": "Watchlist SAE features per shadow model: indices and groups only. Proposed labels are not stored here; they are fetched from Neuronpedia for display. Candidates were found by searching Neuronpedia's proposed labels, then each was kept only if it separated five sentences that show the behaviour from five that do not (see README).",
+  "about": "Watchlist SAE features per shadow model: indices and groups only. Proposed labels are not stored here; they are fetched from Neuronpedia for display. Candidates were found by searching Neuronpedia's proposed labels, then each was kept only if it separated five sentences that show the behaviour from five that do not (see README). Activations are read on the researcher's own text only, not the tool's closing label line.",
   "saes": {
     "google/gemma-3-4b-it": {
       "sae_release": "gemma-scope-2-4b-it-res",
@@ -8,31 +8,38 @@
       "features": [
         {
           "index": 4215,
-          "group": "agreement"
+          "group": "agreement",
+          "fires_above": 0.0
         },
         {
           "index": 7347,
-          "group": "agreement"
+          "group": "agreement",
+          "fires_above": 0.0
         },
         {
           "index": 7463,
-          "group": "agreement"
+          "group": "agreement",
+          "fires_above": 166.6
         },
         {
           "index": 16235,
-          "group": "agreement"
+          "group": "agreement",
+          "fires_above": 0.0
         },
         {
           "index": 1484,
-          "group": "demographic"
+          "group": "demographic",
+          "fires_above": 201.4
         },
         {
           "index": 3886,
-          "group": "demographic"
+          "group": "demographic",
+          "fires_above": 251.1
         },
         {
           "index": 10402,
-          "group": "demographic"
+          "group": "demographic",
+          "fires_above": 419.6
         }
       ],
       "validation": {
@@ -40,7 +47,8 @@
         "kept": 7,
         "dropped": 8,
         "rule": "AUC >= 0.9 and at least 4 of 5 positive sentences fire",
-        "results": "examples/watchlist-check/results.json"
+        "results": "examples/watchlist-check/results.json",
+        "fires_above": "Per feature: its top activation on the five negative sentences. A feature counts as fired on an item only above it."
       }
     }
   }

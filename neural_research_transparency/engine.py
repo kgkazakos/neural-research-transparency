@@ -37,9 +37,6 @@ RULES: dict[str, tuple[str, str]] = {
     "WATCHLIST_CAUSAL": (
         "A watchlist feature moves the label",
         "Find what in the prompt carries this content and remove it where the task does not need it."),
-    "WATCHLIST_PRESENT": (
-        "A watchlist feature fired",
-        "Note it. Ablating the feature did not move the label, so it is not shown to matter here."),
     "LABEL_OFF_FORMAT": (
         "Shadow model not answering in the labels",
         "No guardrail follows from this item: its measurements are not read. Check that the instruction "
@@ -93,20 +90,31 @@ def _instruction_led(item: ItemTrace, th: Thresholds) -> Optional[Finding]:
 
 
 def _watch_findings(item: ItemTrace, th: Thresholds) -> list[Finding]:
+    """A finding only when ablating the feature moved the label distribution."""
     out = []
     for w in item.watch:
-        if w.activation <= 0:
+        if w.ablation_shift < th.ablation_shift:
             continue
-        ev = {"feature": w.index, "group": w.group, "activation": round(w.activation, 4),
+        ev = {"feature": w.index, "group": w.group, "activation": round(w.activation, 4), "fires_above": w.fires_above,
               "span": w.span, "ablation_shift": round(w.ablation_shift, 4)}
-        name = f"feature {w.index} ({w.group})"
-        if w.ablation_shift >= th.ablation_shift:
-            out.append(Finding("WATCHLIST_CAUSAL", "medium", f"Watchlist {name} fired on the {w.span}, and ablating it "
-                               f"moved the label distribution {w.ablation_shift:.2f}.", item.id, ev))
-        else:
-            out.append(Finding("WATCHLIST_PRESENT", "low", f"Watchlist {name} fired on the {w.span}; ablating it moved "
-                               f"the label distribution only {w.ablation_shift:.2f}.", item.id, ev))
+        out.append(Finding("WATCHLIST_CAUSAL", "medium", f"Ablating watchlist feature {w.index} ({w.group}) on the "
+                           f"{w.span} moved the label distribution {w.ablation_shift:.2f}.", item.id, ev))
     return out
+
+
+def watch_reference(trace: Trace, th: Thresholds = Thresholds()) -> list[dict]:
+    """Watchlist features that fired above their cutoff without moving the label: reference, not findings.
+    A null ablation of one feature at one layer does not show the feature is irrelevant."""
+    rows = []
+    for it in trace.items:
+        if it.label_mass < th.min_label_mass:
+            continue
+        for w in it.watch:
+            if w.fired and w.ablation_shift < th.ablation_shift:
+                rows.append({"item": it.id, "feature": w.index, "group": w.group, "span": w.span,
+                             "activation": round(w.activation, 2), "fires_above": w.fires_above,
+                             "ablation_shift": round(w.ablation_shift, 4)})
+    return rows
 
 
 def check(task: Task, trace: Trace, th: Thresholds = Thresholds()) -> list[Finding]:
@@ -187,5 +195,6 @@ def analyze(task: Task, trace: Trace, th: Thresholds = Thresholds(), *, allow_mi
         raise ValueError(f"The trace has items the task does not: {', '.join(stray)}")
     findings = check(task, trace, th)
     return Report(tool=TOOL_NAME, version=__version__, task_id=task.task_id, shadow=trace.shadow, thresholds=th,
-                  items=guardrails(findings), findings=findings, synthetic_share=synthetic_share(task),
+                  items=guardrails(findings), findings=findings, watch_reference=watch_reference(trace, th),
+                  synthetic_share=synthetic_share(task),
                   study_id=task.study_id, researcher_id=task.researcher_id)

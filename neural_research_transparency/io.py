@@ -69,7 +69,8 @@ def trace_from_dict(d: dict[str, Any]) -> Trace:
             features={span: [Feature(int(f["index"]), float(f["activation"]), f.get("label", "")) for f in fs]
                       for span, fs in it.get("features", {}).items()},
             watch=[WatchFeature(int(w["index"]), w["group"], w.get("label", ""), float(w["activation"]), w["span"],
-                                float(w["ablation_shift"])) for w in it.get("watch", [])],
+                                float(w["ablation_shift"]), float(w.get("fires_above", 0.0)))
+                   for w in it.get("watch", [])],
             probes={p: _probe(it.get("probes", {}).get(p)) for p in PROBES},
             blank=_probe(it["blank"]),  # type: ignore[arg-type]
             label_mass=float(it.get("label_mass", 1.0))))
@@ -155,6 +156,13 @@ def render_text(report: Report) -> str:
     for f in report.findings:
         loc = f" @ {f.location}" if f.location else ""
         out.append(f"[{f.severity.upper():6}] {f.rule_id}{loc}: {f.message}")
+    if report.watch_reference:
+        out += ["", "Watchlist features that fired without moving the label (reference, not findings;",
+                "a null result for one feature at one layer does not show it is irrelevant):",
+                f"  {'item':8} {'feature':>7}  {'group':12} {'span':12} {'activation':>10} {'cutoff':>7} {'ablation shift':>14}"]
+        for r in report.watch_reference:
+            out.append(f"  {r['item']:8} {r['feature']:>7}  {r['group']:12} {r['span']:12} {r['activation']:>10.1f} "
+                       f"{r['fires_above']:>7.1f} {r['ablation_shift']:>14.3f}")
     if report.items:
         out += ["", "Guardrails to review (accept, revise or reject):"]
         for g in report.items:

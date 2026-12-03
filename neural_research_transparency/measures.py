@@ -60,7 +60,7 @@ def distributions(traces: list[Trace]) -> dict[str, Any]:
                 counts[p]["changed" if pr.flipped else "held"] += 1
                 if not pr.flipped:
                     vals[f"{p}_shift_when_label_held"].append(pr.shift)
-            vals["watch_ablation_shift_when_fired"] += [w.ablation_shift for w in it.watch if w.activation > 0]
+            vals["watch_ablation_shift_when_fired"] += [w.ablation_shift for w in it.watch if w.fired]
     return {"traces": [{"task_id": t.task_id, "items": len(t.items), "shadow": t.shadow.model} for t in traces],
             "values": {k: summary(v) for k, v in vals.items()}, "label_changes": counts}
 
@@ -86,7 +86,7 @@ def features_text(t: Trace, item_id: Optional[str] = None, names=None) -> str:
 
     np_id = t.shadow.neuronpedia
     if item_id is None:
-        idx = [w.index for it in t.items for w in it.watch if w.activation > 0]
+        idx = [w.index for it in t.items for w in it.watch if w.fired]
     else:
         it = next((i for i in t.items if i.id == item_id), None)
         if it is None:
@@ -105,7 +105,7 @@ def features_text(t: Trace, item_id: Optional[str] = None, names=None) -> str:
         out.append(f"Note: {names.failed} proposed labels could not be fetched from Neuronpedia.")
     if item_id is None:
         for it in t.items:
-            fired = [w for w in it.watch if w.activation > 0]
+            fired = [w for w in it.watch if w.fired]
             out.append(f"{it.id}: " + ("; ".join(f"#{w.index} {w.group}, {label(w.index)}, act {w.activation:.2f} on "
                                                  f"{w.span}, ablation shift {w.ablation_shift:.3f}" for w in fired)
                                        or "no watchlist feature fired"))

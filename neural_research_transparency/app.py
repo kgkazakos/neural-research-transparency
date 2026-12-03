@@ -329,7 +329,7 @@ def render_data_item(it) -> None:
     st.markdown("<div class='measure'>" + "<br/>".join(f"<span class='k'>{k}</span>{v}" for k, v in rows) + "</div>",
                 unsafe_allow_html=True)
     with st.expander("Features"):
-        fired = [w for w in it.watch if w.activation > 0]
+        fired = [w for w in it.watch if w.fired]
         names.prefetch([w.index for w in fired] + [f.index for fs in it.features.values() for f in fs])
 
         def proposed(i: int) -> str:
@@ -388,7 +388,21 @@ def render_review() -> None:
     st.markdown("<h4 class='sec'>Items</h4>", unsafe_allow_html=True)
     for it in trace.items:
         render_data_item(it)
+    render_watch_reference()
     st.markdown(legend_html(), unsafe_allow_html=True)
+
+
+def render_watch_reference() -> None:
+    rows = report.watch_reference
+    if not rows:
+        return
+    st.markdown("<h4 class='sec'>Watchlist features that fired without moving the label</h4>"
+                "<div class='muted'>Reference, not findings. Fired means above the feature's cutoff from the "
+                "watchlist check. A null result for one feature at one layer does not show it is irrelevant.</div>",
+                unsafe_allow_html=True)
+    st.table([{"item": r["item"], "feature": r["feature"], "group": r["group"], "span": r["span"],
+               "activation": f"{r['activation']:.1f}", "cutoff": f"{r['fires_above']:.1f}",
+               "ablation shift": f"{r['ablation_shift']:.3f}"} for r in rows])
 
 
 def render_export() -> None:
