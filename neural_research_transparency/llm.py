@@ -22,6 +22,7 @@ import copy
 import io
 import os
 import re
+import sys
 import threading
 from dataclasses import replace
 from typing import Any, Optional
@@ -130,12 +131,33 @@ class ModelRefused(RuntimeError):
     """The provider returned no content (a refusal or an empty reply)."""
 
 
+_SILENCE_LOCK = threading.Lock()
+_silence_depth = 0
+_saved_streams: tuple = ()
+
+
 @contextlib.contextmanager
 def _silenced():
-    """litellm prints banners to stdout/stderr that corrupt JSON output. Swallow them."""
-    sink = io.StringIO()
-    with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+    """litellm prints banners to stdout/stderr that corrupt JSON output. Swallow them.
+
+    Safe across threads (the hosted-model comparison calls in parallel): the first caller in
+    swaps the streams, the last caller out restores them. Nested redirect_stdout calls from
+    several threads would exit out of order and could leave sys.stdout on a sink."""
+    global _silence_depth, _saved_streams
+    with _SILENCE_LOCK:
+        if _silence_depth == 0:
+            _saved_streams = (sys.stdout, sys.stderr)
+            sink = io.StringIO()
+            sys.stdout, sys.stderr = sink, sink
+        _silence_depth += 1
+    try:
         yield
+    finally:
+        with _SILENCE_LOCK:
+            _silence_depth -= 1
+            if _silence_depth == 0:
+                sys.stdout, sys.stderr = _saved_streams
+                _saved_streams = ()
 
 
 def _get(obj, name):

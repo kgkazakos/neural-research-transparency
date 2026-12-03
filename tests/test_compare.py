@@ -119,3 +119,24 @@ def test_cli_compare_flag_uses_the_model_and_reports_counts(monkeypatch, tmp_pat
     assert res.exit_code == 0, res.output
     assert seen["model"] == "openai/x"
     assert json.loads(res.stdout)["report"]["comparison"]["model"] == "openai/x"
+
+
+def test_parallel_calls_leave_stdout_where_it_was(tmp_path):
+    """Silenced calls overlap across threads; stdout must be the caller's again afterwards,
+    or a JSON report printed after the comparison is lost."""
+    import random
+    import sys
+    import time
+
+    from neural_research_transparency import llm
+
+    def slow(prompt, model, effort, timeout):
+        with llm._silenced():
+            print("banner")  # what litellm prints
+            time.sleep(random.uniform(0, 0.02))
+        return "frustration", {"calls": 1}, None
+
+    before = (sys.stdout, sys.stderr)
+    for _ in range(5):
+        compare(task(), trace([item("q1"), item("q2")]), "any/model", workers=8, _call=slow)
+    assert (sys.stdout, sys.stderr) == before
