@@ -264,6 +264,7 @@ class Comparison:
     cells: list[CompareCell] = field(default_factory=list)
     usage: Optional[dict[str, int]] = None
     notes: list[str] = field(default_factory=list)  # every failed or unusable call, never swallowed
+    model_note: Optional[str] = None  # the failed calls alone, in the field every CPR export uses for them
 
     def counts(self) -> dict[str, dict[str, int]]:
         """Per probe: how many items agree, disagree or are undetermined. Counts, never a score."""

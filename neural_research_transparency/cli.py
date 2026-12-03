@@ -37,7 +37,7 @@ def _record(task_path: str, out: Optional[str] = None, **shadow_opts):
 
 def _report(path: str, trace_path: Optional[str], thresholds: Optional[str], allow_mismatch: bool, no_llm: bool,
             model: Optional[str], effort: Optional[str], timeout: Optional[float], compare_model: Optional[str],
-            repeats: int):
+            compare_flag: bool, repeats: int):
     try:
         task = load_task_file(path)
         th = load_thresholds(thresholds)
@@ -55,6 +55,10 @@ def _report(path: str, trace_path: Optional[str], thresholds: Optional[str], all
         report = analyze(task, trace, th, allow_mismatch=allow_mismatch)
     except ValueError as exc:
         raise click.ClickException(str(exc))
+    if compare_flag and not compare_model:
+        from .llm import resolve_model
+
+        compare_model = resolve_model(model)
     if compare_model:
         if no_llm:
             raise click.ClickException("--compare-model calls a hosted model; drop --no-llm to use it.")
@@ -88,6 +92,8 @@ def report_options(fn):
                      help="Seconds of wall-clock time per model call (or set CPR_LLM_TIMEOUT; default 300)."),
         click.option("--compare-model", default=None,
                      help="litellm id of a hosted model to run the four probes on, for comparison with the shadow model."),
+        click.option("--compare", "compare_flag", is_flag=True,
+                     help="Run the four probes on the --model model (a shortcut for --compare-model with that id)."),
         click.option("--repeats", type=click.IntRange(min=1), default=3, show_default=True,
                      help="Calls per prompt in the comparison."),
     ]

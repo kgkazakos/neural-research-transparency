@@ -8,7 +8,11 @@ Reasoning effort is set explicitly (default medium) and sent only to reasoning-c
 Every model call has a hard wall-clock limit (default 300 s, --timeout or CPR_LLM_TIMEOUT);
 on timeout the rule-based result stands and the note says so.
 No sampling parameters (temperature, top_p, top_k) are ever sent.
-TEMPLATE: describe what this tool's AI layer produces.
+
+Two uses: `enrich` writes a plain-language note walking a practitioner through the fired
+findings (it never changes a finding, number or guardrail, and never claims what the
+researcher's own model does), and compare.py calls `_call_model` to run the probes on a hosted
+model the researcher names.
 """
 
 from __future__ import annotations
@@ -24,10 +28,10 @@ from typing import Any, Optional
 
 from .models import Report
 
-DEFAULT_MODEL = "anthropic/claude-sonnet-5-5"  # TEMPLATE: the default chosen by paradigm (see scope)
+DEFAULT_MODEL = "anthropic/claude-sonnet-5-5"  # non-LLM paradigm with an optional model layer
 MODEL_ENV = "CPR_LLM_MODEL"
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
-DEFAULT_EFFORT = "medium"  # TEMPLATE: keep medium unless .cpr/scope.md says why not
+DEFAULT_EFFORT = "medium"
 EFFORT_ENV = "CPR_LLM_EFFORT"
 # Thinking counts against max_tokens on Anthropic: a low cap truncates the answer at high effort.
 MAX_TOKENS = 32000
@@ -179,26 +183,40 @@ def _call_model(prompt: str, model: str, effort: str,
     return content, _usage(resp), extra.get("reasoning_effort")
 
 
+def build_prompt(report: Report) -> str:
+    """The note's prompt: the fired findings with their evidence, the guardrails and the caveat.
+    Asks for an explanation as the deliverable, never for the model's own deliberation."""
+    s = report.shadow
+    lines = [f"- [{f.severity}] {f.rule_id} on {f.location or 'the task'}: {f.message}" for f in report.findings]
+    guards = [f"- {g.id}: {g.text}" for g in report.items]
+    return (
+        "A UX researcher used an AI model to label research data (a closed-label task). To see what can drive "
+        "such labels, the same prompts were run through an open-weights shadow model"
+        + (f" ({s.model})" if s else "") + " and probed: the data blanked, the worked examples removed, the label "
+        "order reversed, leading wording neutralised, names swapped, and sparse-autoencoder features ablated. "
+        "Rules turned the measurements into the findings and guardrails below.\n\n"
+        "Write a short note (at most 200 words) for the researcher that explains, in plain language, what these "
+        "findings mean for how they run the AI step and which guardrail to look at first, and why. Rules:\n"
+        "- Use only the findings and numbers given. Do not add, remove or re-rate findings; invent no numbers, "
+        "features or citations.\n"
+        "- The shadow model is not the researcher's model: say what the findings suggest about the prompt design, "
+        "never what their own model did.\n"
+        "- Do not say whether any label is correct, and do not judge the data or the participants.\n"
+        "- Feature labels are proposed labels from automated interpretation, not verified descriptions.\n\n"
+        "Findings:\n" + ("\n".join(lines) or "- none fired") + "\n\nGuardrails:\n" + ("\n".join(guards) or "- none")
+    )
+
+
 def enrich(report: Report, model: Optional[str] = None, effort: Optional[str] = None,
            timeout: Optional[float] = None) -> Report:
-    """Return a copy of the report with the model's enrichment, or with a `model_note` that
-    names the error. The input report is never mutated; findings are never touched.
-
-    TEMPLATE: replace the prompt with the tool's enrichment (trace, narrative, etc.).
-    Ask for a written rationale as part of the deliverable, never for the model's own
-    deliberation: that wording is refused (see CLAUDE.md).
-    """
+    """Return a copy of the report with the model's note, or with a `model_note` that names the
+    error. The input report is never mutated; findings are never touched."""
     model = resolve_model(model)
     effort = resolve_effort(effort)
     timeout = resolve_timeout(timeout)
     base = copy.deepcopy(report)
-    lines = [f"- [{f.severity}] {f.message}" for f in base.findings] or ["- no findings"]
-    prompt = (
-        "You are assisting a human researcher. Explain these rule-based findings in plain "
-        "language. Do not add, remove or re-score findings.\n" + "\n".join(lines)
-    )
     try:
-        text, usage, sent = _call_model(prompt, model, effort, timeout)
+        text, usage, sent = _call_model(build_prompt(base), model, effort, timeout)
     except Exception as exc:  # never swallowed: the note names the error; the rule-based result stands
         return replace(base, model_note=failure_note(model, exc))
     return replace(base, enrichment=text, model=model, effort=sent, usage=usage)
