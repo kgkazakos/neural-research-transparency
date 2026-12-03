@@ -3,10 +3,10 @@ import json
 
 import pytest
 
-from cpr_tool import ui_state as us
-from cpr_tool.engine import analyze
-from cpr_tool.io import to_export
-from cpr_tool.models import Decision, Item
+from neural_research_transparency import ui_state as us
+from neural_research_transparency.engine import analyze
+from neural_research_transparency.io import to_export
+from neural_research_transparency.models import Decision, Item
 
 # The FrictionEvent fields epistemic-friction-logger reads, as discussion-guide-architect writes them.
 EVENT_FIELDS = {"study_id", "researcher_id", "artifact_type", "ai_tool", "friction_type", "ai_output",
@@ -50,8 +50,8 @@ def test_events_use_the_friction_logger_fields_for_model_output_only():
         ("acceptance", "x", "", ""), ("edit", "y", "y2", "shorter"), ("rejection", "z", "", "")]
     assert events[1]["tags"] == ["item", "b", "edited-via-model-proposal"]
     assert {(e["study_id"], e["researcher_id"], e["ai_model"], e["ai_tool"]) for e in events} == {
-        ("onb-01", "kk", "any/model", "cpr-tool")}
-    assert events[0]["event_id"] == "cpr-tool:decision:a" and events[2]["timestamp"] == "t3"
+        ("onb-01", "kk", "any/model", "neural-research-transparency")}
+    assert events[0]["event_id"] == "neural-research-transparency:decision:a" and events[2]["timestamp"] == "t3"
 
 
 def test_no_decisions_means_empty_record_not_a_missing_one():

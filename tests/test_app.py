@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("streamlit.testing.v1")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-APP = str(Path(__file__).resolve().parent.parent / "cpr_tool" / "app.py")  # TEMPLATE: rename package
+APP = str(Path(__file__).resolve().parent.parent / "neural_research_transparency" / "app.py")
 
 
 def start(monkeypatch, **params):
@@ -82,7 +82,7 @@ def test_model_note_is_additive(monkeypatch):
     at.toggle(key="use_ai").set_value(True).run()
     if "enrich" not in {b.key for b in at.button}:
         pytest.skip("this tool's model drafts the items; the note is for non-LLM tools")
-    from cpr_tool import llm
+    from neural_research_transparency import llm
 
     monkeypatch.setattr(llm, "_call_model", lambda p, m: "A plain-language note.")
     click(at, "enrich")

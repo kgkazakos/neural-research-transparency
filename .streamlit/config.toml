@@ -1,17 +1,17 @@
 # No base: the app follows the viewer's system light or dark setting.
-# The frame accent is set once, as ACCENT in cpr_tool/ui_state.py. tests/test_theme.py checks
+# The frame accent is set once, as ACCENT in neural_research_transparency/ui_state.py. tests/test_theme.py checks
 # these values against it (lightened in dark mode for contrast) and prints what to paste here.
 [theme]
 font = "sans serif"
 
 [theme.light]
-primaryColor = "#4f3d8f"
+primaryColor = "#2b4c9b"
 backgroundColor = "#fbfaf8"
 secondaryBackgroundColor = "#f2eee6"
 textColor = "#1f1d1a"
 
 [theme.dark]
-primaryColor = "#7c66cc"
+primaryColor = "#6182d1"
 backgroundColor = "#16151b"
 secondaryBackgroundColor = "#211f27"
 textColor = "#e8e5de"

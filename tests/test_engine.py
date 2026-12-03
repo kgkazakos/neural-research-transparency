@@ -1,5 +1,5 @@
-from cpr_tool.engine import analyze
-from cpr_tool.models import Finding
+from neural_research_transparency.engine import analyze
+from neural_research_transparency.models import Finding
 
 import pytest
 
@@ -25,7 +25,7 @@ def test_invalid_severity_rejected():
 
 
 def test_phrase_rule_has_a_span_and_whole_item_rules_do_not():
-    from cpr_tool.engine import rule_span
+    from neural_research_transparency.engine import rule_span
 
     r = analyze({"a": "Recruit TBD people", "b": ""})
     assert [(f.rule_id, f.location) for f in r.findings] == [("PLACEHOLDER_TEXT", "a"), ("EMPTY_FIELD", "b")]

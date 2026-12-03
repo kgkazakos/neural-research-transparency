@@ -1,5 +1,5 @@
-from cpr_tool import llm
-from cpr_tool.engine import analyze
+from neural_research_transparency import llm
+from neural_research_transparency.engine import analyze
 
 
 def test_default_model_used_when_none_given(monkeypatch):

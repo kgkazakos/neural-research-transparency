@@ -1,4 +1,4 @@
-"""Streamlit UI. Run: streamlit run cpr_tool/app.py
+"""Streamlit UI. Run: streamlit run neural_research_transparency/app.py
 
 Review: each item with its findings inline and a provenance mark. The researcher accepts,
 revises or rejects it; nothing is final until they decide.
@@ -23,14 +23,11 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from cpr_tool import __version__, llm  # noqa: E402  TEMPLATE: rename package (litellm loads lazily)
-from cpr_tool import ui_state as us  # noqa: E402
-from cpr_tool.engine import analyze, check_items, rule_span  # noqa: E402
-from cpr_tool.io import to_export  # noqa: E402
-from cpr_tool.models import AI_PARADIGM, AI_PARADIGM_RATIONALE, TOOL_NAME  # noqa: E402
-# TEMPLATE: LLM-only begin
-from cpr_tool import app_live, llm_live  # noqa: E402
-# TEMPLATE: LLM-only end
+from neural_research_transparency import __version__, llm  # noqa: E402  TEMPLATE: rename package (litellm loads lazily)
+from neural_research_transparency import ui_state as us  # noqa: E402
+from neural_research_transparency.engine import analyze, check_items, rule_span  # noqa: E402
+from neural_research_transparency.io import to_export  # noqa: E402
+from neural_research_transparency.models import AI_PARADIGM, AI_PARADIGM_RATIONALE, TOOL_NAME  # noqa: E402
 
 EXAMPLES_DIR = _ROOT / "examples"
 EXAMPLES = sorted(p.name for p in EXAMPLES_DIR.glob("*.json"))
@@ -169,11 +166,6 @@ _start = next((i for i, k in enumerate(_labels) if MODEL_PRESETS[k] == llm.resol
 
 # Known before the top bar renders, so its controls can be disabled while the model streams.
 streaming = False
-# TEMPLATE: LLM-only begin
-_raw = (ss.get("paste") or "").strip() or (EXAMPLES_DIR / ss.get("example", _first)).read_text(encoding="utf-8")
-_model = MODEL_PRESETS.get(ss.get("preset", _labels[_start])) or (ss.get("custom_model") or "").strip() or None
-streaming = app_live.needs_stream(_raw, ss.get("use_ai", _use_ai_default), _model)
-# TEMPLATE: LLM-only end
 
 bar_brand, bar_mode, bar_progress, bar_settings = st.columns([2.4, 2.2, 1.6, 0.9], vertical_alignment="center")
 with bar_brand:
@@ -221,12 +213,6 @@ except (json.JSONDecodeError, ValueError) as exc:
 
 can_ask = False  # whether the researcher can ask the model to revise an item
 line = f"{len(report.items)} items, checked by the rules"
-# TEMPLATE: LLM-only begin
-if streaming:
-    app_live.run_stream(report, raw, model, item_html, show_status)
-    st.stop()
-report, can_ask, line = app_live.lead(report, raw, use_ai, model, line)
-# TEMPLATE: LLM-only end
 items = report.items
 
 # ----------------------------------------------------------------------------- state
@@ -236,9 +222,6 @@ if ss.get("run_key") != run_key:
     ss.store = {}
     ss.editing = None
     ss.enrichment = None
-    # TEMPLATE: LLM-only begin
-    app_live.reset()
-    # TEMPLATE: LLM-only end
 
 by_id = {i.id: i for i in items}
 shown_items = [us.shown(ss.store, i) for i in items]
@@ -247,9 +230,6 @@ done, total = us.progress(ss.store, items)
 with bar_progress:
     st.markdown(f"<div class='progress'>{done} of {total} decided</div>", unsafe_allow_html=True)
 show_status(line)
-# TEMPLATE: LLM-only begin
-app_live.handle_ask(report, items, model, show_status)
-# TEMPLATE: LLM-only end
 
 
 # ----------------------------------------------------------------------------- callbacks
@@ -302,10 +282,6 @@ def render_item(item) -> None:
         c1.markdown(f"<div class='decided'><span class='mark'>{us.STATUS_MARK[state]}</span>"
                     f"{us.STATUS_WORD[state]}</div>", unsafe_allow_html=True)
         c2.button("Mark undecided", key=f"clr-{item.id}", on_click=on_clear, args=(item.id,))
-    # TEMPLATE: LLM-only begin
-    if can_ask and ss.editing != item.id:
-        app_live.ask_or_proposal(item, sh)
-    # TEMPLATE: LLM-only end
 
 
 def render_review() -> None:
@@ -332,9 +308,6 @@ def render_export() -> None:
                     unsafe_allow_html=True)
     # The export always records the decisions, including rejections, and the friction events.
     extra_events = []
-    # TEMPLATE: LLM-only begin
-    extra_events = llm_live.proposal_events(report, ss.get("proposals", []))
-    # TEMPLATE: LLM-only end
     ds = us.decisions(items, ss.store)
     payload = to_export(dataclasses.replace(report, decisions=ds), extra_events)
     counts = ", ".join(f"{sum(1 for d in ds if d.action == a)} {us.STATUS_WORD[a]}" for a in ("accept", "revise", "reject"))

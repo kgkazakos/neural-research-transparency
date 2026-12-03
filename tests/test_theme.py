@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from cpr_tool import ui_state as us
+from neural_research_transparency import ui_state as us
 
 CONFIG = Path(__file__).resolve().parent.parent / ".streamlit" / "config.toml"
 

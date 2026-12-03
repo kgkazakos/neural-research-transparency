@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
-TOOL_NAME = "cpr-tool"  # TEMPLATE: set to the tool slug
-EXPORT_SCHEMA = "cpr.tool.export/1"  # TEMPLATE: cpr.<abbrev>.export/1
+TOOL_NAME = "neural-research-transparency"
+EXPORT_SCHEMA = "cpr.nrt.export/1"
 
 AI_PARADIGM = "Rule-based"  # TEMPLATE: the roadmap's primary paradigm
 AI_PARADIGM_RATIONALE = (

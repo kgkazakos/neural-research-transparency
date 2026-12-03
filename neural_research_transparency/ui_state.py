@@ -16,7 +16,7 @@ from .engine import final_items
 from .models import Decision, Finding, Item
 
 # ----------------------------------------------------------------------------- theme
-ACCENT = "#4f3d8f"  # TEMPLATE: frame accent. The one place it is set; tests/test_theme.py
+ACCENT = "#2b4c9b"  # Frame B accent. The one place it is set; tests/test_theme.py
 # checks .streamlit/config.toml against it and prints the values to paste there.
 
 

@@ -3,14 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cpr-tool"  # TEMPLATE: tool slug
+name = "neural-research-transparency"
 version = "0.1.0"
-description = "TEMPLATE: one-line description. CPR Phase II, Frame X tool N."
+description = "Mechanistic interpretability guardrails for the AI steps in a research procedure. CPR Phase II, Frame B tool 6."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Kostas Kazakos" }]
-keywords = ["research-methods", "uxr", "cpr", "ai-native-research"]  # TEMPLATE: add paradigm keywords
+keywords = ["research-methods", "uxr", "cpr", "ai-native-research", "mechanistic-interpretability", "sparse-autoencoders"]
 classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -31,10 +31,10 @@ ui = ["streamlit>=1.55"]  # the tested floor: AppTest drives segmented_control f
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-cpr-tool = "cpr_tool.cli:main"  # TEMPLATE: short CLI alias = "<package>.cli:main"
+nrt = "neural_research_transparency.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["cpr_tool*"]  # TEMPLATE: package name
+include = ["neural_research_transparency*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

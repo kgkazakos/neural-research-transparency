@@ -1,6 +1,6 @@
-from cpr_tool import ui_state as us
-from cpr_tool.engine import analyze, rule_span
-from cpr_tool.models import Finding, Item
+from neural_research_transparency import ui_state as us
+from neural_research_transparency.engine import analyze, rule_span
+from neural_research_transparency.models import Finding, Item
 
 import pytest
 

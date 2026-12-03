@@ -34,48 +34,9 @@ jobs:
         run: pytest -q
 
       - name: CLI smoke test
-        # TEMPLATE: rename cli, example and schema id
         run: |
-          cpr-tool --version
-          cpr-tool paradigm
-          cpr-tool run examples/sample.json --no-llm
-          cpr-tool export examples/sample.json --no-llm -o /tmp/out.json
-          python -c "import json; d=json.load(open('/tmp/out.json')); assert d['schema']=='cpr.tool.export/1'"
-
-  # TEMPLATE: template-only job. /new-tool deletes it in every tool repo.
-  # A non-LLM tool deletes the LLM-only helpers; this proves the skeleton still installs,
-  # runs and passes without them.
-  without-llm-helpers:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.10", "3.11", "3.12"]
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Delete the LLM-only helpers, as /new-tool does for a non-LLM tool
-        run: |
-          rm cpr_tool/llm_live.py cpr_tool/app_live.py tests/test_llm_live.py tests/test_app_live.py
-          for f in $(grep -rl "TEMPLATE: LLM-only begin" cpr_tool tests); do
-            sed -i "/TEMPLATE: LLM-only begin/,/TEMPLATE: LLM-only end/d" "$f"
-          done
-          if grep -rnE "llm_live|app_live|LLM-only" cpr_tool tests; then exit 1; fi
-
-      - name: Install
-        run: |
-          python -m pip install --upgrade pip setuptools wheel
-          pip install -e ".[dev,ui]" --no-build-isolation
-
-      - name: Run tests
-        run: pytest -q
-
-      - name: CLI and app smoke test
-        run: |
-          cpr-tool run examples/sample.json --no-llm
-          python -c "from streamlit.testing.v1 import AppTest; at = AppTest.from_file('cpr_tool/app.py', default_timeout=60); at.query_params['no_llm'] = '1'; at.run(); assert not at.exception, at.exception"
+          nrt --version
+          nrt paradigm
+          nrt run examples/sample.json --no-llm
+          nrt export examples/sample.json --no-llm -o /tmp/out.json
+          python -c "import json; d=json.load(open('/tmp/out.json')); assert d['schema']=='cpr.nrt.export/1'"
