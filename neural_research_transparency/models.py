@@ -127,6 +127,7 @@ class ItemTrace:
     watch: list[WatchFeature]
     probes: dict[str, Optional[Probe]]  # None: the probe does not apply to this item
     blank: Probe  # the direct test: the data spans blanked
+    label_mass: float = 1.0  # probability that the reply starts with one of the labels at all
 
 
 @dataclass(frozen=True)

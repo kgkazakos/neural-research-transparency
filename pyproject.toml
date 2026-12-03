@@ -27,6 +27,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The shadow trace: heavy (torch and the model weights), so optional. The rule engine, CLI,
+# app and CI run on recorded traces without it.
+interp = ["torch>=2.6", "transformer-lens>=4.4,<5", "sae-lens>=6.56,<7"]
 ui = ["streamlit>=1.55"]  # the tested floor: AppTest drives segmented_control from 1.55
 dev = ["pytest>=8.0"]
 
@@ -35,6 +38,9 @@ nrt = "neural_research_transparency.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["neural_research_transparency*"]
+
+[tool.setuptools.package-data]
+neural_research_transparency = ["watchlist.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

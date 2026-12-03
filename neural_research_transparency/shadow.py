@@ -1,0 +1,316 @@
+"""The shadow trace: run a task through an open-weights model and record what drove each label.
+
+Needs the `interp` extra (torch, transformer-lens, sae-lens). Nothing else in the package
+imports this module, so the rule engine, CLI, app and CI run without torch.
+
+For each data item and each prompt variant (tasks.segments), the label is read by scoring
+every label's full token sequence after the chat template's model turn, and normalising over
+the labels. No sampling: the same weights and prompt give the same numbers.
+
+Measured per item:
+- the label distribution, its margin, and the probability mass that falls on the labels at all
+- the direct test: the label with the data blanked
+- the four perturbation probes (tasks.PROBES), where they apply
+- attribution share per span: gradient x input at the embeddings of log p(label), summed
+  over each span's tokens. Approximate, and only supporting evidence.
+- top sparse-autoencoder features per span (max activation over the span's tokens), with
+  Neuronpedia's proposed labels
+- watchlist features: activation, and the label shift when the feature is ablated (its decoder
+  contribution subtracted at every position, the SAE error term kept)
+and, over the whole run, the fraction of variance the SAE reconstruction explains at the hook.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from importlib import metadata, resources
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+import torch
+
+from .models import PROBES, Feature, ItemTrace, Probe, Shadow, Task, Trace, WatchFeature
+from .tasks import prompt_text, segments, task_sha256, variants_for
+
+DEFAULT_SHADOW = "google/gemma-3-4b-it"
+# Shadow model -> (SAE Lens release, SAE id). Residual-stream SAEs with Neuronpedia labels.
+KNOWN_SAES = {
+    "google/gemma-3-4b-it": ("gemma-scope-2-4b-it-res", "layer_17_width_16k_l0_medium"),
+    "google/gemma-3-1b-it": ("gemma-scope-2-1b-it-res", "layer_13_width_16k_l0_medium"),
+}
+TOP_K = 8
+NEURONPEDIA = "https://www.neuronpedia.org/api/feature"
+LABEL_CACHE = Path(os.environ.get("NRT_CACHE", Path.home() / ".cache" / "neural-research-transparency"))
+
+Progress = Callable[[str], None]
+
+
+def _device(device: Optional[str]) -> str:
+    if device:
+        return device
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def _versions() -> dict[str, str]:
+    out = {}
+    for lib in ("torch", "transformer-lens", "sae-lens", "transformers"):
+        try:
+            out[lib] = metadata.version(lib)
+        except metadata.PackageNotFoundError:
+            out[lib] = ""
+    return out
+
+
+def tvd(p: dict[str, float], q: dict[str, float]) -> float:
+    """Total variation distance between two label distributions."""
+    return 0.5 * sum(abs(p.get(k, 0.0) - q.get(k, 0.0)) for k in set(p) | set(q))
+
+
+def load_watchlist(model: str) -> list[dict[str, Any]]:
+    """The curated watchlist for a shadow model's SAE: [{index, group, label}], empty if none."""
+    data = json.loads(resources.files("neural_research_transparency").joinpath("watchlist.json").read_text("utf-8"))
+    return data.get("saes", {}).get(model, {}).get("features", [])
+
+
+# ----------------------------------------------------------------------------- proposed labels
+class Labels:
+    """Neuronpedia's proposed labels for SAE features, cached on disk. Missing labels stay empty."""
+
+    def __init__(self, neuronpedia_id: str, enabled: bool = True):
+        self.id = neuronpedia_id
+        self.enabled = enabled and bool(neuronpedia_id)
+        self.path = LABEL_CACHE / "neuronpedia" / (neuronpedia_id.replace("/", "__") + ".json")
+        self.cache: dict[str, str] = json.loads(self.path.read_text("utf-8")) if self.path.exists() else {}
+        self.failed = 0
+
+    def get(self, index: int) -> str:
+        key = str(index)
+        if key in self.cache or not self.enabled:
+            return self.cache.get(key, "")
+        import urllib.request
+
+        try:
+            with urllib.request.urlopen(f"{NEURONPEDIA}/{self.id}/{index}", timeout=20) as r:
+                d = json.load(r)
+            ex = d.get("explanations") or []
+            self.cache[key] = (ex[0].get("description") or "").strip() if ex else ""
+        except Exception:
+            self.failed += 1
+            return ""
+        return self.cache[key]
+
+    def save(self) -> None:
+        if self.cache:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.cache, indent=0, sort_keys=True), "utf-8")
+
+
+# ----------------------------------------------------------------------------- runner
+@dataclass
+class Encoded:
+    ids: torch.Tensor  # [P] prompt token ids, chat template applied
+    span: list[Optional[str]]  # span type per token; None for template tokens and BOS
+
+
+class Runner:
+    def __init__(self, model: str = DEFAULT_SHADOW, sae_release: Optional[str] = None, sae_id: Optional[str] = None,
+                 device: Optional[str] = None, progress: Progress = lambda m: None):
+        from sae_lens import SAE
+        from transformer_lens.model_bridge import TransformerBridge
+
+        if (sae_release is None) != (sae_id is None):
+            raise ValueError("Give both --sae-release and --sae-id, or neither.")
+        if sae_release is None:
+            if model not in KNOWN_SAES:
+                raise ValueError(f"No default SAE for {model}; pass --sae-release and --sae-id. "
+                                 f"Defaults exist for: {', '.join(KNOWN_SAES)}")
+            sae_release, sae_id = KNOWN_SAES[model]
+        self.device = _device(device)
+        torch.manual_seed(0)
+        progress(f"Loading {model} on {self.device}")
+        self.model = TransformerBridge.boot_transformers(model, device=self.device, dtype=torch.float32)
+        self.tok = self.model.tokenizer
+        progress(f"Loading SAE {sae_release}/{sae_id}")
+        self.sae = SAE.from_pretrained(sae_release, sae_id, device=self.device)
+        meta = self.sae.cfg.metadata
+        self.hook = meta.hook_name
+        self.shadow = Shadow(model=model, sae_release=sae_release, sae_id=sae_id, hook=self.hook,
+                             neuronpedia=meta.neuronpedia_id or "", device=self.device, dtype="float32", seed=0,
+                             libraries=_versions())
+        self._fve_num = 0.0
+        self._fve_den = 0.0
+
+    # --- prompts
+    def encode(self, segs: list[tuple[str, str]]) -> Encoded:
+        content = prompt_text(segs)
+        full = self.tok.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
+                                            add_generation_prompt=True)
+        start = full.index(content)
+        bounds, pos = [], start
+        for kind, text in segs:
+            bounds.append((pos, pos + len(text), kind))
+            pos += len(text)
+        enc = self.tok(full, add_special_tokens=False, return_offsets_mapping=True)
+        span: list[Optional[str]] = []
+        for a, b in enc["offset_mapping"]:
+            mid = (a + b) / 2 if b > a else -1
+            span.append(next((k for lo, hi, k in bounds if lo <= mid < hi), None))
+        return Encoded(torch.tensor(enc["input_ids"], device=self.device), span)
+
+    def _forms(self, labels: tuple[str, ...]) -> list[tuple[str, list[int]]]:
+        """Each label as written and capitalised: the surface forms a reply can start with."""
+        out = []
+        for lab in labels:
+            for form in dict.fromkeys([lab, lab[:1].upper() + lab[1:]]):
+                out.append((lab, self.tok(form, add_special_tokens=False)["input_ids"]))
+        return out
+
+    def _batch(self, enc: Encoded, forms: list[tuple[str, list[int]]]):
+        P = len(enc.ids)
+        L = max(len(f) for _, f in forms)
+        pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else 0
+        ids = torch.full((len(forms), P + L), pad, dtype=torch.long, device=self.device)
+        mask = torch.zeros_like(ids)
+        for r, (_, f) in enumerate(forms):
+            ids[r, :P] = enc.ids
+            ids[r, P:P + len(f)] = torch.tensor(f, device=self.device)
+            mask[r, :P + len(f)] = 1
+        return ids, mask
+
+    def _scores(self, logits: torch.Tensor, P: int, forms, labels) -> torch.Tensor:
+        """Log-probability of each label (logsumexp over its surface forms), as a [n_labels] tensor."""
+        lp = logits.log_softmax(-1)
+        per_form = []
+        for r, (_, f) in enumerate(forms):
+            per_form.append(sum(lp[r, P - 1 + j, t] for j, t in enumerate(f)))
+        out = []
+        for lab in labels:
+            out.append(torch.logsumexp(torch.stack([s for (l, _), s in zip(forms, per_form) if l == lab]), 0))
+        return torch.stack(out)
+
+    def label_dist(self, enc: Encoded, labels: tuple[str, ...], hooks=()) -> tuple[dict[str, float], float]:
+        """(label distribution normalised over the labels, total probability on the labels)."""
+        forms = self._forms(labels)
+        ids, mask = self._batch(enc, forms)
+        with torch.no_grad():
+            logits = self.model.run_with_hooks(ids, attention_mask=mask, prepend_bos=False, fwd_hooks=list(hooks))
+            s = self._scores(logits, len(enc.ids), forms, labels)
+        probs = s.softmax(0).tolist()
+        return dict(zip(labels, probs)), float(s.exp().sum().clamp(max=1.0))
+
+    # --- the original prompt: distribution, attribution, SAE features
+    def original(self, enc: Encoded, labels: tuple[str, ...]):
+        forms = self._forms(labels)
+        ids, mask = self._batch(enc, forms)
+        store: dict[str, torch.Tensor] = {}
+
+        def keep_embed(act, hook):
+            act.retain_grad()
+            store["embed"] = act
+            return act
+
+        def keep_resid(act, hook):
+            store["resid"] = act.detach()
+            return act
+
+        logits = self.model.run_with_hooks(ids, attention_mask=mask, prepend_bos=False,
+                                           fwd_hooks=[("hook_embed", keep_embed), (self.hook, keep_resid)])
+        s = self._scores(logits, len(enc.ids), forms, labels)
+        probs = s.softmax(0)
+        top = int(probs.argmax())
+        (s[top] - torch.logsumexp(s, 0)).backward()
+        P = len(enc.ids)
+        e = store["embed"]
+        contrib = (e.grad[:, :P] * e[:, :P]).sum(-1).sum(0).abs().detach()  # summed over the batch rows
+        totals: dict[str, float] = {}
+        for i, kind in enumerate(enc.span):
+            if kind is not None:
+                totals[kind] = totals.get(kind, 0.0) + float(contrib[i])
+        whole = sum(totals.values()) or 1.0
+        attribution = {k: round(v / whole, 6) for k, v in totals.items()}
+
+        x = store["resid"][0, :P]
+        with torch.no_grad():
+            f = self.sae.encode(x)
+            xh = self.sae.decode(f)
+        xs, xhs = x[1:], xh[1:]  # BOS left out: its norm is far outside the SAE's range
+        self._fve_num += float(((xs - xhs) ** 2).sum())
+        self._fve_den += float(((xs - xs.mean(0)) ** 2).sum())
+        self.model.zero_grad(set_to_none=True)
+        dist = dict(zip(labels, probs.detach().tolist()))
+        return dist, float(s.detach().exp().sum().clamp(max=1.0)), attribution, f
+
+    def ablation_hook(self, index: int):
+        w = self.sae.W_dec[index]
+
+        def hook(act, hook):
+            f = self.sae.encode(act)
+            return act - f[..., index:index + 1] * w
+
+        return (self.hook, hook)
+
+
+def _probe(dist: dict[str, float], base: dict[str, float]) -> Probe:
+    label = max(dist, key=dist.get)
+    return Probe(label=label, probs={k: round(v, 6) for k, v in dist.items()}, shift=round(tvd(dist, base), 6),
+                 flipped=label != max(base, key=base.get))
+
+
+def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] = None, sae_id: Optional[str] = None,
+           device: Optional[str] = None, labels: bool = True, progress: Progress = lambda m: None) -> Trace:
+    """Run the task through the shadow model and return its trace."""
+    run = Runner(model, sae_release, sae_id, device, progress)
+    names = Labels(run.shadow.neuronpedia, enabled=labels)
+    watchlist = load_watchlist(model) if (sae_release is None or KNOWN_SAES.get(model) == (sae_release, sae_id)) else []
+    items = []
+    for n, item in enumerate(task.items, 1):
+        progress(f"Item {item.id} ({n} of {len(task.items)})")
+        enc = run.encode(segments(task, item, "original"))
+        dist, mass, attribution, f = run.original(enc, task.labels)
+        ordered = sorted(dist.values(), reverse=True)
+        label = max(dist, key=dist.get)
+
+        variants = variants_for(task, item)
+        probes: dict[str, Optional[Probe]] = {p: None for p in PROBES}
+        for v in variants[1:]:
+            vd, _ = run.label_dist(run.encode(segments(task, item, v)), task.labels)
+            if v == "data_blanked":
+                blank = _probe(vd, dist)
+            else:
+                probes[v] = _probe(vd, dist)
+
+        feats: dict[str, list[Feature]] = {}
+        for kind in dict.fromkeys(k for k in enc.span if k):
+            rows = [i for i, k in enumerate(enc.span) if k == kind]
+            mx = f[rows].max(0).values
+            vals, idx = mx.topk(TOP_K)
+            feats[kind] = [Feature(int(i), round(float(v), 4), names.get(int(i))) for v, i in zip(vals, idx) if v > 0]
+
+        watch = []
+        for w in watchlist:
+            i = int(w["index"])
+            col = f[:, i]
+            act = float(col.max())
+            where = enc.span[int(col.argmax())] or "template"
+            shift = 0.0
+            if act > 0:
+                ad, _ = run.label_dist(enc, task.labels, hooks=[run.ablation_hook(i)])
+                shift = tvd(ad, dist)
+            watch.append(WatchFeature(i, w["group"], w.get("label", ""), round(act, 4), where, round(shift, 6)))
+
+        items.append(ItemTrace(id=item.id, label=label, probs={k: round(v, 6) for k, v in dist.items()},
+                               margin=round(ordered[0] - ordered[1], 6), label_mass=round(mass, 6),
+                               attribution=attribution, features=feats, watch=watch, probes=probes, blank=blank))
+    names.save()
+    if names.failed:
+        progress(f"Note: {names.failed} proposed labels could not be fetched from Neuronpedia and are left empty.")
+    fve = 1.0 - run._fve_num / run._fve_den if run._fve_den else 0.0
+    shadow = Shadow(**{**run.shadow.__dict__, "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    return Trace(task_id=task.task_id, task_sha256=task_sha256(task), shadow=shadow, sae_fve=round(fve, 6),
+                 items=tuple(items))

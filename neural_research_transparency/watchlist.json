@@ -1,0 +1,4 @@
+{
+  "about": "Watchlist SAE features per shadow model. Labels are Neuronpedia's proposed labels (automated descriptions, not verified). Curated by searching the proposed labels and checking each feature's top activations.",
+  "saes": {}
+}

@@ -34,7 +34,7 @@ def summary(values: list[float]) -> dict[str, Any]:
 
 def distributions(traces: list[Trace]) -> dict[str, Any]:
     """Each measured value across every item of every trace. Flips are counted, shifts summarised."""
-    vals: dict[str, list[float]] = {"margin": [], "data_attribution_approx": [], "blank_shift": [],
+    vals: dict[str, list[float]] = {"label_mass": [], "margin": [], "data_attribution_approx": [], "blank_shift": [],
                                     "blank_shift_when_label_held": [], "watch_ablation_shift_when_fired": [],
                                     "sae_fve": [t.sae_fve for t in traces]}
     counts: dict[str, dict[str, int]] = {"blank": {"held": 0, "changed": 0}}
@@ -44,6 +44,7 @@ def distributions(traces: list[Trace]) -> dict[str, Any]:
         counts[p] = {"changed": 0, "held": 0, "not_applicable": 0}
     for t in traces:
         for it in t.items:
+            vals["label_mass"].append(it.label_mass)
             vals["margin"].append(it.margin)
             vals["data_attribution_approx"].append(it.attribution.get("data", 0.0))
             vals["blank_shift"].append(it.blank.shift)

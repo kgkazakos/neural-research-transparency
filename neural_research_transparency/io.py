@@ -71,7 +71,8 @@ def trace_from_dict(d: dict[str, Any]) -> Trace:
             watch=[WatchFeature(int(w["index"]), w["group"], w.get("label", ""), float(w["activation"]), w["span"],
                                 float(w["ablation_shift"])) for w in it.get("watch", [])],
             probes={p: _probe(it.get("probes", {}).get(p)) for p in PROBES},
-            blank=_probe(it["blank"])))  # type: ignore[arg-type]
+            blank=_probe(it["blank"]),  # type: ignore[arg-type]
+            label_mass=float(it.get("label_mass", 1.0))))
     s = d["shadow"]
     shadow = Shadow(model=s["model"], sae_release=s["sae_release"], sae_id=s["sae_id"], hook=s["hook"],
                     neuronpedia=s.get("neuronpedia", ""), device=s.get("device", ""), dtype=s.get("dtype", ""),

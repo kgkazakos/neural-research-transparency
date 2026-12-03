@@ -117,10 +117,11 @@ def main() -> None:
 @click.option("--sae-release", default=None, help="SAE Lens release matching the shadow model.")
 @click.option("--sae-id", default=None, help="SAE id within the release.")
 @click.option("--device", default=None, help="torch device (default: mps, then cuda, then cpu).")
-def trace(path: str, output: Optional[str], model, sae_release, sae_id, device) -> None:
+@click.option("--no-labels", is_flag=True, help="Do not fetch Neuronpedia's proposed feature labels.")
+def trace(path: str, output: Optional[str], model, sae_release, sae_id, device, no_labels) -> None:
     """Run a task through the shadow model and record its trace (needs the interp extra)."""
     _record(path, output or str(default_trace_path(path)), model=model, sae_release=sae_release, sae_id=sae_id,
-            device=device)
+            device=device, labels=False if no_labels else None)
 
 
 @main.command()
