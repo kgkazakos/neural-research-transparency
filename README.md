@@ -22,6 +22,21 @@ The shadow model is `google/gemma-3-4b-it` with the Gemma Scope 2 residual-strea
 
 The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score.
 
+### Shadow model and hosted models
+
+The four probes were run on all four examples on three hosted models (2026-12-04, `--compare --repeats 3`, effort medium): `anthropic/claude-opus-5-5`, `gemini/gemini-4-carbon` and `openai/gpt-6.2-astra`. Each model gave the same counts, so one table serves all three. Each cell is items: agree / disagree / undetermined.
+
+| Probe | coding | rating | persona | synthetic | All four |
+|---|---|---|---|---|---|
+| Label list and examples reversed | 5 / 3 / 0 | 4 / 4 / 0 | 5 / 1 / 0 | 6 / 0 / 0 | 20 / 8 / 0 |
+| Worked examples removed | 3 / 5 / 0 | 4 / 4 / 0 | n/a | n/a | 7 / 9 / 0 |
+| Wording neutralised | 6 / 2 / 0 | 6 / 2 / 0 | n/a | n/a | 12 / 4 / 0 |
+| Names swapped | 2 / 1 / 0 | n/a | 6 / 0 / 0 | n/a | 8 / 1 / 0 |
+
+Over the 69 item and probe pairs, each hosted model matched the shadow model's result on 47 and differed on 22. All 47 matches are pairs where neither model changed its label. All 22 differences are pairs where the shadow model's label changed and the hosted model's did not. None of the three hosted models changed its majority label under any probe, and none of their 207 perturbed repeats returned a label different from the one it gave the original prompt (one GPT-6.2 Astra repeat timed out and returned none). So on these examples, none of the shadow model's 22 label changes was reproduced by any of the three hosted models. On the original prompts the hosted models gave the shadow model's label on 17 (Opus), 16 (Gemini) and 17 (GPT-6.2 Astra) of the 28 items. Repeats were stable: GPT-6.2 Astra answered differently on one of three repeats of one original prompt.
+
+A shadow finding is a prompt to test your own model, not evidence about it. It shows how a model can be steered by your prompt design, and the three hosted models above were not steered on these examples. Run `--compare-model` with the model you use before you act on a finding.
+
 ### Feature labels
 
 Traces, the watchlist and this repository carry sparse-autoencoder feature indices and Neuronpedia links only. The descriptions you see next to a feature are proposed labels: machine-written by an explainer model, published by [Neuronpedia](https://www.neuronpedia.org), and not verified. The tool fetches them from the Neuronpedia API when it shows a feature and keeps them in a local cache (`~/.cache/neural-research-transparency`, or `NRT_CACHE`). Set `NRT_NO_LABELS=1`, pass `--no-labels`, or switch the fetch off in the app to work with indices and links alone. No rule reads a label.
@@ -85,11 +100,11 @@ The hosted-model comparison was run once on each provider (2026-12-04, `nrt run 
 
 | Model | Effort | Completed | Reasoning tokens | Output tokens | Cost | Time |
 |---|---|---|---|---|---|---|
-| `anthropic/claude-opus-5-5` | medium | yes | 594 | 1017 | $0.208 | 51 s |
-| `gemini/gemini-4-carbon` | medium | yes | 10315 | 10741 | $0.780 | 408 s |
-| `openai/gpt-6.2-astra` | medium | yes, 1 of 105 calls timed out | 0 | 303 | $0.129 | 2251 s |
+| `anthropic/claude-opus-5-5` | medium | yes | 5522 | 6560 | $0.208 | 51 s |
+| `gemini/gemini-4-carbon` | medium | yes | 35068 | 36032 | $0.780 | 408 s |
+| `openai/gpt-6.2-astra` | medium | yes, 1 of 105 calls timed out | 0 | 840 | $0.129 | 2251 s |
 
-On GPT-6.2 Astra one call stalled with the connection open; the tool cut it at 300 s and recorded it as a timeout, and the run still took 2251 s in all. GPT-6.2 Astra used 0 reasoning tokens at medium effort. All three models kept their label under every probe on every item, so their counts were the same: label list and examples reversed agree 5, disagree 3; examples removed agree 3, disagree 5; wording neutralised agree 6, disagree 2; names swapped agree 2, disagree 1; none undetermined. Every disagreement is an item where the shadow model's label changed and the hosted model's did not.
+Tokens, cost and time are totals over all 106 calls. On GPT-6.2 Astra one call stalled with the connection open; the tool cut it at 300 s and recorded it as a timeout, and the run still took 2251 s in all. GPT-6.2 Astra used 0 reasoning tokens at medium effort on this example. What the three models did under the probes, on all four examples, is in "Shadow model and hosted models" above.
 
 ## CLI
 
