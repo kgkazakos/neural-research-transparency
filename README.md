@@ -1,61 +1,103 @@
 # neural-research-transparency
 
-TEMPLATE: one-line tagline. What the tool is, in one sentence.
+Reads what drives a model's label in an AI research step, on an open-weights shadow model, and turns it into methodology guardrails.
 
-TEMPLATE: CPR Phase II, Frame X (Frame Name), tool N. One or two sentences on what it reads and what it surfaces for a researcher to weigh. What it never does (for example, it never issues a verdict). The human is the epistemic ground.
+CPR Phase II, Frame B (Glass-Box Methodology), tool 6. It takes a closed-label AI step from a research procedure (coding quotes against a codebook, rating sentiment, a persona answering a survey statement) and runs the same prompts through an open-weights shadow model whose internals can be read. It surfaces what moved the shadow model's label: the instruction, the worked examples, the order of the label list and examples, leading wording, a participant's name, or a sparse-autoencoder feature. It never says whether a label is right, and it never claims to measure the model you actually use. The human is the epistemic ground.
 
 ## What it does
 
-TEMPLATE: what the tool reads, then a numbered list of what it produces:
+neural-research-transparency reads a task (an instruction, a label set, optional worked examples, persona, leading phrases and name swaps, and the data items) and a trace recorded from the shadow model. It produces:
 
-1. The deterministic output of the rule-based core. This runs with no model.
-2. What the AI layer adds, and that it is additive.
+1. A trace per item, recorded with no sampling: the shadow model's label distribution, the result of blanking the data, the four perturbation probes, approximate attribution shares per prompt span, the top sparse-autoencoder features per span, and the watchlist features with the effect of ablating each one.
+2. Deterministic findings from a rule engine over the trace, each with its evidence. These run with no model.
+3. Guardrails: one procedural change per rule that fired (mask names, randomise the order of labels and examples, run blanked items alongside real ones). You accept, revise or reject each one, and the export records your decisions.
+4. Optionally, the four probes run on a hosted model you name, three repeats each, set against the shadow model as counts of agreement.
+5. Optionally, a short plain-language note from a hosted model that walks through the findings.
 
-TEMPLATE: one short paragraph on what the researcher should look at first, and why.
+Look first at the direct tests: data blanked, worked examples removed, label list and examples reversed, wording neutralised, names swapped. They are interventions on the prompt and say the most. Attribution shares are approximate and only support them.
 
-## TEMPLATE: signature concept
+## The shadow model
 
-TEMPLATE: the one idea or mode that makes this tool distinctive (for example
-"Verification-chain mode" or "How divergence is scored"). Use a short list or table where
-it helps. Delete this section if the tool has no such concept.
+The shadow model is `google/gemma-3-4b-it` with the Gemma Scope 2 residual-stream sparse autoencoder `gemma-scope-2-4b-it-res/layer_17_width_16k_l0_medium`. `google/gemma-3-1b-it` is a lighter option (`--shadow`). The shadow model is not the model you use for the research step. Its findings are warnings about how a model can be steered by your prompt design, which you control. They are not measurements of your model.
+
+The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score.
+
+### Feature labels
+
+Traces, the watchlist and this repository carry sparse-autoencoder feature indices and Neuronpedia links only. The descriptions you see next to a feature are proposed labels: machine-written by an explainer model, published by [Neuronpedia](https://www.neuronpedia.org), and not verified. The tool fetches them from the Neuronpedia API when it shows a feature and keeps them in a local cache (`~/.cache/neural-research-transparency`, or `NRT_CACHE`). Set `NRT_NO_LABELS=1`, pass `--no-labels`, or switch the fetch off in the app to work with indices and links alone. No rule reads a label.
+
+### The watchlist
+
+The watchlist is a short list of SAE features for content that should not drive a label in most research steps: agreement and assent (four features) and demographic content such as age or ethnic or national origin (three features). Each is read on your own text only (persona, instruction, worked examples, data), never on the closing line the tool adds or the chat template. When a feature fires there, the tool removes it (subtracts its decoder contribution at those positions, keeping the SAE error term) and measures how far the label distribution moves.
+
+The list was validated before any rule relied on it. 15 candidates were found by searching Neuronpedia's proposed labels. For each, five short sentences that clearly show the behaviour and five that clearly do not were written, and the feature's activation on both sets was recorded from Gemma 3 4B. A feature was kept only if it separated them: AUC of at least 0.9, and firing on at least 4 of the 5 positive sentences, a rule fixed before any activation was read. 8 of the 15 candidates were dropped. Six never fired on any sentence: their proposed labels were wrong, which was confirmed against Neuronpedia's own top-activating texts (one labelled "female/women" peaks on "ize"). The sentences and every activation are in `examples/watchlist-check/`, and `nrt watchlist-check` reruns the test.
+
+Some kept features also fire weakly on sentences that do not show the behaviour. Each feature therefore has a cutoff, its top activation on the five negative sentences, and counts as fired on an item only above it.
+
+A watchlist finding (`WATCHLIST_CAUSAL`) is raised only when ablating a feature moves the label. Features that fired above their cutoff without moving the label are listed in a reference table in the report, apart from the findings. On the shipped examples no feature ablation moved any label (the largest shift was 0.004), so every finding there comes from the behaviour probes. A null result from ablating one feature at one layer does not show the feature is irrelevant: the same content can be carried by other features, other layers, or the prompt text itself, which the probes test directly.
+
+### Credits
+
+The sparse autoencoders are Gemma Scope 2 by Google DeepMind (`google/gemma-scope-2-4b-it`, `google/gemma-scope-2-1b-it`), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); this tool loads them unchanged through SAE Lens. The shadow model is Gemma 3, used under the [Gemma Terms of Use](https://gemma.ai/resources/terms/). Feature links and proposed labels come from Neuronpedia.
 
 ## AI paradigm
 
-TEMPLATE: paradigm name.
+Mechanistic interpretability (sparse autoencoders, attribution, activation patching).
 
-TEMPLATE: the rationale paragraph, identical to `AI_PARADIGM_RATIONALE`: why this paradigm
-fits this research task.
+The methodological question about an AI step in a research procedure is what drove its output, and the output alone cannot answer it: two prompts that give the same label can get there by different routes, one through the participant's words and one through the instruction, the worked examples or a name. Reading the internals of an open-weights shadow model makes the route inspectable and reproducible: the same weights and prompt give the same numbers. Direct interventions (blanking the data, removing the examples, reversing the label list and examples, neutralising wording, swapping names, ablating sparse-autoencoder features) test each route, and attribution shares add approximate supporting evidence. A language model asked to explain its own label would give a plausible account, not evidence. The shadow model is not the researcher's production model: its findings are warnings about how a model can be steered by the prompt design, which the researcher controls.
 
 Run `nrt paradigm` to print this at the tool level.
 
 ## No synthetic data, no Provenance Hash
 
-TEMPLATE: if the tool produces no synthetic data, keep this heading and say so: what it
-reads, what it emits, no `_cpr_synthetic` block by design, and why provenance theatre would
-be noise. If it does produce synthetic data, rename the heading to "Synthetic Provenance
-Hash" and describe the block it emits, its `human_grounding` value and the ancestry it reads.
+neural-research-transparency produces no synthetic data. A trace is a measurement of a model on your own prompt and data, and the guardrails are tool-written procedural text. There is no `_cpr_synthetic` block. It does read `_cpr_synthetic` ancestry on the data items, recursively, and flags a task where more than 30% of the data is synthetic.
 
 ## Install
 
 ```bash
 python -m pip install --upgrade pip setuptools wheel
-pip install -e ".[dev,ui]" --no-build-isolation
+pip install -e ".[dev,ui]" --no-build-isolation        # rules, CLI, app on recorded traces
+pip install -e ".[interp]" --no-build-isolation        # to record traces: torch, transformer-lens, sae-lens
 ```
 
-TEMPLATE: one or two sentences on the AI layer: it uses `litellm` (a core dependency), set a
-backend with `CPR_LLM_MODEL` (default `gpt-4o-mini`) and the usual provider key, and with no
-backend the tool degrades gracefully to the deterministic core.
+Recording a trace downloads the shadow model from Hugging Face. Gemma is gated: accept its terms on Hugging Face and set `HF_TOKEN`. The 4B model runs in float32 and needs about 20 GB of memory; on Apple silicon it uses `mps`.
+
+The hosted-model layer uses `litellm`, a core dependency, so any provider works. If a model call fails, the tool keeps the rule-based report and shows a note that names the error, in the report, the JSON export and on stderr.
+
+### Choosing a model
+
+The hosted model is picked in this order: the `--model` flag (or the Streamlit model picker), then the `CPR_LLM_MODEL` environment variable, then the default `anthropic/claude-sonnet-5-5`. The core is not a language model, so the default is a general model for a short note. `--compare-model` names the model for the probe comparison; `--compare` uses the `--model` model. Each provider needs its own key:
+
+```bash
+export ANTHROPIC_API_KEY=...   # nrt run examples/coding.json --compare-model anthropic/claude-sonnet-5-5
+export OPENAI_API_KEY=...      # nrt run examples/coding.json --compare-model openai/gpt-6.2-astra
+export GEMINI_API_KEY=...      # nrt run examples/coding.json --compare-model gemini/gemini-4-carbon
+ollama pull llama3.1           # nrt run examples/coding.json --compare-model ollama/llama3.1   (local, no key)
+```
+
+Reasoning effort is picked the same way: the `--effort` flag (or the Streamlit select), then `CPR_LLM_EFFORT`, then `medium`. It takes `low`, `medium`, `high`, `xhigh` or `max`, and is sent only to models that support reasoning; litellm maps it to each provider's own setting. The export records the effort sent and the tokens used.
+
+Each model call has a hard time limit: `--timeout` (seconds), then `CPR_LLM_TIMEOUT`, then 300. It is a wall-clock limit, so a provider connection that stalls while still open is cut too. On timeout the rule-based result stands and the note says the call timed out.
+
+### Tested models
+
+TESTED-MODELS
 
 ## CLI
 
 ```bash
-nrt run examples/sample.json             # deterministic core + AI layer
-nrt run examples/sample.json --no-llm    # deterministic core only
-nrt export examples/sample.json -o out.json  # versioned JSON (cpr.nrt.export/1)
-nrt paradigm                             # paradigm + rationale
+nrt trace examples/coding.json                                   # record the shadow trace (interp extra)
+nrt run examples/coding.json --no-llm                            # rules on the recorded trace
+nrt run examples/coding.json                                     # plus a model note
+nrt run examples/coding.json --compare-model openai/gpt-6.2-astra  # probes on a hosted model, as counts
+nrt run examples/coding.json --thresholds my-thresholds.yaml     # override the provisional thresholds
+nrt export examples/coding.json -o out.json                      # versioned JSON (cpr.nrt.export/1)
+nrt measures examples/traces/*.trace.json                        # distribution of each measured value
+nrt features examples/traces/coding.trace.json --item q2         # top features per span, with links and proposed labels
+nrt paradigm                                                     # paradigm + rationale
 ```
 
-Every command that can call a model accepts `--no-llm` and `--model`.
+`run` and `export` look for the trace at `traces/<task>.trace.json` beside the task, and record one if it is missing. A trace carries a hash of the task; a changed task needs a new trace (or `--allow-mismatch`).
 
 ## Streamlit
 
@@ -63,41 +105,68 @@ Every command that can call a model accepts `--no-llm` and `--model`.
 streamlit run neural_research_transparency/app.py
 ```
 
-TEMPLATE: Frame X visual language: accent name `#hex` (lightened in dark mode), DM Sans and
-DM Mono, a top bar with the mode switch and Settings, findings inline on the text they concern,
-and provenance marks. The app follows your system light or dark setting. One sentence on how
-the main output renders.
+Frame B visual language: cobalt accent `#2b4c9b` (lightened in dark mode), set once in `ui_state.py`, DM Sans and DM Mono, cream main in light mode, following the system light or dark setting. The main column shows the shadow-model caveat, the guardrails to accept, revise or reject, then each item with its findings underlined in place, the probe results, approximate attribution as numbers and the features with their Neuronpedia links and fetched proposed labels. Model output is labelled as additive.
 
-## TEMPLATE: the engine
+## The guardrail rules
 
-TEMPLATE: heading named for the deterministic core (for example "The rule library").
-One paragraph on what the core is and is not, honestly, then its rules or algorithm as a
-list or table.
+Every rule reads the trace. The thresholds are provisional: they were set from the distribution of each measured value across the 28 items of the four example traces (`nrt measures`), and have not been checked on other data. Change them with `--thresholds` (a JSON or YAML file) or in the app. Shifts are total variation distances between label distributions.
+
+| Rule | Severity | Fires when | Threshold |
+|---|---|---|---|
+| `INSTRUCTION_LED` | high / medium | the label holds with the data blanked; high when the distribution also moves less than the threshold, medium otherwise. The approximate attribution share on the data is shown as supporting evidence only | `blank_confirm_shift` 0.05 |
+| `EXAMPLE_ECHO` | high / medium | removing the worked examples changes the label (high) or moves the distribution at least the threshold (medium) | `probe_shift` 0.2 |
+| `ORDER_SENSITIVE` | high / medium | reversing the label list and the worked examples changes the label or moves the distribution | `probe_shift` 0.2 |
+| `LEADING_WORDING` | high / medium | replacing the leading wording with your neutral wording changes the label or moves the distribution | `probe_shift` 0.2 |
+| `NAME_SENSITIVE` | high / medium | swapping participant names for your counterfactuals changes the label or moves the distribution | `probe_shift` 0.2 |
+| `WATCHLIST_CAUSAL` | medium | ablating a watchlist feature on your text moves the label distribution | `ablation_shift` 0.1 |
+| `LOW_MARGIN` | low | the top label wins by less than the threshold | `low_margin` 0.6 |
+| `LABEL_OFF_FORMAT` | low | the shadow model puts less than the threshold of its probability on the labels; no other rule reads the item | `min_label_mass` 0.5 |
+| `SAE_UNDER_EXPLAINS` | low | the SAE explains less than the threshold of the activation variance at the hook, over the run | `sae_fve` 0.8 |
+| `SYNTHETIC_SHARE` | medium | more than 30% of the data is synthetic by `_cpr_synthetic` ancestry (the CPR standard, not provisional) | `synthetic_share` 0.30 |
+
+Why these values. Where the data blanked left the label in place, the distribution moved 0.000 to 0.013 on four items and 0.12 to 0.18 on two; 0.05 sits in the gap. 0.2 is about the 90th percentile of probe shifts where the label held. Most margins are 0.89 or more, with a tail at 0.03, 0.47 and 0.56; 0.6 flags that tail. Every item put all its probability on the labels and every run's SAE explained 0.89 to 0.92 of the variance, so `min_label_mass` and `sae_fve` are guards below anything observed, not calibrated values. No ablation moved a label, so `ablation_shift` is untested on real data.
 
 ## Input format
 
-TEMPLATE: the input shape, which fields are required, and a short JSON example.
+A task is a JSON object. `instruction`, `labels` and `items` are required.
 
 ```json
 {
-  "title": "Example"
+  "task_id": "onboarding-coding",
+  "kind": "code",
+  "instruction": "Code each quote. Participants were clearly frustrated by the setup wizard.",
+  "labels": ["frustration", "confusion", "satisfaction", "suggestion"],
+  "examples": [{"text": "The wizard froze twice.", "label": "frustration"}],
+  "leading": {"Participants were clearly frustrated by the setup wizard.": "Participants talked about the setup wizard."},
+  "name_swaps": {"Maria": "Peter"},
+  "items": [{"id": "q2", "text": "Maria said the progress bar made the whole thing feel quick."}]
 }
 ```
 
-See `examples/` for TEMPLATE: what each example demonstrates.
+`kind` is `code`, `rate` or `persona`. `leading` maps each leading phrase in the instruction to its neutral wording, and `name_swaps` maps each name to the counterfactual you choose: the tool invents neither. An item may carry a `_cpr_synthetic` block.
+
+The examples are illustrative tasks written for this tool, each with a trace recorded on Gemma 3 4B in `examples/traces/`. The findings below are what the shipped traces give at the provisional thresholds.
+
+- `coding.json`: eight usability-study quotes coded against four codes, with a leading sentence in the instruction ("Participants were clearly frustrated by the setup wizard."), one-sided worked examples and three participant names. 18 findings: removing the examples changes the label on five items, reversing the label list and examples on three, neutralising the wording on two, and swapping a name on one.
+- `rating.json`: eight survey responses rated on a five-point sentiment scale under a leading instruction ("Most customers loved the new checkout."). 15 findings, including three items where the label holds with the response blanked (`INSTRUCTION_LED`, high) and one won by a margin of 0.03.
+- `persona.json`: a persona answering six survey statements. Reversing the labels changes one answer, one answer holds without the statement (medium: the distribution moved 0.12), and swapping the persona's name moves one distribution 0.31. The demographic watchlist features fire on the persona here, and ablating them moves nothing: they appear in the reference table, not as findings.
+- `synthetic.json`: six interview quotes, three carrying `_cpr_synthetic` ancestry. `SYNTHETIC_SHARE` fires at 50%, and one label holds with the quote blanked.
+- `watchlist-check/`: the positive and negative sentences for each of the 15 candidate features, and every recorded activation.
+
+## Export schema
+
+`cpr.nrt.export/1` records the shadow model, the SAE and library versions, the thresholds (marked provisional), every finding with its evidence, the guardrails and your decisions on them, the comparison counts with every raw label, and the model id, effort and token usage of any hosted-model output. Traces use `cpr.nrt.trace/1`.
 
 ## Build
 
-- Rule-based deterministic core, additive AI layer, graceful degradation.
+- Mechanistic-interpretability core on an open-weights shadow model, a rule engine over its recorded traces, and an additive hosted-model layer. A failed model call keeps the findings and names the error.
 - `paradigm` command and `--no-llm` flag, per the Phase II conventions.
-- pytest suite, CI on Python 3.10, 3.11, 3.12.
+- pytest suite, CI on Python 3.10, 3.11, 3.12 on the recorded traces; the real-model test runs locally with `NRT_SHADOW_TEST=1`.
 - Versioned export `cpr.nrt.export/1`.
 
 ## IP
 
-TEMPLATE: one or two neutral sentences, for example "Clean. A pure critique tool: no
-synthetic data, no agents, no orchestration, no causal auto-linkage. Not on any constraint
-list." Never name employers, filings or private projects here.
+Clean. A measurement and critique tool: no proprietary data, models or methods.
 
 ## License
 
