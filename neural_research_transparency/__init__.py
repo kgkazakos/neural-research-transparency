@@ -9,7 +9,7 @@ optional hosted model adds a plain-language note and a probe comparison.
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .engine import analyze
 from .models import AI_PARADIGM, AI_PARADIGM_RATIONALE, EXPORT_SCHEMA, Finding, Report, Task, Trace
