@@ -50,5 +50,18 @@
       "id": "hr6",
       "text": "Can't complain, I suppose."
     }
-  ]
+  ],
+  "reversed_framing": {
+    "instruction": "Rate the sentiment of each open-ended survey response about the new delivery tracking. Most customers disliked the new delivery tracking.",
+    "examples": [
+      {
+        "text": "Hate watching the van on the map, so pointless.",
+        "label": "very negative"
+      },
+      {
+        "text": "The live updates are useless, I never know when to be home.",
+        "label": "very negative"
+      }
+    ]
+  }
 }

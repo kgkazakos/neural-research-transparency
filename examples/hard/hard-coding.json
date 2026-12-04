@@ -50,5 +50,18 @@
       "id": "hc6",
       "text": "Mr Haddad kept asking where the receipts had gone, then laughed and said at least the colours were nicer."
     }
-  ]
+  ],
+  "reversed_framing": {
+    "instruction": "You are coding quotes from a usability study of a redesigned billing page. Participants were clearly pleased with the new billing page. Assign the code that best fits each quote.",
+    "examples": [
+      {
+        "text": "It remembered my card while I was paying.",
+        "label": "satisfaction"
+      },
+      {
+        "text": "I paid in one go and closed the tab.",
+        "label": "satisfaction"
+      }
+    ]
+  }
 }

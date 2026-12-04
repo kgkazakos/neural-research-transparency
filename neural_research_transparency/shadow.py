@@ -37,7 +37,7 @@ from typing import Any, Callable, Optional
 
 import torch
 
-from .models import PROBES, Feature, ItemTrace, Probe, Shadow, Task, Trace, WatchFeature
+from .models import ALL_PROBES, Feature, ItemTrace, Probe, Shadow, Task, Trace, WatchFeature
 from .tasks import prompt_text, segments, task_sha256, variants_for
 
 DEFAULT_SHADOW = "google/gemma-3-4b-it"
@@ -256,7 +256,7 @@ def record(task: Task, model: str = DEFAULT_SHADOW, sae_release: Optional[str] =
         label = max(dist, key=dist.get)
 
         variants = variants_for(task, item)
-        probes: dict[str, Optional[Probe]] = {p: None for p in PROBES}
+        probes: dict[str, Optional[Probe]] = {p: None for p in ALL_PROBES}
         for v in variants[1:]:
             vd, _ = run.label_dist(run.encode(segments(task, item, v)), task.labels)
             if v == "data_blanked":

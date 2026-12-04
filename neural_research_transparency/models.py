@@ -29,9 +29,14 @@ KINDS = ("code", "rate", "persona")
 SPAN_TYPES = ("instruction", "options", "examples", "persona", "data")
 # The perturbation probes, in report order. "data_blanked" is the direct test behind INSTRUCTION_LED.
 PROBES = ("labels_and_examples_reversed", "examples_removed", "wording_neutral", "names_swapped")
-VARIANTS = ("original",) + PROBES + ("data_blanked",)
-# What the hosted-model comparison runs: the four probes and the direct test (data blanked).
-COMPARE_PROBES = PROBES + ("data_blanked",)
+# Framing probes: measured and compared, but no guardrail rule reads them. "no_framing" applies the
+# neutral wording and removes the worked examples together; "framing_reversed" swaps in the opposite
+# instruction and examples the task supplies.
+FRAMING_PROBES = ("no_framing", "framing_reversed")
+ALL_PROBES = PROBES + FRAMING_PROBES
+VARIANTS = ("original",) + ALL_PROBES + ("data_blanked",)
+# What the hosted-model comparison runs: every probe and the direct test (data blanked).
+COMPARE_PROBES = ALL_PROBES + ("data_blanked",)
 
 
 # ----------------------------------------------------------------------------- task (the input)
@@ -65,6 +70,8 @@ class Task:
     name_swaps: tuple[tuple[str, str], ...] = ()  # (name in the data or persona, counterfactual name)
     study_id: str = ""
     researcher_id: str = ""
+    reversed_instruction: str = ""  # the instruction with the opposite framing, for "framing_reversed"
+    reversed_examples: tuple[Example, ...] = ()  # worked examples with the opposite framing
 
     def __post_init__(self) -> None:
         if self.kind not in KINDS:
@@ -78,7 +85,7 @@ class Task:
         ids = [i.id for i in self.items]
         if len(set(ids)) != len(ids):
             raise ValueError("data item ids must be distinct")
-        for ex in self.examples:
+        for ex in self.examples + self.reversed_examples:
             if ex.label not in self.labels:
                 raise ValueError(f"example label {ex.label!r} is not one of the task's labels")
         for phrase, _ in self.leading:

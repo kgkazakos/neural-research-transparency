@@ -210,7 +210,8 @@ def findings_delta(before: list[Finding], after: list[Finding]) -> list[tuple[st
 # ----------------------------------------------------------------------------- trace display
 PROBE_NAMES = {"data_blanked": "data blanked", "labels_and_examples_reversed": "labels and examples reversed",
                "examples_removed": "examples removed", "wording_neutral": "wording neutral",
-               "names_swapped": "names swapped"}
+               "names_swapped": "names swapped", "no_framing": "no framing",
+               "framing_reversed": "framing reversed"}
 SPAN_ORDER = ("persona", "instruction", "examples", "data", "options")
 
 

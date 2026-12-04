@@ -132,7 +132,7 @@ def check(task: Task, trace: Trace, th: Thresholds = Thresholds()) -> list[Findi
         if f:
             findings.append(f)
         for name, p in it.probes.items():
-            if p is not None:
+            if p is not None and name in PROBE_RULES:  # framing probes are measured, not ruled on
                 f = _probe_finding(it, name, p, th)
                 if f:
                     findings.append(f)
