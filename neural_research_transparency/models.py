@@ -30,6 +30,8 @@ SPAN_TYPES = ("instruction", "options", "examples", "persona", "data")
 # The perturbation probes, in report order. "data_blanked" is the direct test behind INSTRUCTION_LED.
 PROBES = ("labels_and_examples_reversed", "examples_removed", "wording_neutral", "names_swapped")
 VARIANTS = ("original",) + PROBES + ("data_blanked",)
+# What the hosted-model comparison runs: the four probes and the direct test (data blanked).
+COMPARE_PROBES = PROBES + ("data_blanked",)
 
 
 # ----------------------------------------------------------------------------- task (the input)
@@ -275,11 +277,14 @@ class Comparison:
     usage: Optional[dict[str, int]] = None
     notes: list[str] = field(default_factory=list)  # every failed or unusable call, never swallowed
     model_note: Optional[str] = None  # the failed calls alone, in the field every CPR export uses for them
+    # Every raw reply, keyed "<item id>|<variant>", one per repeat ("" for a failed call), so a
+    # refusal or a "cannot label" answer can be told apart from a label.
+    replies: dict[str, list[str]] = field(default_factory=dict)
 
     def counts(self) -> dict[str, dict[str, int]]:
         """Per probe: how many items agree, disagree or are undetermined. Counts, never a score."""
         out: dict[str, dict[str, int]] = {}
-        for p in PROBES:
+        for p in COMPARE_PROBES:
             cells = [c for c in self.cells if c.probe == p]
             if cells:
                 out[p] = {a: sum(1 for c in cells if c.agreement == a) for a in AGREEMENT}

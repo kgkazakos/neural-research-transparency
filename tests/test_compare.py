@@ -51,7 +51,8 @@ def test_agreement_per_probe_as_counts():
     call = _fake({"original": ["frustration"] * 3,
                   "labels_and_examples_reversed": ["delight", "delight", "frustration"],  # hosted changed; shadow flipped: agree
                   "examples_removed": ["confusion"] * 3,  # hosted changed; shadow held: disagree
-                  "names_swapped": ["frustration", "confusion", "delight"]})  # no majority: undetermined
+                  "names_swapped": ["frustration", "confusion", "delight"],  # no majority: undetermined
+                  "data_blanked": ["frustration"] * 3})  # hosted held on blank text; shadow flipped: disagree
     cmp = compare(task(), _trace(), "any/model", repeats=3, _call=call, workers=1)
     by = {c.probe: c for c in cmp.cells}
     assert by["labels_and_examples_reversed"].agreement == "agree" and by["labels_and_examples_reversed"].hosted_changed is True
@@ -59,16 +60,18 @@ def test_agreement_per_probe_as_counts():
     assert by["names_swapped"].agreement == "undetermined" and by["names_swapped"].hosted_changed is None
     assert "wording_neutral" not in by  # not applicable to the shadow item: not run on the hosted model either
     assert cmp.counts()["labels_and_examples_reversed"] == {"agree": 1, "disagree": 0, "undetermined": 0}
-    assert cmp.usage == {"calls": 12, "input_tokens": 120, "output_tokens": 24, "reasoning_tokens": 0}
+    assert by["data_blanked"].agreement == "disagree" and by["data_blanked"].hosted_changed is False
+    assert cmp.counts()["data_blanked"] == {"agree": 0, "disagree": 1, "undetermined": 0}
+    assert cmp.usage == {"calls": 15, "input_tokens": 150, "output_tokens": 30, "reasoning_tokens": 0}
     assert cmp.notes == [] and cmp.model_note is None
 
 
 def test_failed_calls_are_notes_not_silence():
     boom = RuntimeError("bad key sk-abcdefghijklmnop")
     call = _fake({"original": [boom] * 3, "labels_and_examples_reversed": ["delight"] * 3, "examples_removed": ["x"] * 3,
-                  "names_swapped": ["frustration"] * 3})
+                  "names_swapped": ["frustration"] * 3, "data_blanked": ["frustration"] * 3})
     cmp = compare(task(), _trace(), "any/model", _call=call, workers=1)
-    assert cmp.notes[0] == "model call failed (any/model): RuntimeError: bad key [redacted] (3 of 12 calls)"
+    assert cmp.notes[0] == "model call failed (any/model): RuntimeError: bad key [redacted] (3 of 15 calls)"
     assert cmp.model_note.startswith("model call failed")
     assert any("named none or several" in n for n in cmp.notes)  # the "x" replies
     assert {c.agreement for c in cmp.cells} == {"undetermined"}
@@ -140,3 +143,24 @@ def test_parallel_calls_leave_stdout_where_it_was(tmp_path):
     for _ in range(5):
         compare(task(), trace([item("q1"), item("q2")]), "any/model", workers=8, _call=slow)
     assert (sys.stdout, sys.stderr) == before
+
+
+def test_blank_text_prompt_keeps_everything_but_the_data_and_raw_replies_are_kept():
+    t = task()
+    seen = []
+
+    def call(prompt, model, effort, timeout=None):
+        seen.append(prompt)
+        if "Text: \n" in prompt or prompt.rstrip().endswith("Text:"):
+            return "I cannot assign a label: the quote is empty.", {"calls": 1}, effort
+        return "frustration", {"calls": 1}, effort
+
+    cmp = compare(t, _trace(), "any/model", repeats=2, _call=call, workers=1)
+    blank = [p for p in seen if p == prompt_text(segments(t, t.items[0], "data_blanked"))]
+    assert len(blank) == 2
+    assert t.items[0].text not in blank[0] and t.instruction in blank[0] and "Examples:" in blank[0]
+    assert cmp.replies["q1|data_blanked"] == ["I cannot assign a label: the quote is empty."] * 2
+    assert cmp.replies["q1|original"] == ["frustration"] * 2
+    cell = next(c for c in cmp.cells if c.probe == "data_blanked")
+    assert cell.hosted_perturbed == ("", "") and cell.agreement == "undetermined"  # a refusal is neither a flip nor stable
+    assert any("named none or several" in n for n in cmp.notes)

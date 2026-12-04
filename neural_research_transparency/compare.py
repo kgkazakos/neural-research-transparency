@@ -1,8 +1,9 @@
-"""Run the four perturbation probes on a hosted model the researcher names, and set the result
-against the shadow model's. Counts, never a score.
+"""Run the four perturbation probes and the direct test (data blanked) on a hosted model the
+researcher names, and set the result against the shadow model's. Counts, never a score.
 
-For each item, the hosted model gets the original prompt and each applicable probe prompt (the
-same text the shadow model saw, from tasks.py) `repeats` times. Its label for a prompt is the
+For each item, the hosted model gets the original prompt, each applicable probe prompt and the
+prompt with the participant's text blanked (the same text the shadow model saw, from tasks.py)
+`repeats` times. Every raw reply is kept, so a refusal or a "cannot label" answer stays visible. Its label for a prompt is the
 majority label across the repeats; with no majority the cell is undetermined. Per probe: did the
 hosted model's label change, and does that agree with whether the shadow model's label changed?
 
@@ -19,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Optional
 
 from . import llm
-from .models import CompareCell, Comparison, Task, Trace
+from .models import CompareCell, Comparison, Probe, Task, Trace
 from .tasks import item_by_id, prompt_text, segments
 
 Call = Callable[[str, str, str, Optional[float]], tuple[str, dict, Optional[str]]]
@@ -53,7 +54,7 @@ def compare(task: Task, trace: Trace, model: str, repeats: int = 3, effort: Opti
 
     jobs: list[tuple[str, str, int]] = []  # (item id, variant, repeat)
     for it in trace.items:
-        variants = ["original"] + [p for p, pr in it.probes.items() if pr is not None]
+        variants = ["original"] + [p for p, pr in it.probes.items() if pr is not None] + ["data_blanked"]
         jobs += [(it.id, v, n) for v in variants for n in range(repeats)]
 
     def run(job: tuple[str, str, int]):
@@ -61,9 +62,9 @@ def compare(task: Task, trace: Trace, model: str, repeats: int = 3, effort: Opti
         item = item_by_id(task, item_id)
         try:
             text, usage, sent = call(prompt_text(segments(task, item, variant)), model, effort, timeout)
-            return parse_label(text, task.labels), usage, sent, None
+            return parse_label(text, task.labels), usage, sent, None, text
         except Exception as exc:  # kept as a note, never swallowed
-            return "", None, None, llm.failure_note(model, exc)
+            return "", None, None, llm.failure_note(model, exc), ""
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         results = dict(zip(jobs, pool.map(run, jobs)))
@@ -71,7 +72,8 @@ def compare(task: Task, trace: Trace, model: str, repeats: int = 3, effort: Opti
     out = Comparison(model=model, repeats=repeats, effort=None)
     errors: Counter[str] = Counter()
     unparsed = 0
-    for (item_id, variant, _), (label, usage, sent, err) in results.items():
+    for (item_id, variant, _), (label, usage, sent, err, raw) in results.items():
+        out.replies.setdefault(f"{item_id}|{variant}", []).append(raw)
         out.usage = llm.add_usage(out.usage, usage)
         out.effort = out.effort or sent
         if err:
@@ -84,7 +86,8 @@ def compare(task: Task, trace: Trace, model: str, repeats: int = 3, effort: Opti
 
     for it in trace.items:
         orig = labels_for(it.id, "original")
-        for probe, pr in it.probes.items():
+        shadow: dict[str, Optional[Probe]] = {**it.probes, "data_blanked": it.blank}
+        for probe, pr in shadow.items():
             if pr is None:
                 continue
             pert = labels_for(it.id, probe)
