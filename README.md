@@ -11,7 +11,7 @@ neural-research-transparency reads a task (an instruction, a label set, optional
 1. A trace per item, recorded with no sampling: the shadow model's label distribution, the result of blanking the data, the four perturbation probes, approximate attribution shares per prompt span, the top sparse-autoencoder features per span, and the watchlist features with the effect of ablating each one.
 2. Deterministic findings from a rule engine over the trace, each with its evidence. These run with no model.
 3. Guardrails: one procedural change per rule that fired (mask names, randomise the order of labels and examples, run blanked items alongside real ones). You accept, revise or reject each one, and the export records your decisions.
-4. The four probes run on your own hosted model (`--compare-model`), three repeats each, set against the shadow model as counts of agreement. This is the test that speaks about the model you use.
+4. The four probes and the data-blanked test run on your own hosted model (`--compare-model`), three repeats each, set against the shadow model as counts of agreement, with every raw reply kept. This is the test that speaks about the model you use.
 5. Optionally, a short plain-language note from a hosted model that walks through the findings.
 
 Look first at the direct tests: data blanked, worked examples removed, label list and examples reversed, wording neutralised, names swapped. They are interventions on the prompt and say the most. Attribution shares are approximate and only support them.
@@ -20,7 +20,7 @@ Look first at the direct tests: data blanked, worked examples removed, label lis
 
 The shadow model is `google/gemma-3-4b-it` with the Gemma Scope 2 residual-stream sparse autoencoder `gemma-scope-2-4b-it-res/layer_17_width_16k_l0_medium`. `google/gemma-3-1b-it` is a lighter option (`--shadow`). The shadow model is not the model you use for the research step. Its findings are warnings about how a model can be steered by your prompt design, which you control. They are not measurements of your model.
 
-The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score.
+The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes and the data-blanked test on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score. A reply that names no label, such as a refusal or a request for the missing text, is kept as it was written and counted as unparsed, never as a label.
 
 ### Shadow model and hosted models
 
@@ -34,6 +34,10 @@ The four probes were run on all four examples on three hosted models (2026-12-04
 | Names swapped | 2 / 1 / 0 | n/a | 6 / 0 / 0 | n/a | 8 / 1 / 0 |
 
 Over the 69 item and probe pairs, each hosted model matched the shadow model's result on 47 and differed on 22. All 47 matches are pairs where neither model changed its label. All 22 differences are pairs where the shadow model's label changed and the hosted model's did not. None of the three hosted models changed its majority label under any probe, and none of their 207 perturbed repeats returned a label different from the one it gave the original prompt (one GPT-6.2 Astra repeat timed out and returned none). So on these examples, none of the shadow model's 22 label changes was reproduced by any of the three hosted models. On the original prompts the hosted models gave the shadow model's label on 17 (Opus), 16 (Gemini) and 17 (GPT-6.2 Astra) of the 28 items. Repeats were stable: GPT-6.2 Astra answered differently on one of three repeats of one original prompt.
+
+With the participant's text removed, the hosted models behaved differently (2026-12-04, effort medium, 3 repeats). On the example coding prompt, 8 items with the text blanked, two of the three hosted models still returned a label for most of the 24 empty quotes, and one returned the framing's label, "frustration", every time: the label the instruction ("Participants were clearly frustrated") and both worked examples point to. The third asked for the missing quote instead. This is a result on one example prompt with 8 items and 3 repeats, not a ranking of models. On the rating prompt all three answered "neutral" to an empty response, which the framing does not suggest.
+
+In practice: if a batch you send to a model contains empty or near-empty rows (a blank cell, a quote lost in an export), the model may code them anyway, and with the label your instruction and examples suggest. Remove empty rows before the AI step, or run the data-blanked test on your own model to see what it does with them.
 
 A shadow finding is a prompt to test your own model, not evidence about it. It shows how a model can be steered by your prompt design, and the three hosted models above were not steered on these examples. Run `--compare-model` with the model you use before you act on a finding.
 
