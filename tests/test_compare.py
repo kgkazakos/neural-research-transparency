@@ -17,6 +17,10 @@ def test_parse_label():
     assert parse_label("The label is confusion", LABELS) == "confusion"
     assert parse_label("confusion or delight", LABELS) == ""
     assert parse_label("anger", LABELS) == ""
+    assert parse_label("Label: delight", LABELS) == "delight"
+    # a refusal that names one label in passing is not that label
+    assert parse_label("The quote is missing. Please share it and I will code it on its own content rather than "
+                       "assuming frustration.", LABELS) == ""
 
 
 def test_majority_needs_more_than_half():

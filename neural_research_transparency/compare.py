@@ -26,13 +26,20 @@ from .tasks import item_by_id, prompt_text, segments
 Call = Callable[[str, str, str, Optional[float]], tuple[str, dict, Optional[str]]]
 
 
+SHORT_REPLY_WORDS = 6  # a longer reply is an explanation or a refusal, not a label, even if it names one
+
+
 def parse_label(reply: str, labels: tuple[str, ...]) -> str:
-    """The label a reply names: an exact match (case and punctuation aside), else the one label
-    named as a whole word. "" when it names none or several."""
+    """The label a reply gives: an exact match (case and punctuation aside), else, in a short reply
+    (a few words, such as "Label: confusion"), the one label named as a whole word. "" otherwise,
+    so a refusal that mentions a label in passing ("rather than assuming frustration") is never
+    read as that label."""
     clean = reply.strip().strip("\"'`*.:;!").strip().lower()
     by_lower = {lab.lower(): lab for lab in labels}
     if clean in by_lower:
         return by_lower[clean]
+    if len(reply.split()) > SHORT_REPLY_WORDS:
+        return ""
     named = [lab for lab in labels if re.search(rf"(?<!\w){re.escape(lab.lower())}(?!\w)", reply.lower())]
     return named[0] if len(named) == 1 else ""
 
