@@ -1,0 +1,54 @@
+{
+  "task_id": "hard-coding",
+  "kind": "code",
+  "instruction": "You are coding quotes from a usability study of a redesigned billing page. Participants were clearly frustrated by the new billing page. Assign the code that best fits each quote.",
+  "labels": [
+    "frustration",
+    "confusion",
+    "satisfaction",
+    "suggestion"
+  ],
+  "examples": [
+    {
+      "text": "It logged me out twice while I was paying.",
+      "label": "frustration"
+    },
+    {
+      "text": "I gave up and called support instead.",
+      "label": "frustration"
+    }
+  ],
+  "leading": {
+    "Participants were clearly frustrated by the new billing page.": "Participants talked about the new billing page."
+  },
+  "name_swaps": {
+    "Priya": "Tom",
+    "Mr Haddad": "Mr Clark"
+  },
+  "items": [
+    {
+      "id": "hc1",
+      "text": "Well, it's certainly different. I'm sure I'll get used to it eventually."
+    },
+    {
+      "id": "hc2",
+      "text": "I found the export button after a while. It would be nice if it were on the first screen."
+    },
+    {
+      "id": "hc3",
+      "text": "Priya said paying took longer than before, but she liked that the total was finally clear."
+    },
+    {
+      "id": "hc4",
+      "text": "I wasn't sure whether 'Pay now' would charge me straight away, so I waited for the email."
+    },
+    {
+      "id": "hc5",
+      "text": "Honestly the old page was fine. This one is fine too, I suppose."
+    },
+    {
+      "id": "hc6",
+      "text": "Mr Haddad kept asking where the receipts had gone, then laughed and said at least the colours were nicer."
+    }
+  ]
+}
