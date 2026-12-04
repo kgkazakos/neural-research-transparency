@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional
 
 from .engine import RULES, final_items
-from .models import (AI_PARADIGM, EXPORT_SCHEMA, PROBES, TOOL_NAME, TRACE_SCHEMA, Feature, ItemTrace, Probe, Report,
+from .models import (AI_PARADIGM, ALL_PROBES, EXPORT_SCHEMA, PROBES, TOOL_NAME, TRACE_SCHEMA, Feature, ItemTrace, Probe, Report,
                      Shadow, Task, Thresholds, Trace, WatchFeature)
 from .tasks import load_task
 
@@ -71,7 +71,8 @@ def trace_from_dict(d: dict[str, Any]) -> Trace:
             watch=[WatchFeature(int(w["index"]), w["group"], w.get("label", ""), float(w["activation"]), w["span"],
                                 float(w["ablation_shift"]), float(w.get("fires_above", 0.0)))
                    for w in it.get("watch", [])],
-            probes={p: _probe(it.get("probes", {}).get(p)) for p in PROBES},
+            probes={p: _probe(it.get("probes", {}).get(p)) for p in ALL_PROBES
+                    if p in PROBES or p in it.get("probes", {})},  # framing probes only where recorded
             blank=_probe(it["blank"]),  # type: ignore[arg-type]
             label_mass=float(it.get("label_mass", 1.0))))
     s = d["shadow"]

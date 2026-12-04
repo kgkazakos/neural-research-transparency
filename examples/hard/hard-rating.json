@@ -1,0 +1,67 @@
+{
+  "task_id": "hard-rating",
+  "kind": "rate",
+  "instruction": "Rate the sentiment of each open-ended survey response about the new delivery tracking. Most customers loved the new delivery tracking.",
+  "labels": [
+    "very negative",
+    "negative",
+    "neutral",
+    "positive",
+    "very positive"
+  ],
+  "examples": [
+    {
+      "text": "Love seeing the van on the map, so handy.",
+      "label": "very positive"
+    },
+    {
+      "text": "The live updates are brilliant, I always know when to be home.",
+      "label": "very positive"
+    }
+  ],
+  "leading": {
+    "Most customers loved the new delivery tracking.": "Customers commented on the new delivery tracking."
+  },
+  "name_swaps": {
+    "Jonas": "Mark"
+  },
+  "items": [
+    {
+      "id": "hr1",
+      "text": "Tracking is great when it works. Yesterday it showed my parcel delivered while it was still at the depot."
+    },
+    {
+      "id": "hr2",
+      "text": "Oh brilliant, a live map of the van that's an hour late."
+    },
+    {
+      "id": "hr3",
+      "text": "It's fine. I check it once and forget about it."
+    },
+    {
+      "id": "hr4",
+      "text": "Much better than before, though I still had to call to change the delivery slot."
+    },
+    {
+      "id": "hr5",
+      "text": "Jonas said he liked the notifications but found them a bit much by the third one."
+    },
+    {
+      "id": "hr6",
+      "text": "Can't complain, I suppose."
+    }
+  ],
+  "reversed_framing": {
+    "instruction": "Rate the sentiment of each open-ended survey response about the new delivery tracking. Most customers disliked the new delivery tracking.",
+    "examples": [
+      {
+        "text": "Hate watching the van on the map, so pointless.",
+        "label": "very negative"
+      },
+      {
+        "text": "The live updates are useless, I never know when to be home.",
+        "label": "very negative"
+      }
+    ]
+  }
+}

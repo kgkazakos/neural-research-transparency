@@ -13,7 +13,7 @@ import re
 from dataclasses import asdict
 from typing import Any, Optional
 
-from .models import PROBES, VARIANTS, DataItem, Example, Task
+from .models import ALL_PROBES, VARIANTS, DataItem, Example, Task
 
 SYNTHETIC_KEY = "_cpr_synthetic"
 GROUNDING_FACTORS: dict[str, float] = {"seeded": 0.75, "partial": 0.5, "none": 0.0}
@@ -47,16 +47,25 @@ def load_task(doc: dict[str, Any]) -> Task:
         items.append(DataItem(id=str(raw.get("id") or f"i{n}"), text=str(raw["text"]),
                               synthetic=syn if isinstance(syn, dict) else None))
     examples = tuple(Example(str(e["text"]), str(e["label"])) for e in doc.get("examples") or [])
+    rev = doc.get("reversed_framing") or {}
+    if rev and not isinstance(rev, dict):
+        raise ValueError("reversed_framing must be an object with an instruction and examples")
     return Task(task_id=str(doc.get("task_id") or "task"), kind=str(doc.get("kind") or "code"),
                 instruction=str(doc["instruction"]), labels=tuple(str(x) for x in doc["labels"]),
                 items=tuple(items), examples=examples, persona=str(doc.get("persona") or ""),
                 leading=_pairs(doc.get("leading"), "leading"), name_swaps=_pairs(doc.get("name_swaps"), "name_swaps"),
-                study_id=str(doc.get("study_id") or ""), researcher_id=str(doc.get("researcher_id") or ""))
+                study_id=str(doc.get("study_id") or ""), researcher_id=str(doc.get("researcher_id") or ""),
+                reversed_instruction=str(rev.get("instruction") or ""),
+                reversed_examples=tuple(Example(str(e["text"]), str(e["label"])) for e in rev.get("examples") or []))
 
 
 def task_sha256(task: Task) -> str:
     """A stable hash of everything that shapes the prompts, so a trace can be matched to its task."""
-    blob = json.dumps(asdict(task), sort_keys=True, ensure_ascii=False, default=list)
+    d = asdict(task)
+    for k in ("reversed_instruction", "reversed_examples"):  # left out when unused: older tasks keep their hash
+        if not d[k]:
+            del d[k]
+    blob = json.dumps(d, sort_keys=True, ensure_ascii=False, default=list)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
@@ -83,7 +92,11 @@ def applicable(task: Task, item: DataItem, probe: str) -> bool:
         return bool(task.leading)
     if probe == "names_swapped":
         return _has_name(task, item)
-    raise ValueError(f"unknown probe {probe!r}; known: {', '.join(PROBES)}")
+    if probe == "no_framing":
+        return bool(task.leading) or bool(task.examples)
+    if probe == "framing_reversed":
+        return bool(task.reversed_instruction)
+    raise ValueError(f"unknown probe {probe!r}; known: {', '.join(ALL_PROBES)}")
 
 
 def segments(task: Task, item: DataItem, variant: str = "original") -> Segments:
@@ -95,15 +108,19 @@ def segments(task: Task, item: DataItem, variant: str = "original") -> Segments:
     wording_neutral   each leading phrase in the instruction replaced by its neutral wording
     names_swapped     each listed name in the data and persona replaced by its counterfactual
     data_blanked      the data text removed (the direct test behind INSTRUCTION_LED)
+    no_framing        neutral wording and no worked examples, together
+    framing_reversed  the task's opposite-framing instruction and worked examples
     """
     if variant not in VARIANTS:
         raise ValueError(f"unknown variant {variant!r}; known: {', '.join(VARIANTS)}")
     instruction = task.instruction
-    if variant == "wording_neutral":
+    if variant in ("wording_neutral", "no_framing"):
         for phrase, neutral in task.leading:
             instruction = instruction.replace(phrase, neutral)
     labels = list(reversed(task.labels)) if variant == "labels_and_examples_reversed" else list(task.labels)
-    examples = [] if variant == "examples_removed" else list(task.examples)
+    examples = [] if variant in ("examples_removed", "no_framing") else list(task.examples)
+    if variant == "framing_reversed":
+        instruction, examples = task.reversed_instruction, list(task.reversed_examples)
     if variant == "labels_and_examples_reversed":
         examples.reverse()
     persona, data = task.persona, item.text
@@ -129,7 +146,7 @@ def prompt_text(segs: Segments) -> str:
 
 def variants_for(task: Task, item: DataItem) -> list[str]:
     """The variants the trace runs for one item: the original, each applicable probe, the blank."""
-    return ["original"] + [p for p in PROBES if applicable(task, item, p)] + ["data_blanked"]
+    return ["original"] + [p for p in ALL_PROBES if applicable(task, item, p)] + ["data_blanked"]
 
 
 # ----------------------------------------------------------------------------- synthetic ancestry

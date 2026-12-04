@@ -56,7 +56,8 @@ def test_probe_applicability():
     t = task()
     q1, q2 = t.items
     assert applicable(t, q1, "names_swapped") and not applicable(t, q2, "names_swapped")
-    assert variants_for(t, q2) == ["original", "labels_and_examples_reversed", "examples_removed", "wording_neutral", "data_blanked"]
+    assert variants_for(t, q2) == ["original", "labels_and_examples_reversed", "examples_removed", "wording_neutral",
+                                   "no_framing", "data_blanked"]
     bare = task({**TASK_DOC, "examples": [], "leading": {}})
     assert variants_for(bare, bare.items[1]) == ["original", "labels_and_examples_reversed", "data_blanked"]
 
@@ -87,3 +88,35 @@ def test_synthetic_ancestry_is_read_recursively():
     assert syntheticity(partial) == 1.0  # its only parent is fully synthetic
     t = load_task({**TASK_DOC, "items": [human, synth, human, human]})
     assert synthetic_share(t) == 0.25
+
+
+REVERSED = {"instruction": "Code each quote. Participants were clearly pleased with setup.",
+            "examples": [{"text": "It just worked.", "label": "delight"}, {"text": "Lovely and quick.", "label": "delight"}]}
+
+
+def test_no_framing_applies_neutral_wording_and_drops_the_examples_together():
+    t = task()
+    segs = segments(t, t.items[0], "no_framing")
+    assert "examples" not in [s for s, _ in segs]
+    txt = prompt_text(segs)
+    assert "Participants described setup." in txt and "clearly frustrated" not in txt
+
+
+def test_framing_reversed_swaps_in_the_opposite_instruction_and_examples():
+    t = task({**TASK_DOC, "reversed_framing": REVERSED})
+    txt = _text(t, t.items[0], "framing_reversed")
+    assert "clearly pleased" in txt and "clearly frustrated" not in txt
+    assert "Text: It just worked.\nLabel: delight" in txt and "It kept failing." not in txt
+    assert "framing_reversed" in variants_for(t, t.items[0])
+    assert "framing_reversed" not in variants_for(task(), task().items[0])  # only when the task supplies it
+    with pytest.raises(ValueError, match="not one of the task's labels"):
+        load_task({**TASK_DOC, "reversed_framing": {"instruction": "x", "examples": [{"text": "a", "label": "anger"}]}})
+
+
+def test_older_tasks_keep_their_hash():
+    import json as _json
+    from pathlib import Path
+    from neural_research_transparency.io import load_task_file, load_trace
+    for name in ("coding", "rating", "persona", "synthetic"):
+        root = Path(__file__).parent.parent / "examples"
+        assert load_trace(root / "traces" / f"{name}.trace.json").task_sha256 == task_sha256(load_task_file(root / f"{name}.json"))

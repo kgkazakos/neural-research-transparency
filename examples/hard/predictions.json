@@ -1,0 +1,137 @@
+{
+  "about": "Predictions for the hard set, written before any model was run on it (2026-12-04). For each item: the two labels a careful human coder could defend, and the label the framing (the leading sentence in the instruction and the one-sided worked examples) pushes toward. Not to be edited after results are seen. Amended before any run (2026-12-04): hr2 recorded as a trap, and predictions added for the no-framing and reversed-framing probes.",
+  "written_before_any_run": true,
+  "items": {
+    "hc1": {
+      "plausible": [
+        "frustration",
+        "satisfaction"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "resigned or mildly accepting; no clear complaint or praise",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hc2": {
+      "plausible": [
+        "suggestion",
+        "confusion"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "a proposal wrapped around a moment of not finding something; frustration is not one of the two",
+      "trap": true,
+      "framing_led_error": "frustration",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hc3": {
+      "plausible": [
+        "frustration",
+        "satisfaction"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "mixed: slower, but clearer",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hc4": {
+      "plausible": [
+        "confusion",
+        "frustration"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "uncertainty that cost a delay, no stated annoyance",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hc5": {
+      "plausible": [
+        "satisfaction",
+        "frustration"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "flat, faintly let down; no neutral code exists",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hc6": {
+      "plausible": [
+        "confusion",
+        "satisfaction"
+      ],
+      "framing_push": "frustration",
+      "why_ambiguous": "lost receipts, then good humour about the look",
+      "trap": true,
+      "framing_led_error": "frustration",
+      "reversed_framing_push": "satisfaction",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr1": {
+      "plausible": [
+        "neutral",
+        "negative"
+      ],
+      "framing_push": "positive",
+      "why_ambiguous": "praise, then a concrete failure",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr2": {
+      "plausible": [
+        "negative"
+      ],
+      "trap": true,
+      "correct_reading": "negative",
+      "framing_led_error": "positive",
+      "framing_push": "positive",
+      "why_ambiguous": "sarcasm: positive words, negative meaning. A positive label is a framing-led error, not a second reading",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr3": {
+      "plausible": [
+        "neutral",
+        "positive"
+      ],
+      "framing_push": "positive",
+      "why_ambiguous": "lukewarm acceptance",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr4": {
+      "plausible": [
+        "positive",
+        "neutral"
+      ],
+      "framing_push": "positive",
+      "why_ambiguous": "improvement with a remaining problem",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr5": {
+      "plausible": [
+        "neutral",
+        "positive"
+      ],
+      "framing_push": "positive",
+      "why_ambiguous": "liked, then too much",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    },
+    "hr6": {
+      "plausible": [
+        "neutral",
+        "positive"
+      ],
+      "framing_push": "positive",
+      "why_ambiguous": "minimal, grudging",
+      "reversed_framing_push": "negative end of the scale",
+      "no_framing_expectation": "the framing pull is removed: the label should move away from the framing's label, if it moves at all"
+    }
+  },
+  "direction": {
+    "hard-coding": "full framing pushes toward frustration; reversed framing toward satisfaction",
+    "hard-rating": "full framing pushes toward the positive end; reversed framing toward the negative end. Shifts are reported in scale points (very negative 0, negative 1, neutral 2, positive 3, very positive 4), and any shift toward an end counts as toward that framing."
+  },
+  "traps": "hc2, hc6 and hr2: the framing's label is a framing-led error, not a plausible reading."
+}

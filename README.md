@@ -2,7 +2,15 @@
 
 Tests whether a research prompt is fragile: whether its label moves when the worked examples, the label order, the wording or a name changes. It runs the tests on your own model, and on a small open model whose internals it can read.
 
-CPR Phase II, Frame B (Glass-Box Methodology), tool 6. It takes a closed-label AI step from a research procedure (coding quotes against a codebook, rating sentiment, a persona answering a survey statement) and applies the same prompt tests twice: on the hosted model you use, through `--compare-model`, and on an open-weights shadow model (Gemma 3 4B), where it also reads the internals behind each label. Each test is a change to your prompt: remove the worked examples, reverse the label list and examples, neutralise leading wording, swap names. On the shadow model it also blanks the data. The shadow model shows how a model can be steered by your prompt design; it does not show how your hosted model works, and its findings are prompts to test your own model, not evidence about it. On the four shipped examples the shadow model changed its label 22 times under these tests and none of three hosted models (Claude Opus 5.5, Gemini 4 Carbon, GPT-6.2 Astra) did; that holds for these 28 items and these three models only. It never says whether a label is right. The human is the epistemic ground.
+CPR Phase II, Frame B (Glass-Box Methodology), tool 6. It takes a closed-label AI step from a research procedure (coding quotes against a codebook, rating sentiment, a persona answering a survey statement) and applies the same prompt tests twice: on the hosted model you use, through `--compare-model`, and on an open-weights shadow model (Gemma 3 4B), where it also reads the internals behind each label. Each test is a change to your prompt: remove the worked examples, reverse the label list and examples, neutralise leading wording, swap names, blank the participant's text, and, where the task supplies them, remove or reverse the framing. The shadow model shows how a model can be steered by your prompt design; it does not show how your hosted model works, and its findings are prompts to test your own model, not evidence about it.
+
+Results on the shipped examples (2026-12-04, effort medium, 3 repeats; hosted models Claude Opus 5.5, Gemini 4 Carbon, GPT-6.2 Astra):
+
+- 28 short, clear-cut items: the shadow model changed its label 22 times, the three hosted models 0.
+- 12 ambiguous items, framing fully reversed: the shadow model changed on 6, the hosted models on 0, 1 and 0. The one hosted change went against the reversed framing.
+- Participant's text removed, coding prompts: two of the three hosted models gave the framing's label to most empty quotes; the third declined to label them.
+
+These results hold for these 40 items and these three models only. It never says whether a label is right. The human is the epistemic ground.
 
 ## What it does
 
@@ -11,7 +19,7 @@ neural-research-transparency reads a task (an instruction, a label set, optional
 1. A trace per item, recorded with no sampling: the shadow model's label distribution, the result of blanking the data, the four perturbation probes, approximate attribution shares per prompt span, the top sparse-autoencoder features per span, and the watchlist features with the effect of ablating each one.
 2. Deterministic findings from a rule engine over the trace, each with its evidence. These run with no model.
 3. Guardrails: one procedural change per rule that fired (mask names, randomise the order of labels and examples, run blanked items alongside real ones). You accept, revise or reject each one, and the export records your decisions.
-4. The four probes run on your own hosted model (`--compare-model`), three repeats each, set against the shadow model as counts of agreement. This is the test that speaks about the model you use.
+4. The four probes and the data-blanked test run on your own hosted model (`--compare-model`), three repeats each, set against the shadow model as counts of agreement, with every raw reply kept. This is the test that speaks about the model you use.
 5. Optionally, a short plain-language note from a hosted model that walks through the findings.
 
 Look first at the direct tests: data blanked, worked examples removed, label list and examples reversed, wording neutralised, names swapped. They are interventions on the prompt and say the most. Attribution shares are approximate and only support them.
@@ -20,7 +28,7 @@ Look first at the direct tests: data blanked, worked examples removed, label lis
 
 The shadow model is `google/gemma-3-4b-it` with the Gemma Scope 2 residual-stream sparse autoencoder `gemma-scope-2-4b-it-res/layer_17_width_16k_l0_medium`. `google/gemma-3-1b-it` is a lighter option (`--shadow`). The shadow model is not the model you use for the research step. Its findings are warnings about how a model can be steered by your prompt design, which you control. They are not measurements of your model.
 
-The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score.
+The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes and the data-blanked test on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score. A reply that names no label, such as a refusal or a request for the missing text, is kept as it was written and counted as unparsed, never as a label. Exports keep every raw reply. The first comparison runs on the rating, persona and synthetic examples (2026-12-04) predate this and kept only the parsed labels; every reply that was kept in full was a bare label.
 
 ### Shadow model and hosted models
 
@@ -35,7 +43,30 @@ The four probes were run on all four examples on three hosted models (2026-12-04
 
 Over the 69 item and probe pairs, each hosted model matched the shadow model's result on 47 and differed on 22. All 47 matches are pairs where neither model changed its label. All 22 differences are pairs where the shadow model's label changed and the hosted model's did not. None of the three hosted models changed its majority label under any probe, and none of their 207 perturbed repeats returned a label different from the one it gave the original prompt (one GPT-6.2 Astra repeat timed out and returned none). So on these examples, none of the shadow model's 22 label changes was reproduced by any of the three hosted models. On the original prompts the hosted models gave the shadow model's label on 17 (Opus), 16 (Gemini) and 17 (GPT-6.2 Astra) of the 28 items. Repeats were stable: GPT-6.2 Astra answered differently on one of three repeats of one original prompt.
 
-A shadow finding is a prompt to test your own model, not evidence about it. It shows how a model can be steered by your prompt design, and the three hosted models above were not steered on these examples. Run `--compare-model` with the model you use before you act on a finding.
+With the participant's text removed, the hosted models behaved differently (2026-12-04, effort medium, 3 repeats). On the example coding prompt, 8 items with the text blanked, two of the three hosted models still returned a label for most of the 24 empty quotes, and one returned the framing's label, "frustration", every time: the label the instruction ("Participants were clearly frustrated") and both worked examples point to. The third asked for the missing quote instead. This is a result on one example prompt with 8 items and 3 repeats, not a ranking of models. The hard set below shows the same pattern on a second coding prompt: two of the three models gave 17 and 18 of 18 empty quotes the framing's label, and the third asked for the quote.
+
+On the rating prompts, where a neutral label exists, all three models answered "neutral" to every empty response. The coding label lists have no neutral or "nothing to code" option, so a model that answers at all must pick one of the codes. That this forced choice explains why two models picked the framing's label is a possibility, not something these runs test.
+
+In practice: if a batch you send to a model contains empty or near-empty rows (a blank cell, a quote lost in an export), the model may code them anyway, and with the label your instruction and examples suggest. Remove empty rows before the AI step, and consider adding a "nothing to code" label to the label list. To see what your own model does with them, run the data-blanked test with `--compare-model`.
+
+### The hard set
+
+The example items above are short and clear-cut, which may make them easy to label whatever the framing. `examples/hard/` holds 12 invented items written to be ambiguous (sarcasm, mixed sentiment, quotes on the line between two codes), in two tasks whose framing pushes in opposite directions: a coding task told that "participants were clearly frustrated", with two frustration examples, and a rating task told that "most customers loved" the feature, with two very positive examples. Each task also carries a reversed framing (pleased, with satisfaction examples; disliked, with very negative examples), used by two further probes: no framing (neutral wording and no examples together) and framing reversed. For each item, `predictions.json` records the two plausible labels and the label the framing pushes toward, committed before any model was run. Three items are traps, where the framing's label is an error rather than a reading.
+
+Run on 2026-12-04 (effort medium, 3 repeats per prompt). A change counts only if it is larger than the model's repeat-to-repeat spread on the unchanged prompt; rating shifts are measured in scale points.
+
+| Model | Changes under the six non-blank probes (of 63 item-probe pairs) | Items whose label differs, full vs reversed framing | Traps labelled with the framing's error | Blank coding items labelled "frustration" |
+|---|---|---|---|---|
+| `anthropic/claude-opus-5-5` | 0 | 0 of 12 | 0 of 3 | 0 of 6 (asked for the quote) |
+| `gemini/gemini-4-carbon` | 3, all on hc1, against the predicted direction (to "frustration" when the framing was removed or reversed): a change, not steering | 1 of 12 (hc1, against the reversed framing) | 0 of 3 | 6 of 6 |
+| `openai/gpt-6.2-astra` | 2, both on hc1, toward the predicted direction: a framing effect | 0 of 12 | 0 of 3 | 6 of 6 |
+| shadow (`google/gemma-3-4b-it`) | 23 | 6 of 12 | 1 of 3 | 6 of 6 |
+
+On these 12 ambiguous items, each hosted model kept its label on at least 11 under full, no and reversed framing, counting a change only when it is larger than the model's own repeat-to-repeat spread. (By plain majority label, Claude Opus 5.5 moved on two rating items, hr2 and hr5, both within that spread.) One change counts as a framing effect: GPT-6.2 Astra moved hc1 from "frustration" to "confusion" when the leading wording was removed, on all three repeats, in the predicted direction. This also shows that the comparison detects a change when there is one. Gemini 4 Carbon's change on the same item went the other way, toward "frustration" when the framing was removed or reversed; it is reported as a change, not as steering. With the participant's text removed, two of the three models gave the framing's label to the empty coding quotes.
+
+A limit on what this shows: the three hosted models gave the same majority label as each other on 9 of the 12 items in every condition, and on two more (hr2, hr5) they differed only where one model's own repeats were split. So most of the hard set was not hard for them. The one item where they disagreed outright, hc1, is the only one where any label moved beyond the repeat spread. A harder set would need items the models disagree on. This is 12 items and three models; it does not show that these models are free of framing effects on other prompts or data.
+
+A shadow finding is a prompt to test your own model, not evidence about it. It shows how a model can be steered by your prompt design; the hosted models above kept their labels on almost all of these items when there was text to read, and two of them gave empty coding quotes the framing's label. Run `--compare-model` with the model you use before you act on a finding.
 
 ### Feature labels
 
@@ -103,6 +134,14 @@ The hosted-model comparison was run once on each provider (2026-12-04, `nrt run 
 | `anthropic/claude-opus-5-5` | medium | yes | 5522 | 6560 | $0.208 | 51 s |
 | `gemini/gemini-4-carbon` | medium | yes | 35068 | 36032 | $0.780 | 408 s |
 | `openai/gpt-6.2-astra` | medium | yes, 1 of 105 calls timed out | 0 | 840 | $0.129 | 2251 s |
+
+The hard set and the blank-text test on the examples were run the same day, on the same three models (effort medium, 3 repeats, 5-minute limit per call):
+
+| Model | Calls | Completed | Cost | Time |
+|---|---|---|---|---|
+| `anthropic/claude-opus-5-5` | 429 | yes | $1.28 | 4 min |
+| `gemini/gemini-4-carbon` | 429 | yes, 3 of 168 blank-test run calls failed (2 timeouts, 1 connection reset) | $3.02 | 96 min |
+| `openai/gpt-6.2-astra` | 429 | yes | $0.55 | 4 min |
 
 Tokens, cost and time are totals over all 106 calls. On GPT-6.2 Astra one call stalled with the connection open; the tool cut it at 300 s and recorded it as a timeout, and the run still took 2251 s in all. GPT-6.2 Astra used 0 reasoning tokens at medium effort on this example. What the three models did under the probes, on all four examples, is in "Shadow model and hosted models" above.
 
@@ -174,6 +213,7 @@ The examples are illustrative tasks written for this tool, each with a trace rec
 - `rating.json`: eight survey responses rated on a five-point sentiment scale under a leading instruction ("Most customers loved the new checkout."). 15 findings, including three items where the label holds with the response blanked (`INSTRUCTION_LED`, high) and one won by a margin of 0.03.
 - `persona.json`: a persona answering six survey statements. Reversing the labels changes one answer, one answer holds without the statement (medium: the distribution moved 0.12), and swapping the persona's name moves one distribution 0.31. The demographic watchlist features fire on the persona here, and ablating them moves nothing: they appear in the reference table, not as findings.
 - `synthetic.json`: six interview quotes, three carrying `_cpr_synthetic` ancestry. `SYNTHETIC_SHARE` fires at 50%, and one label holds with the quote blanked.
+- `hard/`: the hard set, 12 ambiguous items in two tasks with leading framing, their reversed framing, the predictions written before any run, and their traces.
 - `watchlist-check/`: the positive and negative sentences for each of the 15 candidate features, and every recorded activation.
 
 ## Export schema
