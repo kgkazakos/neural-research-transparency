@@ -20,7 +20,7 @@ Look first at the direct tests: data blanked, worked examples removed, label lis
 
 The shadow model is `google/gemma-3-4b-it` with the Gemma Scope 2 residual-stream sparse autoencoder `gemma-scope-2-4b-it-res/layer_17_width_16k_l0_medium`. `google/gemma-3-1b-it` is a lighter option (`--shadow`). The shadow model is not the model you use for the research step. Its findings are warnings about how a model can be steered by your prompt design, which you control. They are not measurements of your model.
 
-The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes and the data-blanked test on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score. A reply that names no label, such as a refusal or a request for the missing text, is kept as it was written and counted as unparsed, never as a label.
+The hosted-model comparison (`--compare-model`) is the bridge: it runs the same four probes and the data-blanked test on the model you name and reports, per probe, how many items agree with the shadow model, disagree, or stay undetermined (no majority label across the repeats). Counts, not a score. A reply that names no label, such as a refusal or a request for the missing text, is kept as it was written and counted as unparsed, never as a label. Exports keep every raw reply. The first comparison runs on the rating, persona and synthetic examples (2026-12-04) predate this and kept only the parsed labels; every reply that was kept in full was a bare label.
 
 ### Shadow model and hosted models
 
