@@ -80,7 +80,7 @@ The list was validated before any rule relied on it. 15 candidates were found by
 
 Some kept features also fire weakly on sentences that do not show the behaviour. Each feature therefore has a cutoff, its top activation on the five negative sentences, and counts as fired on an item only above it.
 
-A watchlist finding (`WATCHLIST_CAUSAL`) is raised only when ablating a feature moves the label. Features that fired above their cutoff without moving the label are listed in a reference table in the report, apart from the findings. On the shipped examples no feature ablation moved any label (the largest shift was 0.004), so every finding there comes from the behaviour probes. A null result from ablating one feature at one layer does not show the feature is irrelevant: the same content can be carried by other features, other layers, or the prompt text itself, which the probes test directly.
+A watchlist finding (`WATCHLIST_CAUSAL`) is raised only when ablating a feature moves the label. Features that fired above their cutoff without moving the label are listed in a reference table in the report, apart from the findings. On the shipped examples no feature ablation moved any label (the largest shift was 0.0009, over 7 validated features and 40 items in 6 trace files; 28 of the removals were of a feature active above its cutoff, on 20 items), so every finding there comes from the behaviour probes. A null result from ablating one feature at one layer does not show the feature is irrelevant: the same content can be carried by other features, other layers, or the prompt text itself, which the probes test directly.
 
 ### Credits
 
@@ -230,6 +230,10 @@ The examples are illustrative tasks written for this tool, each with a trace rec
 ## IP
 
 Clean. A measurement and critique tool: no proprietary data, models or methods.
+
+## Changelog
+
+- 2026-12-07: corrected the largest watchlist ablation shift from 0.004 (an earlier recording) to 0.0009, and added its coverage.
 
 ## License
 
