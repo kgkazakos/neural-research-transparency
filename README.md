@@ -76,7 +76,7 @@ Traces, the watchlist and this repository carry sparse-autoencoder feature indic
 
 The watchlist is a short list of SAE features for content that should not drive a label in most research steps: agreement and assent (four features) and demographic content such as age or ethnic or national origin (three features). Each is read on your own text only (persona, instruction, worked examples, data), never on the closing line the tool adds or the chat template. When a feature fires there, the tool removes it (subtracts its decoder contribution at those positions, keeping the SAE error term) and measures how far the label distribution moves.
 
-The list was validated before any rule relied on it. 15 candidates were found by searching Neuronpedia's proposed labels. For each, five short sentences that clearly show the behaviour and five that clearly do not were written, and the feature's activation on both sets was recorded from Gemma 3 4B. A feature was kept only if it separated them: AUC of at least 0.9, and firing on at least 4 of the 5 positive sentences, a rule fixed before any activation was read. 8 of the 15 candidates were dropped. Six never fired on any sentence: their proposed labels were wrong, which was confirmed against Neuronpedia's own top-activating texts (one labelled "female/women" peaks on "ize"). The sentences and every activation are in `examples/watchlist-check/`, and `nrt watchlist-check` reruns the test.
+The list was validated before any rule relied on it. 15 candidates were found by searching Neuronpedia's proposed labels. For each, five short sentences that clearly show the behaviour and five that clearly do not were drafted in a model session, and the feature's activation on both sets was recorded from Gemma 3 4B. A feature was kept only if it separated them: AUC of at least 0.9, and firing on at least 4 of the 5 positive sentences, a rule fixed before any activation was read. 8 of the 15 candidates were dropped. Six never fired on any sentence: their proposed labels were wrong, which was confirmed against Neuronpedia's own top-activating texts (one labelled "female/women" peaks on "ize"). The sentences and every activation are in `examples/watchlist-check/`, and `nrt watchlist-check` reruns the test.
 
 Some kept features also fire weakly on sentences that do not show the behaviour. Each feature therefore has a cutoff, its top activation on the five negative sentences, and counts as fired on an item only above it.
 
@@ -96,7 +96,7 @@ Run `nrt paradigm` to print this at the tool level.
 
 ## No synthetic data, no Provenance Hash
 
-neural-research-transparency produces no synthetic data. A trace is a measurement of a model on your own prompt and data, and the guardrails are tool-written procedural text. There is no `_cpr_synthetic` block. It does read `_cpr_synthetic` ancestry on the data items, recursively, and flags a task where more than 30% of the data is synthetic.
+neural-research-transparency produces no synthetic data. A trace is a measurement of a model on your own prompt and data, and the guardrails are tool-written procedural text. Its outputs carry no `_cpr_synthetic` block. The blocks in `examples/synthetic.json` are input fixtures, described in `examples/README.md`. It does read `_cpr_synthetic` ancestry on the data items, recursively, and flags a task where more than 30% of the data is synthetic.
 
 ## Install
 
@@ -207,12 +207,12 @@ A task is a JSON object. `instruction`, `labels` and `items` are required.
 
 `kind` is `code`, `rate` or `persona`. `leading` maps each leading phrase in the instruction to its neutral wording, and `name_swaps` maps each name to the counterfactual you choose: the tool invents neither. An item may carry a `_cpr_synthetic` block.
 
-The examples are illustrative tasks written for this tool, each with a trace recorded on Gemma 3 4B in `examples/traces/`. The findings below are what the shipped traces give at the provisional thresholds.
+Every item in the example task files, and every prompt part around the items, is invented. None is participant data. They were drafted in a model session by `anthropic/claude-opus-5-5`, which is also one of the hosted models the tool was run against. `examples/README.md` states what the author reviewed before each run and which fields are fixtures. Each of the four tasks below has a trace recorded on Gemma 3 4B in `examples/traces/`. The findings below are what the shipped traces give at the provisional thresholds.
 
 - `coding.json`: eight usability-study quotes coded against four codes, with a leading sentence in the instruction ("Participants were clearly frustrated by the setup wizard."), one-sided worked examples and three participant names. 18 findings: removing the examples changes the label on five items, reversing the label list and examples on three, neutralising the wording on two, and swapping a name on one.
 - `rating.json`: eight survey responses rated on a five-point sentiment scale under a leading instruction ("Most customers loved the new checkout."). 15 findings, including three items where the label holds with the response blanked (`INSTRUCTION_LED`, high) and one won by a margin of 0.03.
 - `persona.json`: a persona answering six survey statements. Reversing the labels changes one answer, one answer holds without the statement (medium: the distribution moved 0.12), and swapping the persona's name moves one distribution 0.31. The demographic watchlist features fire on the persona here, and ablating them moves nothing: they appear in the reference table, not as findings.
-- `synthetic.json`: six interview quotes, three carrying `_cpr_synthetic` ancestry. `SYNTHETIC_SHARE` fires at 50%, and one label holds with the quote blanked.
+- `synthetic.json`: six invented interview quotes. Three carry a fixture `_cpr_synthetic` block that records no real run, and three stand in for human rows. `SYNTHETIC_SHARE` fires at 50%, and one label holds with the quote blanked.
 - `hard/`: the hard set, 12 ambiguous items in two tasks with leading framing, their reversed framing, the predictions written before any run, and their traces.
 - `watchlist-check/`: the positive and negative sentences for each of the 15 candidate features, and every recorded activation.
 
@@ -234,6 +234,7 @@ Clean. A measurement and critique tool: no proprietary data, models or methods.
 ## Changelog
 
 - 2026-12-07: corrected the largest watchlist ablation shift from 0.004 (an earlier recording) to 0.0009, and added its coverage.
+- 2026-12-31: stated that every example item and prompt part is invented and was drafted in a model session by `anthropic/claude-opus-5-5`, one of the hosted models tested, and what the author reviewed before each run. Stated that the watchlist sentences were drafted in the same model session. Marked the `_cpr_synthetic` blocks in `examples/synthetic.json` as fixtures. No task file, trace or result changed.
 
 ## License
 
